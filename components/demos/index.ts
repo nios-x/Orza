@@ -3,6 +3,9 @@ import type { ComponentType } from "react"
 
 import BadgeStatusDemo from "./badge/status"
 import BadgeVariantsDemo from "./badge/variants"
+import BeaconDefaultDemo from "./beacon/default"
+import BeaconInlineDemo from "./beacon/inline"
+import BentoGridDefaultDemo from "./bento-grid/default"
 import ButtonDisabledDemo from "./button/disabled"
 import ButtonIconsDemo from "./button/icons"
 import ButtonLinkDemo from "./button/link"
@@ -12,17 +15,30 @@ import ButtonVariantsDemo from "./button/variants"
 import CheckboxDefaultDemo from "./checkbox/default"
 import CheckboxIndeterminateDemo from "./checkbox/indeterminate"
 import CheckboxStatesDemo from "./checkbox/states"
+import CompassDefaultDemo from "./compass/default"
+import DockDefaultDemo from "./dock/default"
+import EmptyStateDefaultDemo from "./empty-state/default"
+import EmptyStateSearchDemo from "./empty-state/search"
 import InputDefaultDemo from "./input/default"
 import InputStatesDemo from "./input/states"
 import KbdDefaultDemo from "./kbd/default"
 import KbdInlineDemo from "./kbd/inline"
+import NavbarDefaultDemo from "./navbar/default"
+import ProgressDefaultDemo from "./progress/default"
+import ProgressVariantsDemo from "./progress/variants"
 import SelectDefaultDemo from "./select/default"
 import SelectGroupsDemo from "./select/groups"
 import SelectStatesDemo from "./select/states"
+import SidebarDefaultDemo from "./sidebar/default"
+import SkeletonDefaultDemo from "./skeleton/default"
 import SonarButtonDefaultDemo from "./sonar-button/default"
 import SonarButtonVariantsDemo from "./sonar-button/variants"
 import SwitchDefaultDemo from "./switch/default"
 import SwitchStatesDemo from "./switch/states"
+import TabsDefaultDemo from "./tabs/default"
+import TabsIconsDemo from "./tabs/icons"
+import ToastDefaultDemo from "./toast/default"
+import ToastVariantsDemo from "./toast/variants"
 import TooltipDefaultDemo from "./tooltip/default"
 import TooltipShortcutDemo from "./tooltip/shortcut"
 import TooltipSidesDemo from "./tooltip/sides"
@@ -31,6 +47,13 @@ export const demos: Record<string, Record<string, ComponentType>> = {
   "badge": {
     "status": BadgeStatusDemo,
     "variants": BadgeVariantsDemo,
+  },
+  "beacon": {
+    "default": BeaconDefaultDemo,
+    "inline": BeaconInlineDemo,
+  },
+  "bento-grid": {
+    "default": BentoGridDefaultDemo,
   },
   "button": {
     "disabled": ButtonDisabledDemo,
@@ -45,6 +68,16 @@ export const demos: Record<string, Record<string, ComponentType>> = {
     "indeterminate": CheckboxIndeterminateDemo,
     "states": CheckboxStatesDemo,
   },
+  "compass": {
+    "default": CompassDefaultDemo,
+  },
+  "dock": {
+    "default": DockDefaultDemo,
+  },
+  "empty-state": {
+    "default": EmptyStateDefaultDemo,
+    "search": EmptyStateSearchDemo,
+  },
   "input": {
     "default": InputDefaultDemo,
     "states": InputStatesDemo,
@@ -53,10 +86,23 @@ export const demos: Record<string, Record<string, ComponentType>> = {
     "default": KbdDefaultDemo,
     "inline": KbdInlineDemo,
   },
+  "navbar": {
+    "default": NavbarDefaultDemo,
+  },
+  "progress": {
+    "default": ProgressDefaultDemo,
+    "variants": ProgressVariantsDemo,
+  },
   "select": {
     "default": SelectDefaultDemo,
     "groups": SelectGroupsDemo,
     "states": SelectStatesDemo,
+  },
+  "sidebar": {
+    "default": SidebarDefaultDemo,
+  },
+  "skeleton": {
+    "default": SkeletonDefaultDemo,
   },
   "sonar-button": {
     "default": SonarButtonDefaultDemo,
@@ -65,6 +111,14 @@ export const demos: Record<string, Record<string, ComponentType>> = {
   "switch": {
     "default": SwitchDefaultDemo,
     "states": SwitchStatesDemo,
+  },
+  "tabs": {
+    "default": TabsDefaultDemo,
+    "icons": TabsIconsDemo,
+  },
+  "toast": {
+    "default": ToastDefaultDemo,
+    "variants": ToastVariantsDemo,
   },
   "tooltip": {
     "default": TooltipDefaultDemo,
