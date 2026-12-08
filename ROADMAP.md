@@ -21,10 +21,13 @@ Each phase ends with the gate written in its section below. v0.1, v0.5 and v1.0 
 Prove the whole pipeline with one throwaway component before building any real ones. If install works on day 7, every later phase is just adding files.
 
 - [x] Create the `nios-x/orza` repo: Next.js (App Router), TypeScript, Tailwind CSS v4, pnpm.
-- [ ] Run `shadcn init`; install `motion`, `geist`, `lucide-react`, `clsx`, `tailwind-merge`.
-- [ ] Move the DESIGN.md tokens into `app/globals.css` under `@theme`, dark by default with a `.light` class.
-- [ ] Add `registry.json` with a `hello` component and a `registry:build` script (`shadcn build`, which writes `public/r/*.json`).
+- [x] Run `shadcn init`; install `motion`, `geist`, `lucide-react`, `clsx`, `tailwind-merge`.
+  - Note: shadcn 4.24 installs `cn` (shadcn's drop-in replacement for `clsx` + `tailwind-merge`), so orza uses `cn`. `lib/orza-utils.ts` registers orza's token names with it.
+- [x] Move the DESIGN.md tokens into `app/globals.css` under `@theme`, dark by default with a `.light` class.
+  - Note: DESIGN.md has no light values for primary hover, flare hover or text on Flare. Chosen for contrast: `#27272a`, `#9a3412`, `#fafafa` (near-black on `#C2410C` is only 3.8:1). Confirm or replace.
+- [x] Add `registry.json` with a `hello` component and a `registry:build` script (`shadcn build`, which writes `public/r/*.json`).
 - [ ] Deploy the site on Rwaft and point orza.rwaft.live at it.
+  - BLOCKED: needs you. Deploying on Rwaft and pointing DNS at orza.rwaft.live need your Rwaft account. The build command is `pnpm build` (it runs `registry:build` first, which writes `public/r`).
 - [ ] Smoke test: in a fresh Next.js app, add the `@orza` registry to `components.json` and run `npx shadcn@latest add @orza/hello`.
 - [ ] GitHub Actions on every PR: typecheck, lint, registry build.
 
