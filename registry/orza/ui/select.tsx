@@ -44,12 +44,9 @@ export function SelectTrigger({
       {...props}
     >
       {children}
-      <SelectPrimitive.Icon asChild>
-        <ChevronDownIcon
-          aria-hidden
-          strokeWidth={1.5}
-          className="text-tertiary transition-[rotate] duration-200 ease-standard group-data-[state=open]:rotate-180 motion-reduce:transition-none"
-        />
+      {/* No asChild here: the shadcn CLI rewrites asChild to Base UI's render prop in Base UI projects. */}
+      <SelectPrimitive.Icon className="flex text-tertiary transition-[rotate] duration-200 ease-standard group-data-[state=open]:rotate-180 motion-reduce:transition-none">
+        <ChevronDownIcon aria-hidden strokeWidth={1.5} />
       </SelectPrimitive.Icon>
     </SelectPrimitive.Trigger>
   )
