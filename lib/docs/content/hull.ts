@@ -1,0 +1,346 @@
+import type { ComponentDoc } from "../types"
+
+const author = "nios-x"
+
+const radixHref = (name: string) => `https://www.radix-ui.com/primitives/docs/components/${name}`
+
+export const hull: ComponentDoc[] = [
+  {
+    slug: "button",
+    name: "Button",
+    family: "hull",
+    description: "The basic action. Four variants, three sizes, square icon sizes and a loading state that keeps its width.",
+    registry: "button",
+    files: ["button.tsx"],
+    exports: ["Button"],
+    usage: `<Button>Deploy</Button>
+<Button variant="secondary">Preview</Button>
+<Button variant="flare" size="lg">Start building</Button>
+<Button loading>Deploying</Button>`,
+    demos: [
+      { slug: "variants", title: "Variants", description: "Primary is the off-white fill, Secondary the raised surface, Ghost has no fill until hover, and Flare is the one hero action per page." },
+      { slug: "sizes", title: "Sizes", description: "32, 36 and 44px tall. Icon buttons are square at the same heights." },
+      { slug: "icons", title: "With icons", description: "Icons are 16px Lucide at stroke 1.5. Icon-only buttons need an aria-label." },
+      { slug: "loading", title: "Loading", description: "The label is swapped for a 14px spinner, the width stays fixed and aria-busy is set." },
+      { slug: "disabled", title: "Disabled", description: "40% opacity, no hover effect and a not-allowed cursor." },
+      { slug: "link", title: "As a link", description: "asChild renders your <a> or <Link> with button styles." },
+    ],
+    props: [
+      {
+        component: "Button",
+        description: "Also accepts every <button> attribute.",
+        props: [
+          { name: "variant", type: '"primary" | "secondary" | "ghost" | "flare"', default: '"primary"', description: "Visual style. Use flare once per page, for the main action." },
+          { name: "size", type: '"sm" | "md" | "lg" | "icon-sm" | "icon" | "icon-lg"', default: '"md"', description: "Height 32, 36 or 44px. Icon sizes are square." },
+          { name: "loading", type: "boolean", default: "false", description: "Shows a spinner, keeps the width, sets aria-busy and ignores clicks." },
+          { name: "asChild", type: "boolean", default: "false", description: "Merges the button styles onto its only child, such as a link." },
+        ],
+      },
+    ],
+    keyboard: [
+      { keys: "Tab", action: "Moves focus to the button and shows the Flare focus ring." },
+      { keys: "Enter / Space", action: "Activates the button." },
+    ],
+    rules: [
+      "Buttons are never pills: radius is rounded-md (rounded-lg at size lg).",
+      "Use variant=\"flare\" for one main action per page; everything else is primary, secondary or ghost.",
+      "Label with a verb, two words at most: Deploy, Copy, Install, Preview.",
+      "Icon-only buttons need an aria-label.",
+    ],
+    tags: ["action", "form"],
+    author,
+  },
+  {
+    slug: "input",
+    name: "Input",
+    family: "hull",
+    description: "A 36px text field. On focus the fill rises to the raised surface and the Flare ring appears.",
+    registry: "input",
+    files: ["input.tsx"],
+    exports: ["Input"],
+    usage: `<label htmlFor="project" className="text-label-sm text-secondary">Project name</label>
+<Input id="project" placeholder="my-app" />`,
+    demos: [
+      { slug: "default", title: "With label", description: "Labels sit above the field in label-sm secondary; help text sits below in body-sm." },
+      { slug: "states", title: "States", description: "Disabled, read-only and invalid. Set aria-invalid and point aria-describedby at the error text." },
+    ],
+    props: [
+      {
+        component: "Input",
+        description: "Accepts every <input> attribute.",
+        props: [
+          { name: "type", type: "string", default: '"text"', description: "Any input type." },
+          { name: "aria-invalid", type: "boolean", description: "Draws the danger hairline. Pair it with an error message." },
+        ],
+      },
+    ],
+    keyboard: [{ keys: "Tab", action: "Moves focus to the field." }],
+    rules: [
+      "Always pair the input with a visible <label htmlFor>; placeholders are not labels.",
+      "Error text says what happened and what to do, for example \"Name is taken. Try another.\"",
+    ],
+    tags: ["form"],
+    author,
+  },
+  {
+    slug: "kbd",
+    name: "Kbd",
+    family: "hull",
+    description: "A keyboard key in Geist Mono on the raised surface. Group keys pressed together with KbdGroup.",
+    registry: "kbd",
+    files: ["kbd.tsx"],
+    exports: ["Kbd", "KbdGroup"],
+    usage: `<KbdGroup>
+  <Kbd>⌘</Kbd>
+  <Kbd>K</Kbd>
+</KbdGroup>`,
+    demos: [
+      { slug: "default", title: "Keys", description: "Single keys and key combinations." },
+      { slug: "inline", title: "In text", description: "Kbd sits on the text baseline inside sentences." },
+    ],
+    props: [
+      { component: "Kbd", description: "Accepts every <kbd> attribute.", props: [{ name: "children", type: "ReactNode", description: "The key label or a 12px icon." }] },
+      { component: "KbdGroup", props: [{ name: "children", type: "ReactNode", description: "Two or more Kbd elements." }] },
+    ],
+    rules: ["Use the platform's symbols: ⌘ on macOS, Ctrl elsewhere."],
+    tags: ["typography"],
+    author,
+  },
+  {
+    slug: "badge",
+    name: "Badge",
+    family: "hull",
+    description: "A small pill for labels and status. Flare for the one highlight; status colours for state only.",
+    registry: "badge",
+    files: ["badge.tsx"],
+    exports: ["Badge"],
+    usage: `<Badge>Draft</Badge>
+<Badge variant="flare">New</Badge>
+<Badge variant="success" dot>Ready</Badge>`,
+    demos: [
+      { slug: "variants", title: "Variants", description: "Default, Flare and outline." },
+      { slug: "status", title: "Status", description: "Info, success, warning and danger, with an optional status dot. Use them for state, never decoration." },
+    ],
+    props: [
+      {
+        component: "Badge",
+        description: "Accepts every <span> attribute.",
+        props: [
+          { name: "variant", type: '"default" | "flare" | "outline" | "info" | "success" | "warning" | "danger"', default: '"default"', description: "Visual style." },
+          { name: "dot", type: "boolean", default: "false", description: "Adds a 6px dot in the current colour." },
+          { name: "asChild", type: "boolean", default: "false", description: "Merges badge styles onto its child, such as a link." },
+        ],
+      },
+    ],
+    rules: [
+      "Badges are pills (rounded-full); that is one of the few places pills are allowed.",
+      "Status variants describe state (Ready, Failed), never decoration.",
+    ],
+    tags: ["status", "typography"],
+    author,
+  },
+  {
+    slug: "tooltip",
+    name: "Tooltip",
+    family: "hull",
+    description: "A short label on hover or keyboard focus. Inverted colours, 6px radius, opens after 300ms.",
+    registry: "tooltip",
+    files: ["tooltip.tsx"],
+    exports: ["Tooltip", "TooltipContent", "TooltipProvider", "TooltipTrigger"],
+    usage: `<TooltipProvider>
+  <Tooltip>
+    <TooltipTrigger asChild>
+      <Button variant="ghost" size="icon" aria-label="Copy">
+        <CopyIcon />
+      </Button>
+    </TooltipTrigger>
+    <TooltipContent>Copy to clipboard</TooltipContent>
+  </Tooltip>
+</TooltipProvider>`,
+    demos: [
+      { slug: "default", title: "Default", interact: { action: "focus", selector: "button" } },
+      { slug: "shortcut", title: "With a shortcut", description: "Kbd inside a tooltip switches to the inverted colours.", interact: { action: "focus", selector: "button" } },
+      { slug: "sides", title: "Sides", description: "Top, right, bottom or left of the trigger." },
+    ],
+    props: [
+      { component: "TooltipProvider", props: [{ name: "delayDuration", type: "number", default: "300", description: "Milliseconds before a tooltip opens." }] },
+      { component: "Tooltip", props: [{ name: "open / defaultOpen / onOpenChange", type: "boolean / (open: boolean) => void", description: "Controlled or uncontrolled open state." }] },
+      {
+        component: "TooltipContent",
+        props: [
+          { name: "side", type: '"top" | "right" | "bottom" | "left"', default: '"top"', description: "Preferred side; flips when there is no room." },
+          { name: "sideOffset", type: "number", default: "6", description: "Gap from the trigger in px." },
+        ],
+      },
+    ],
+    keyboard: [
+      { keys: "Tab", action: "Focusing the trigger opens the tooltip." },
+      { keys: "Escape", action: "Closes the tooltip." },
+    ],
+    rules: [
+      "Wrap the app once in <TooltipProvider>.",
+      "Tooltips are a few words. Never put interactive content or essential information in one.",
+      "Icon-only triggers still need an aria-label.",
+    ],
+    tags: ["overlay"],
+    primitive: { name: "Radix Tooltip", href: radixHref("tooltip") },
+    author,
+  },
+  {
+    slug: "switch",
+    name: "Switch",
+    family: "hull",
+    description: "An on/off toggle for settings that apply at once. The thumb slides over 200ms.",
+    registry: "switch",
+    files: ["switch.tsx"],
+    exports: ["Switch"],
+    usage: `<div className="flex items-center gap-3">
+  <Switch id="preview-deploys" defaultChecked />
+  <label htmlFor="preview-deploys" className="text-label-md">Preview deploys</label>
+</div>`,
+    demos: [
+      { slug: "default", title: "With label" },
+      { slug: "states", title: "States", description: "Off, on and disabled." },
+    ],
+    props: [
+      {
+        component: "Switch",
+        props: [
+          { name: "checked / defaultChecked", type: "boolean", description: "Controlled or uncontrolled state." },
+          { name: "onCheckedChange", type: "(checked: boolean) => void", description: "Called when the user toggles it." },
+          { name: "disabled", type: "boolean", default: "false", description: "Dims to 40% and blocks interaction." },
+        ],
+      },
+    ],
+    keyboard: [
+      { keys: "Tab", action: "Moves focus to the switch." },
+      { keys: "Space", action: "Toggles it." },
+    ],
+    rules: [
+      "Use a switch when the change applies at once; use a checkbox inside forms that are submitted.",
+      "Always pair it with a <label htmlFor>.",
+    ],
+    tags: ["form"],
+    primitive: { name: "Radix Switch", href: radixHref("switch") },
+    author,
+  },
+  {
+    slug: "checkbox",
+    name: "Checkbox",
+    family: "hull",
+    description: "A 16px checkbox with checked, unchecked and indeterminate states.",
+    registry: "checkbox",
+    files: ["checkbox.tsx"],
+    exports: ["Checkbox"],
+    usage: `<div className="flex items-center gap-3">
+  <Checkbox id="terms" />
+  <label htmlFor="terms" className="text-label-md">Accept the terms</label>
+</div>`,
+    demos: [
+      { slug: "default", title: "With label" },
+      { slug: "indeterminate", title: "Indeterminate", description: "A parent checkbox shows a dash when only some children are checked." },
+      { slug: "states", title: "States", description: "Unchecked, checked, disabled and invalid." },
+    ],
+    props: [
+      {
+        component: "Checkbox",
+        props: [
+          { name: "checked / defaultChecked", type: 'boolean | "indeterminate"', description: "Controlled or uncontrolled state." },
+          { name: "onCheckedChange", type: '(checked: boolean | "indeterminate") => void', description: "Called when the user toggles it." },
+          { name: "disabled", type: "boolean", default: "false", description: "Dims to 40% and blocks interaction." },
+        ],
+      },
+    ],
+    keyboard: [
+      { keys: "Tab", action: "Moves focus to the checkbox." },
+      { keys: "Space", action: "Toggles it." },
+    ],
+    rules: ["Always pair it with a <label htmlFor>."],
+    tags: ["form"],
+    primitive: { name: "Radix Checkbox", href: radixHref("checkbox") },
+    author,
+  },
+  {
+    slug: "select",
+    name: "Select",
+    family: "hull",
+    description: "Pick one option from a list. The trigger looks like Input; the list opens on the overlay surface.",
+    registry: "select",
+    files: ["select.tsx"],
+    exports: ["Select", "SelectContent", "SelectGroup", "SelectItem", "SelectLabel", "SelectSeparator", "SelectTrigger", "SelectValue"],
+    usage: `<Select defaultValue="production">
+  <SelectTrigger className="w-48" aria-label="Environment">
+    <SelectValue placeholder="Environment" />
+  </SelectTrigger>
+  <SelectContent>
+    <SelectItem value="production">Production</SelectItem>
+    <SelectItem value="preview">Preview</SelectItem>
+    <SelectItem value="development">Development</SelectItem>
+  </SelectContent>
+</Select>`,
+    demos: [
+      { slug: "default", title: "Default", interact: { action: "click", selector: "[data-slot=select-trigger]" } },
+      { slug: "groups", title: "Groups", description: "Group labels use the mono eyebrow." },
+      { slug: "states", title: "States", description: "Small, disabled and invalid triggers." },
+    ],
+    props: [
+      {
+        component: "Select",
+        props: [
+          { name: "value / defaultValue", type: "string", description: "Controlled or uncontrolled value." },
+          { name: "onValueChange", type: "(value: string) => void", description: "Called when the user picks an option." },
+          { name: "disabled", type: "boolean", default: "false", description: "Disables the trigger." },
+        ],
+      },
+      { component: "SelectTrigger", props: [{ name: "size", type: '"sm" | "md"', default: '"md"', description: "32 or 36px tall." }] },
+      { component: "SelectItem", props: [{ name: "value", type: "string", description: "Required. The value this option sets." }, { name: "disabled", type: "boolean", description: "Skips the option." }] },
+    ],
+    keyboard: [
+      { keys: "Enter / Space / ↓", action: "Opens the list." },
+      { keys: "↑ ↓", action: "Moves between options." },
+      { keys: "Enter", action: "Selects the highlighted option." },
+      { keys: "Escape", action: "Closes without changing the value." },
+    ],
+    rules: [
+      "Give the trigger a visible label or an aria-label.",
+      "The selected option shows a Flare check; keep other Flare elements on the screen to a minimum.",
+    ],
+    tags: ["form", "overlay"],
+    primitive: { name: "Radix Select", href: radixHref("select") },
+    author,
+  },
+  {
+    slug: "sonar-button",
+    name: "Sonar Button",
+    family: "hull",
+    description: "Hull's signature piece. A ring ripples out from the exact point you pressed, like a sonar ping.",
+    registry: "sonar-button",
+    files: ["sonar-button.tsx"],
+    exports: ["SonarButton"],
+    usage: `<SonarButton variant="flare">Deploy now</SonarButton>`,
+    demos: [
+      { slug: "default", title: "Default", description: "Click anywhere on the button. Keyboard presses ping from the centre." },
+      { slug: "variants", title: "Variants", description: "Takes every Button variant and size." },
+    ],
+    props: [
+      {
+        component: "SonarButton",
+        description: "Takes every Button prop except asChild.",
+        props: [
+          { name: "variant", type: '"primary" | "secondary" | "ghost" | "flare"', default: '"primary"', description: "Button variant. The ring takes the text colour." },
+          { name: "size", type: '"sm" | "md" | "lg" | "icon-sm" | "icon" | "icon-lg"', default: '"md"', description: "Button size." },
+          { name: "loading", type: "boolean", default: "false", description: "Button loading state. No ring while loading or disabled." },
+        ],
+      },
+    ],
+    keyboard: [{ keys: "Enter / Space", action: "Activates the button and pings from the centre." }],
+    rules: [
+      "Signature effects are opt-in: use Sonar Button for one important action, not for every button.",
+      "With reduced motion there is no ring; the button still works.",
+      "The ring animates transform and opacity only.",
+    ],
+    tags: ["action", "motion"],
+    signature: true,
+    author,
+  },
+]

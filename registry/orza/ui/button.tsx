@@ -7,7 +7,7 @@ import { cn } from "@/lib/orza-utils"
 export const buttonVariants = cva(
   [
     "relative inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap select-none",
-    "transition-[color,background-color,box-shadow,transform] duration-150 ease-standard",
+    "transition-[color,background-color,box-shadow,scale] duration-150 ease-standard",
     "motion-safe:not-disabled:active:scale-[0.98] active:duration-100 active:ease-out",
     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-flare",
     "disabled:cursor-not-allowed disabled:opacity-40",
