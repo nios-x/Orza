@@ -20,7 +20,7 @@ Each phase ends with the gate written in its section below. v0.1, v0.5 and v1.0 
 
 Prove the whole pipeline with one throwaway component before building any real ones. If install works on day 7, every later phase is just adding files.
 
-- [ ] Create the `nios-x/orza` repo: Next.js (App Router), TypeScript, Tailwind CSS v4, pnpm.
+- [x] Create the `nios-x/orza` repo: Next.js (App Router), TypeScript, Tailwind CSS v4, pnpm.
 - [ ] Run `shadcn init`; install `motion`, `geist`, `lucide-react`, `clsx`, `tailwind-merge`.
 - [ ] Move the DESIGN.md tokens into `app/globals.css` under `@theme`, dark by default with a `.light` class.
 - [ ] Add `registry.json` with a `hello` component and a `registry:build` script (`shadcn build`, which writes `public/r/*.json`).
