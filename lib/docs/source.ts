@@ -36,9 +36,10 @@ export function toInstalledImports(code: string) {
   return code.replaceAll("@/registry/orza/ui/", "@/components/ui/")
 }
 
-/** A source file from this repo, with imports as an installed project sees them. */
-export function readSource(file: string) {
-  return toInstalledImports(fs.readFileSync(path.join(process.cwd(), file), "utf8")).trimEnd()
+/** A demo's source, with imports as an installed project sees them. */
+export function readDemoSource(component: string, demo: string) {
+  const file = path.join(process.cwd(), "components", "demos", component, `${demo}.tsx`)
+  return toInstalledImports(fs.readFileSync(file, "utf8")).trimEnd()
 }
 
 /** Highlighted HTML for a code string. Cached for the life of the build. */

@@ -1,10 +1,9 @@
-import { notFound } from "next/navigation"
 import type { ReactNode } from "react"
 
 import { CodeBlock } from "@/components/docs/code-block"
 import { PreviewTabs } from "@/components/docs/preview-tabs"
-import { demoPath, demos } from "@/components/demos"
-import { readSource } from "@/lib/docs/source"
+import { DemoView } from "@/components/docs/demo-view"
+import { readDemoSource } from "@/lib/docs/source"
 import type { ComponentDoc, DemoDoc } from "@/lib/docs/types"
 import { cn } from "@/lib/orza-utils"
 
@@ -23,23 +22,16 @@ export function PreviewStage({ children, className }: { children: ReactNode; cla
   )
 }
 
-export function getDemo(component: string, demo: string) {
-  const Demo = demos[component]?.[demo]
-  if (!Demo) notFound()
-  return Demo
-}
-
 /** Preview and Code tabs for one demo of a component. */
 export async function ComponentPreview({ doc, demo }: { doc: ComponentDoc; demo: DemoDoc }) {
-  const Demo = getDemo(doc.slug, demo.slug)
-  const code = readSource(demoPath(doc.slug, demo.slug))
+  const code = readDemoSource(doc.slug, demo.slug)
 
   return (
     <PreviewTabs
       label={`${doc.name}: ${demo.title}`}
       preview={
         <PreviewStage>
-          <Demo />
+          <DemoView component={doc.slug} demo={demo.slug} />
         </PreviewStage>
       }
       code={<CodeBlock code={code} />}
