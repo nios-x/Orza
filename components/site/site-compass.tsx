@@ -26,11 +26,8 @@ export function SiteCompass({ families }: { families: CompassFamily[] }) {
 
   return (
     <Compass>
-      {/* Icon only under sm: the label and shortcut hide, the accessible name stays. */}
-      <CompassTrigger
-        aria-label="Search components"
-        className="max-sm:w-9 max-sm:justify-center max-sm:px-0 max-sm:[&>kbd]:hidden max-sm:[&>span]:hidden"
-      >
+      {/* Icon only under sm: the shortcut hides and the label stays for screen readers. */}
+      <CompassTrigger className="max-sm:w-9 max-sm:justify-center max-sm:px-0 max-sm:[&>kbd]:hidden max-sm:[&>span]:sr-only">
         Search components
       </CompassTrigger>
       <CompassContent label="Search orza">

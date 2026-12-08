@@ -1,6 +1,14 @@
-import { expect, test } from "@playwright/test"
+import { expect, test, type Page } from "@playwright/test"
 
 import { gotoDemo } from "./helpers"
+
+/** Presses the shortcut until the page has hydrated and the palette opens. */
+async function openSiteCompass(page: Page) {
+  await expect(async () => {
+    await page.keyboard.press("ControlOrMeta+k")
+    await expect(page.getByRole("dialog", { name: "Search orza" })).toBeVisible({ timeout: 1000 })
+  }).toPass()
+}
 
 // Definition of done, checks 2-4, for Rigging: keyboard use, visible focus
 // and reduced motion. The site's own header runs on Navbar and Compass, so
@@ -102,9 +110,7 @@ test("compass: opens from its trigger, filters, and selects with the keyboard", 
 
 test("compass: the site's ⌘K / Ctrl K opens it and Enter navigates", async ({ page }) => {
   await page.goto("/docs")
-  await page.keyboard.press("ControlOrMeta+k")
-  const dialog = page.getByRole("dialog", { name: "Search orza" })
-  await expect(dialog).toBeVisible()
+  await openSiteCompass(page)
   await page.getByRole("combobox").fill("sonar")
   await page.keyboard.press("Enter")
   await expect(page).toHaveURL(/\/components\/sonar-button$/)
@@ -113,7 +119,7 @@ test("compass: the site's ⌘K / Ctrl K opens it and Enter navigates", async ({ 
 
 test("compass: arrow keys move the selection and Escape closes", async ({ page }) => {
   await page.goto("/components")
-  await page.keyboard.press("ControlOrMeta+k")
+  await openSiteCompass(page)
   await expect(page.getByRole("option").first()).toHaveAttribute("aria-selected", "true")
   await page.keyboard.press("ArrowDown")
   await expect(page.getByRole("option").nth(1)).toHaveAttribute("aria-selected", "true")
