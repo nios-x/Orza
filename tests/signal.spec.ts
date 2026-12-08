@@ -11,8 +11,11 @@ test("toast: appears, is announced, and closes from the keyboard", async ({ page
   await expect(toast).toBeVisible()
   await expect(toast).toContainText("Deployed to production")
   await expect(page.getByRole("region", { name: /Notifications/ })).toBeAttached()
-  // F8 jumps to the toasts; Tab reaches Close.
+  // F8 jumps to the toast region; Tab reaches the toast, then Close.
   await page.keyboard.press("F8")
+  await page.keyboard.press("Tab")
+  await expect(toast).toBeFocused()
+  await expect(toast).toHaveCSS("outline-style", "solid")
   await page.keyboard.press("Tab")
   await expect(page.getByRole("button", { name: "Close" })).toBeFocused()
   await page.keyboard.press("Enter")
