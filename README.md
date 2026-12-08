@@ -104,53 +104,43 @@ Browse all of them, with live previews that play on hover, at **[orza.rwaft.live
 
 ## Theming
 
-orza reads its colours from CSS variables, so every component follows your theme automatically. Add the tokens to your global CSS (Tailwind CSS v4):
+orza reads its colours, type scale, radius, shadows and easing curves from CSS variables. You don't paste them by hand: every orza component depends on `@orza/theme`, so the first `shadcn add @orza/...` writes the tokens into your global CSS. To add only the tokens:
 
-```css
-@import "tailwindcss";
-
-@theme {
-  --color-background: #050505;
-  --color-surface: #0a0a0b;
-  --color-surface-raised: #111113;
-  --color-surface-overlay: #18181b;
-  --color-border: #1f1f23;
-  --color-border-strong: #2e2e33;
-  --color-primary: #ededed;
-  --color-on-primary: #050505;
-  --color-secondary: #a1a1aa;
-  --color-tertiary: #808089;
-  --color-flare: #ff5b1f;
-  --color-on-flare: #0a0a0a;
-
-  --font-sans: "Geist", "Inter", system-ui, sans-serif;
-  --font-mono: "Geist Mono", ui-monospace, monospace;
-  --font-serif: "Instrument Serif", Georgia, serif;
-
-  --radius-md: 10px;
-  --radius-lg: 14px;
-  --radius-xl: 20px;
-}
-
-/* light theme */
-.light {
-  --color-background: #ffffff;
-  --color-surface: #fafafa;
-  --color-surface-raised: #f4f4f5;
-  --color-border: #e4e4e7;
-  --color-primary: #0a0a0a;
-  --color-on-primary: #fafafa;
-  --color-secondary: #52525b;
-  --color-tertiary: #71717a;
-  --color-flare: #c2410c;
-}
+```bash
+npx shadcn@latest add @orza/theme
 ```
 
-**Already ran `shadcn init`?** Its theme block uses some of the same names (`background`, `primary`, `secondary`, `border`). Replace those values with the ones above. If you also use shadcn's stock components, check their secondary buttons, because orza uses `secondary` for muted text.
+The theme is **dark by default**. Add the `light` class to `<html>`, or to any element, for the light theme:
 
-**Want a different accent?** Change `--color-flare` and `--color-on-flare`. Keep the pair at a contrast of at least 4.5:1.
+```html
+<html class="light">
+```
 
-**Fonts:** Geist Sans and Geist Mono come from the `geist` npm package. Instrument Serif is on Google Fonts.
+The raw values live in `:root` (dark) and `.light`, and `@theme inline` maps them to utilities such as `bg-surface`, `text-secondary`, `text-label-md`, `shadow-raised` and `ease-enter`. The source of truth is [`app/globals.css`](./app/globals.css); `pnpm registry:build` copies it into the theme item.
+
+### Token names
+
+Some orza names are the same as shadcn's default theme, but they mean different things:
+
+| Name | orza | shadcn |
+| --- | --- | --- |
+| `primary` | Off-white text and the primary button fill | Button fill, paired with `primary-foreground` |
+| `secondary` | Muted grey text | Secondary button fill |
+| `background`, `border` | orza's near-black stage and hairline | Your existing values |
+
+What this means in a project that already ran `shadcn init`:
+
+- **orza's values win** for `--background`, `--primary`, `--secondary` and `--border` in `:root`, so stock shadcn components that use them change colour. Check stock secondary buttons, because orza's `secondary` is a text colour.
+- **Your `@theme` entries win** where both define one: `--radius-sm` to `--radius-xl` and `--font-sans`. orza components then use your radius scale instead of orza's (10px buttons, 14px cards, 20px tiles). To get orza's exact radii, set them in your `@theme inline` block: `--radius-sm: 6px; --radius-md: 10px; --radius-lg: 14px; --radius-xl: 20px;`.
+- **A `.dark` class** from shadcn overrides orza's dark values for the shared names. orza is already dark, so you don't need it.
+
+A namespaced `--orza-*` prefix is under consideration before v1.0.
+
+**Want a different accent?** Change `--flare` and `--on-flare` (and their `.light` versions). Keep each pair at a contrast of at least 4.5:1.
+
+**Fonts:** Geist Sans and Geist Mono come from the `geist` npm package (`--font-geist-sans`, `--font-geist-mono`). Instrument Serif is on Google Fonts (`--font-instrument-serif`).
+
+**Class merging:** orza components import `cn` from `lib/orza-utils.ts`, which the CLI adds for you. It registers orza's token names, because a stock `cn` or `tailwind-merge` reads `text-label-md` as a colour and drops it next to `text-secondary`.
 
 The full system (colour roles, type scale, spacing, elevation, motion timings and component rules) is in **[DESIGN.md](./DESIGN.md)**.
 
