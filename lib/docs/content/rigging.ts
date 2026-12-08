@@ -21,7 +21,6 @@ export const rigging: ComponentDoc[] = [
       "NavbarActions",
       "NavbarMenuToggle",
       "NavbarMenu",
-      "navbarLinkClass",
     ],
     usage: `<Navbar>
   <NavbarContent>
@@ -58,8 +57,11 @@ export const rigging: ComponentDoc[] = [
       },
       {
         component: "NavbarLink",
-        description: "An <a>. For Next.js, give <Link> the navbarLinkClass instead.",
-        props: [{ name: "active", type: "boolean", default: "false", description: "Marks the current page with aria-current." }],
+        description: "An <a>. Also accepts its attributes.",
+        props: [
+          { name: "active", type: "boolean", default: "false", description: "Marks the current page with aria-current." },
+          { name: "asChild", type: "boolean", default: "false", description: "Styles your router's link instead, such as a Next.js <Link>." },
+        ],
       },
       {
         component: "NavbarMenuToggle",

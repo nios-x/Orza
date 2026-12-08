@@ -103,7 +103,7 @@ export function SelectItem({ className, children, ...props }: ComponentProps<typ
         "relative flex h-8 w-full cursor-default items-center gap-2 rounded-sm pr-8 pl-2",
         "text-body-md text-secondary outline-none select-none",
         "transition-colors duration-150 ease-standard",
-        "data-highlighted:bg-surface-raised data-highlighted:text-primary data-[state=checked]:text-primary",
+        "data-highlighted:bg-primary/8 data-highlighted:text-primary data-[state=checked]:text-primary",
         "data-disabled:pointer-events-none data-disabled:opacity-40",
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className

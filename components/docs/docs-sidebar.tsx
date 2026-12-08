@@ -1,39 +1,41 @@
 import { NavLink } from "@/components/site/nav-link"
 import { docsByFamily } from "@/lib/docs/components"
+import { familyEyebrow } from "@/lib/docs/families"
+import { SidebarContent, SidebarGroup, SidebarItem } from "@/registry/orza/ui/sidebar"
 
-const linkClass =
-  "flex h-8 items-center justify-between rounded-md px-3 text-body-md text-secondary transition-colors hover:bg-surface-raised hover:text-primary data-active:bg-surface-raised data-active:text-primary"
-
+/** The docs navigation, built from orza's own Sidebar parts. */
 export function DocsSidebar() {
   return (
-    <nav aria-label="Docs" className="flex flex-col gap-6 py-8 pr-4">
-      <div className="flex flex-col gap-1">
-        <p className="px-3 pb-1 font-mono text-eyebrow text-tertiary uppercase">Get started</p>
-        <NavLink href="/docs" exact className={linkClass}>
-          Introduction
-        </NavLink>
-        <NavLink href="/components" exact className={linkClass}>
-          All components
-        </NavLink>
-      </div>
+    <SidebarContent aria-label="Docs" className="overflow-visible py-8 pr-4 pl-0">
+      <SidebarGroup label="Get started">
+        <SidebarItem asChild>
+          <NavLink href="/docs" exact>
+            Introduction
+          </NavLink>
+        </SidebarItem>
+        <SidebarItem asChild>
+          <NavLink href="/components" exact>
+            All components
+          </NavLink>
+        </SidebarItem>
+      </SidebarGroup>
       {docsByFamily().map(({ family, docs }) => (
-        <div key={family.slug} className="flex flex-col gap-1">
-          <p className="px-3 pb-1 font-mono text-eyebrow text-tertiary uppercase">
-            {family.number} / {family.name}
-          </p>
+        <SidebarGroup key={family.slug} label={familyEyebrow(family.slug)}>
           {docs.map((doc) => (
-            <NavLink key={doc.slug} href={`/components/${doc.slug}`} className={linkClass}>
-              {doc.name}
-              {doc.signature ? (
-                <span className="flex items-center">
-                  <span aria-hidden className="size-1.5 rounded-full bg-flare" />
-                  <span className="sr-only">, signature piece</span>
-                </span>
-              ) : null}
-            </NavLink>
+            <SidebarItem key={doc.slug} asChild>
+              <NavLink href={`/components/${doc.slug}`} className="justify-between">
+                {doc.name}
+                {doc.signature ? (
+                  <span className="flex items-center">
+                    <span aria-hidden className="size-1.5 rounded-full bg-flare" />
+                    <span className="sr-only">, signature piece</span>
+                  </span>
+                ) : null}
+              </NavLink>
+            </SidebarItem>
           ))}
-        </div>
+        </SidebarGroup>
       ))}
-    </nav>
+    </SidebarContent>
   )
 }

@@ -2,45 +2,73 @@ import { ArrowUpRightIcon } from "lucide-react"
 import Link from "next/link"
 
 import { NavLink } from "@/components/site/nav-link"
+import { SiteCompass, type CompassFamily } from "@/components/site/site-compass"
 import { ThemeToggle } from "@/components/site/theme-toggle"
+import { docsByFamily } from "@/lib/docs/components"
+import { familyEyebrow } from "@/lib/docs/families"
 import { site } from "@/lib/docs/site"
+import {
+  Navbar,
+  NavbarActions,
+  NavbarBrand,
+  NavbarContent,
+  NavbarLink,
+  NavbarLinks,
+  NavbarMenu,
+  NavbarMenuToggle,
+} from "@/registry/orza/ui/navbar"
 
 const links = [
   { href: "/docs", label: "Docs" },
   { href: "/components", label: "Components" },
 ]
 
-const linkClass =
-  "inline-flex h-8 items-center rounded-md px-3 text-label-md text-secondary transition-colors hover:text-primary data-active:text-primary"
+/** Only what the palette needs, so the client bundle skips the docs content. */
+function compassFamilies(): CompassFamily[] {
+  return docsByFamily().map(({ family, docs }) => ({
+    slug: family.slug,
+    name: family.name,
+    heading: familyEyebrow(family.slug),
+    entries: docs.map((doc) => ({ slug: doc.slug, name: doc.name, tags: doc.tags, signature: doc.signature })),
+  }))
+}
 
+/** The site's own header: orza Navbar, Compass and the theme toggle. */
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background">
-      <div className="mx-auto flex h-14 max-w-page items-center gap-4 px-4 sm:px-6">
-        <Link
-          href="/"
-          className="rounded-sm text-title-md text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-flare"
-        >
-          orza
-        </Link>
-        <nav aria-label="Main" className="flex items-center gap-1">
+    <Navbar>
+      <NavbarContent>
+        <NavbarBrand asChild>
+          <Link href="/">orza</Link>
+        </NavbarBrand>
+        <NavbarLinks aria-label="Main">
           {links.map((link) => (
-            <NavLink key={link.href} href={link.href} className={linkClass}>
-              {link.label}
-            </NavLink>
+            <NavbarLink key={link.href} asChild>
+              <NavLink href={link.href}>{link.label}</NavLink>
+            </NavbarLink>
           ))}
-        </nav>
-        <div className="ml-auto flex items-center gap-1">
-          <a
-            href={site.github}
-            className="inline-flex h-8 items-center gap-1 rounded-md px-3 text-label-md text-secondary transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-flare"
-          >
+        </NavbarLinks>
+        <NavbarActions>
+          <SiteCompass families={compassFamilies()} />
+          <NavbarLink href={site.github} className="max-md:hidden">
             GitHub
-            <ArrowUpRightIcon aria-hidden className="size-4" strokeWidth={1.5} />
-          </a>
+            <ArrowUpRightIcon aria-hidden strokeWidth={1.5} />
+          </NavbarLink>
           <ThemeToggle />
-        </div>
-      </div>
-    </header>
+          <NavbarMenuToggle />
+        </NavbarActions>
+      </NavbarContent>
+      <NavbarMenu>
+        {links.map((link) => (
+          <NavbarLink key={link.href} asChild>
+            <NavLink href={link.href}>{link.label}</NavLink>
+          </NavbarLink>
+        ))}
+        <NavbarLink href={site.github}>
+          GitHub
+          <ArrowUpRightIcon aria-hidden strokeWidth={1.5} />
+        </NavbarLink>
+      </NavbarMenu>
+    </Navbar>
   )
 }

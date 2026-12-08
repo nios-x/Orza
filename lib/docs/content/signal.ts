@@ -119,7 +119,7 @@ toast.danger("Build failed at step 3", {
     registry: "skeleton",
     files: ["skeleton.tsx"],
     exports: ["Skeleton", "SkeletonText"],
-    usage: `<div aria-busy="true" aria-label="Loading project">
+    usage: `<div role="status" aria-busy="true" aria-label="Loading project">
   <Skeleton className="size-9 rounded-full" />
   <SkeletonText lines={3} />
 </div>`,
@@ -132,7 +132,7 @@ toast.danger("Build failed at step 3", {
       },
     ],
     rules: [
-      "Skeletons are hidden from screen readers; put aria-busy and a label on the region that is loading.",
+      "Skeletons are hidden from screen readers; give the loading region role=\"status\", aria-busy and an aria-label.",
       "Match the shape of the real content so nothing jumps when it arrives.",
       "The pulse is opacity only and stops with reduced motion.",
     ],
