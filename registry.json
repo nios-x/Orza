@@ -96,6 +96,10 @@
           "animate-exit": "orza-exit 160ms cubic-bezier(0.4, 0, 1, 1) forwards",
           "animate-fade-in": "orza-fade-in 150ms ease-out",
           "animate-fade-out": "orza-fade-out 150ms ease-in forwards",
+          "animate-beacon": "orza-beacon 1.6s cubic-bezier(0, 0, 0.2, 1) infinite",
+          "animate-progress": "orza-progress 1.4s cubic-bezier(0.65, 0, 0.35, 1) infinite",
+          "animate-skeleton": "orza-skeleton 2s ease-in-out infinite",
+          "animate-swipe-out": "orza-swipe-out 160ms cubic-bezier(0.4, 0, 1, 1) forwards",
           "container-page": "1200px"
         }
       },
@@ -178,6 +182,38 @@
           "to": {
             "opacity": "0"
           }
+        },
+        "@keyframes orza-beacon": {
+          "0%": {
+            "opacity": "0.6",
+            "transform": "scale(1)"
+          },
+          "80%,\n  100%": {
+            "opacity": "0",
+            "transform": "scale(2.75)"
+          }
+        },
+        "@keyframes orza-progress": {
+          "from": {
+            "transform": "translateX(-100%)"
+          },
+          "to": {
+            "transform": "translateX(250%)"
+          }
+        },
+        "@keyframes orza-skeleton": {
+          "50%": {
+            "opacity": "0.5"
+          }
+        },
+        "@keyframes orza-swipe-out": {
+          "from": {
+            "transform": "translateX(var(--radix-toast-swipe-end-x, 0))"
+          },
+          "to": {
+            "opacity": "0",
+            "transform": "translateX(calc(100% + 24px))"
+          }
         }
       }
     },
@@ -193,6 +229,19 @@
       "files": [
         {
           "path": "lib/orza-utils.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "motion",
+      "type": "registry:lib",
+      "title": "orza motion",
+      "description": "Spring presets, durations and easing curves from DESIGN.md, for motion/react.",
+      "author": "nios-x <https://github.com/nios-x>",
+      "files": [
+        {
+          "path": "lib/orza-motion.ts",
           "type": "registry:lib"
         }
       ]
@@ -418,6 +467,261 @@
       ],
       "categories": [
         "hull",
+        "signature"
+      ]
+    },
+    {
+      "name": "navbar",
+      "type": "registry:ui",
+      "title": "Navbar",
+      "description": "A sticky 56px bar with a 12px backdrop blur; the hairline underneath appears once the page scrolls.",
+      "author": "nios-x <https://github.com/nios-x>",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@orza/theme",
+        "@orza/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/orza/ui/navbar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "rigging"
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Radix Tabs with a hairline underline that slides to the active trigger (Motion layoutId).",
+      "author": "nios-x <https://github.com/nios-x>",
+      "dependencies": [
+        "motion",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "@orza/theme",
+        "@orza/utils",
+        "@orza/motion"
+      ],
+      "files": [
+        {
+          "path": "registry/orza/ui/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "rigging"
+      ]
+    },
+    {
+      "name": "dock",
+      "type": "registry:ui",
+      "title": "Dock",
+      "description": "Icon buttons that magnify around the pointer, animating scale only.",
+      "author": "nios-x <https://github.com/nios-x>",
+      "dependencies": [
+        "motion",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "@orza/theme",
+        "@orza/utils",
+        "@orza/motion"
+      ],
+      "files": [
+        {
+          "path": "registry/orza/ui/dock.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "rigging"
+      ]
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "title": "Sidebar",
+      "description": "A 240px app sidebar with grouped links under mono eyebrows, a header and a footer.",
+      "author": "nios-x <https://github.com/nios-x>",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "@orza/theme",
+        "@orza/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/orza/ui/sidebar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "rigging"
+      ]
+    },
+    {
+      "name": "bento-grid",
+      "type": "registry:ui",
+      "title": "Bento Grid",
+      "description": "A 12-column feature grid whose cells share a 1px border-coloured gap.",
+      "author": "nios-x <https://github.com/nios-x>",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "@orza/theme",
+        "@orza/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/orza/ui/bento-grid.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "rigging"
+      ]
+    },
+    {
+      "name": "compass",
+      "type": "registry:ui",
+      "title": "Compass",
+      "description": "Rigging's signature piece: the ⌘K command palette on cmdk and a Radix Dialog, grouped by family.",
+      "author": "nios-x <https://github.com/nios-x>",
+      "dependencies": [
+        "cmdk",
+        "lucide-react",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "@orza/theme",
+        "@orza/utils",
+        "@orza/kbd"
+      ],
+      "files": [
+        {
+          "path": "registry/orza/ui/compass.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "rigging",
+        "signature"
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "Radix Toast with a toast() function you can call from anywhere. Swipe to dismiss.",
+      "author": "nios-x <https://github.com/nios-x>",
+      "dependencies": [
+        "lucide-react",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "@orza/theme",
+        "@orza/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/orza/ui/toast.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "signal"
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "A 4px progress bar, determinate or indeterminate, moved with transform only.",
+      "author": "nios-x <https://github.com/nios-x>",
+      "dependencies": [
+        "class-variance-authority",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "@orza/theme",
+        "@orza/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/orza/ui/progress.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "signal"
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "Placeholder blocks with a slow opacity pulse that stops with reduced motion.",
+      "author": "nios-x <https://github.com/nios-x>",
+      "registryDependencies": [
+        "@orza/theme",
+        "@orza/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/orza/ui/skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "signal"
+      ]
+    },
+    {
+      "name": "empty-state",
+      "type": "registry:ui",
+      "title": "Empty State",
+      "description": "Icon, title, one line on what to do, and up to two actions, on a dashed hairline.",
+      "author": "nios-x <https://github.com/nios-x>",
+      "registryDependencies": [
+        "@orza/theme",
+        "@orza/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/orza/ui/empty-state.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "signal"
+      ]
+    },
+    {
+      "name": "beacon",
+      "type": "registry:ui",
+      "title": "Beacon",
+      "description": "Signal's signature piece: a live-status dot with a fading ring.",
+      "author": "nios-x <https://github.com/nios-x>",
+      "registryDependencies": [
+        "@orza/theme",
+        "@orza/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/orza/ui/beacon.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "signal",
         "signature"
       ]
     }
