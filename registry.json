@@ -92,6 +92,10 @@
           "ease-enter": "cubic-bezier(0.22, 1, 0.36, 1)",
           "ease-exit": "cubic-bezier(0.4, 0, 1, 1)",
           "ease-reveal": "cubic-bezier(0.16, 1, 0.3, 1)",
+          "animate-enter": "orza-enter 240ms cubic-bezier(0.22, 1, 0.36, 1)",
+          "animate-exit": "orza-exit 160ms cubic-bezier(0.4, 0, 1, 1) forwards",
+          "animate-fade-in": "orza-fade-in 150ms ease-out",
+          "animate-fade-out": "orza-fade-out 150ms ease-in forwards",
           "container-page": "1200px"
         }
       },
@@ -144,10 +148,36 @@
           "--flare-hover": "#9a3412",
           "--flare-muted": "#c2410c14",
           "--on-flare": "#fafafa",
+          "--info": "#0063d1",
+          "--success": "#007339",
+          "--warning": "#a35200",
+          "--danger": "#bf1029",
           "--highlight": "transparent",
           "--shadow-ambient": "rgb(0 0 0 / 0.3)",
           "--shadow-deep": "rgb(0 0 0 / 0.35)",
           "color-scheme": "light"
+        },
+        "@keyframes orza-enter": {
+          "from": {
+            "opacity": "0",
+            "transform": "scale(0.96)"
+          }
+        },
+        "@keyframes orza-exit": {
+          "to": {
+            "opacity": "0",
+            "transform": "scale(0.96)"
+          }
+        },
+        "@keyframes orza-fade-in": {
+          "from": {
+            "opacity": "0"
+          }
+        },
+        "@keyframes orza-fade-out": {
+          "to": {
+            "opacity": "0"
+          }
         }
       }
     },
@@ -182,6 +212,213 @@
           "path": "registry/orza/ui/hello.tsx",
           "type": "registry:ui"
         }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Four variants (primary, secondary, ghost, flare), three sizes, square icon sizes and a loading state that keeps its width.",
+      "author": "nios-x <https://github.com/nios-x>",
+      "dependencies": [
+        "class-variance-authority",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "@orza/theme",
+        "@orza/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/orza/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "hull"
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "36px text field. Surface fill, hairline, raised fill and Flare ring on focus.",
+      "author": "nios-x <https://github.com/nios-x>",
+      "registryDependencies": [
+        "@orza/theme",
+        "@orza/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/orza/ui/input.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "hull"
+      ]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "Keyboard key in Geist Mono, plus KbdGroup for combinations.",
+      "author": "nios-x <https://github.com/nios-x>",
+      "registryDependencies": [
+        "@orza/theme",
+        "@orza/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/orza/ui/kbd.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "hull"
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "Pill label with default, flare, outline and status variants and an optional status dot.",
+      "author": "nios-x <https://github.com/nios-x>",
+      "dependencies": [
+        "class-variance-authority",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "@orza/theme",
+        "@orza/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/orza/ui/badge.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "hull"
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "Inverted label on hover or keyboard focus, built on Radix Tooltip.",
+      "author": "nios-x <https://github.com/nios-x>",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "@orza/theme",
+        "@orza/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/orza/ui/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "hull"
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "On/off toggle built on Radix Switch. The thumb slides over 200ms.",
+      "author": "nios-x <https://github.com/nios-x>",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "@orza/theme",
+        "@orza/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/orza/ui/switch.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "hull"
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "16px checkbox with checked, unchecked and indeterminate states, built on Radix Checkbox.",
+      "author": "nios-x <https://github.com/nios-x>",
+      "dependencies": [
+        "radix-ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@orza/theme",
+        "@orza/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/orza/ui/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "hull"
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "Single-choice list on the overlay surface, built on Radix Select.",
+      "author": "nios-x <https://github.com/nios-x>",
+      "dependencies": [
+        "radix-ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@orza/theme",
+        "@orza/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/orza/ui/select.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "hull"
+      ]
+    },
+    {
+      "name": "sonar-button",
+      "type": "registry:ui",
+      "title": "Sonar Button",
+      "description": "Hull's signature piece: a ring ripples out from the exact point you pressed.",
+      "author": "nios-x <https://github.com/nios-x>",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@orza/theme",
+        "@orza/utils",
+        "@orza/button"
+      ],
+      "files": [
+        {
+          "path": "registry/orza/ui/sonar-button.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "hull",
+        "signature"
       ]
     }
   ]

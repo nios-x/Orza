@@ -3,12 +3,8 @@
 import { MoonIcon, SunIcon } from "lucide-react"
 import { useSyncExternalStore } from "react"
 
+import { themeStorageKey } from "@/lib/theme"
 import { Button } from "@/registry/orza/ui/button"
-
-export const themeStorageKey = "orza-theme"
-
-/** Runs before paint (see app/layout.tsx) so the stored theme never flashes. */
-export const themeScript = `try{if(localStorage.getItem("${themeStorageKey}")==="light")document.documentElement.classList.add("light")}catch(e){}`
 
 function subscribe(onChange: () => void) {
   const observer = new MutationObserver(onChange)

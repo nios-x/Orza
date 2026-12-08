@@ -1,8 +1,8 @@
-import { ArrowUpRight } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { CopyButton } from "@/components/site/copy-button";
 import { GridRow } from "@/components/site/grid";
+import { SiteHeader } from "@/components/site/site-header";
 import { Hello } from "@/registry/orza/ui/hello";
 
 const installCommand = "npx shadcn@latest add @orza/hello";
@@ -61,27 +61,7 @@ function Eyebrow({ children }: { children: ReactNode }) {
 export default function Home() {
   return (
     <>
-      <header className="px-4 sm:px-6">
-        <div className="mx-auto flex h-14 max-w-page items-center justify-between border-x border-dashed border-border px-4 sm:px-6">
-          <span className="text-title-md text-primary">orza</span>
-          <nav aria-label="External" className="flex items-center gap-1">
-            <a
-              href="https://github.com/nios-x/orza"
-              className="inline-flex h-8 items-center gap-1 rounded-md px-3 text-label-sm text-secondary transition-colors hover:bg-surface-raised hover:text-primary"
-            >
-              GitHub
-              <ArrowUpRight aria-hidden className="size-4" strokeWidth={1.5} />
-            </a>
-            <a
-              href="https://rwaft.live"
-              className="inline-flex h-8 items-center gap-1 rounded-md px-3 text-label-sm text-secondary transition-colors hover:bg-surface-raised hover:text-primary"
-            >
-              Rwaft
-              <ArrowUpRight aria-hidden className="size-4" strokeWidth={1.5} />
-            </a>
-          </nav>
-        </div>
-      </header>
+      <SiteHeader />
 
       <main>
         <GridRow className="grid gap-12 px-4 py-16 sm:px-12 sm:py-24 lg:grid-cols-12 lg:gap-6">

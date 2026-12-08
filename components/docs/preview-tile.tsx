@@ -1,0 +1,44 @@
+import Link from "next/link"
+
+import { DemoView } from "@/components/docs/demo-view"
+import { CopyPromptButton } from "@/components/docs/copy-prompt-button"
+import { CopyButton } from "@/components/site/copy-button"
+import { buildPrompt, installCommand } from "@/lib/docs/prompt"
+import type { ComponentDoc } from "@/lib/docs/types"
+
+/**
+ * Gallery tile (DESIGN.md, Preview tile): a 280px stage with the live demo,
+ * then name, author and tags, then Copy prompt and Install. The whole tile
+ * links to the component page; the stage itself is inert.
+ */
+export function PreviewTile({ doc }: { doc: ComponentDoc }) {
+  return (
+    <article className="group relative flex flex-col gap-4">
+      <div
+        inert
+        className="flex h-70 items-center justify-center overflow-hidden rounded-xl bg-background p-6 shadow-hairline transition-shadow duration-150 group-hover:shadow-raised"
+      >
+        <DemoView component={doc.slug} demo={doc.demos[0].slug} />
+      </div>
+      <div className="flex items-start justify-between gap-4 px-1">
+        <div className="flex min-w-0 flex-col gap-1">
+          <h3 className="text-title-md text-primary">
+            <Link
+              href={`/components/${doc.slug}`}
+              className="rounded-sm after:absolute after:inset-0 after:rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-flare"
+            >
+              {doc.name}
+            </Link>
+          </h3>
+          <p className="text-body-sm text-tertiary">
+            {doc.author} · {doc.tags.join(", ")}
+          </p>
+        </div>
+        <div className="relative z-10 flex shrink-0 items-center gap-1">
+          <CopyPromptButton prompt={buildPrompt(doc)} name={doc.name} variant="ghost" size="sm" />
+          <CopyButton value={installCommand(doc)} label={`Copy install command for ${doc.name}`} />
+        </div>
+      </div>
+    </article>
+  )
+}

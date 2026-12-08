@@ -244,3 +244,29 @@
     }
   }
 }
+
+/* Site-only: syntax colours for docs code blocks (lib/docs/source.ts). */
+.code {
+  --shiki-foreground: var(--primary);
+  --shiki-background: transparent;
+  --shiki-token-constant: var(--primary);
+  --shiki-token-string: var(--secondary);
+  --shiki-token-string-expression: var(--secondary);
+  --shiki-token-comment: var(--tertiary);
+  --shiki-token-keyword: var(--tertiary);
+  --shiki-token-parameter: var(--primary);
+  --shiki-token-function: var(--primary);
+  --shiki-token-punctuation: var(--tertiary);
+  --shiki-token-link: var(--flare);
+}
+
+.code pre {
+  padding: 1rem;
+  width: max-content;
+  min-width: 100%;
+}
+
+.code pre:focus-visible {
+  outline: 2px solid var(--flare);
+  outline-offset: -2px;
+}
