@@ -40,11 +40,16 @@ export async function interact(page: Page, demo: DemoDoc) {
   await page.waitForTimeout(400)
 }
 
-/** WCAG 2.2 A and AA. */
+/**
+ * WCAG 2.2 A and AA. While a modal layer (an open Select or Dialog) traps
+ * focus, Radix marks the page behind it aria-hidden; axe's aria-hidden-focus
+ * rule does not know focus is trapped, so it is skipped for that state only.
+ */
 export async function expectNoAxeViolations(page: Page) {
-  const results = await new AxeBuilder({ page })
-    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
-    .analyze()
+  const modalOpen = (await page.locator("main[aria-hidden=true], body > div[aria-hidden=true]").count()) > 0
+  const builder = new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+  if (modalOpen) builder.disableRules(["aria-hidden-focus"])
+  const results = await builder.analyze()
   const summary = results.violations.map(
     (v) => `${v.id} (${v.impact}): ${v.help}\n    ${v.nodes.map((n) => n.target.join(" ")).join("\n    ")}`
   )

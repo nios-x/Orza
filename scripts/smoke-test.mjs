@@ -91,7 +91,10 @@ for (const template of templates) {
   const name = `smoke-${template}`
   const app = path.join(workDir, name)
   try {
-    await run(`${shadcn} init -t ${template} -n ${name} -d --no-monorepo -c "${workDir}"`, root)
+    // Next uses shadcn's default Base UI preset and Vite the Radix preset, so
+    // both component bases are covered.
+    const base = template === "vite" ? "-b radix " : ""
+    await run(`${shadcn} init -t ${template} -n ${name} ${base}-d --no-monorepo -c "${workDir}"`, root)
 
     const configPath = path.join(app, "components.json")
     const config = JSON.parse(fs.readFileSync(configPath, "utf8"))

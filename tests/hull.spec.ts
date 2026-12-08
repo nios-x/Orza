@@ -19,9 +19,9 @@ test("button: Tab focuses with the Flare ring, Enter activates", async ({ page }
   const first = page.getByRole("button", { name: "Deploy" })
   await page.keyboard.press("Tab")
   await expectFlareFocusRing(first)
-  const clicked = first.evaluate((el) => new Promise<boolean>((resolve) => el.addEventListener("click", () => resolve(true), { once: true })))
+  await first.evaluate((el) => el.addEventListener("click", () => el.setAttribute("data-clicked", ""), { once: true }))
   await page.keyboard.press("Enter")
-  expect(await clicked).toBe(true)
+  await expect(first).toHaveAttribute("data-clicked", "")
 })
 
 test("button: disabled buttons are skipped by Tab", async ({ page }) => {
@@ -84,7 +84,9 @@ test("select: opens, moves and selects with the keyboard", async ({ page }) => {
   await expectFlareFocusRing(trigger)
   await page.keyboard.press("Enter")
   await expect(page.getByRole("listbox")).toBeVisible()
+  await expect(page.getByRole("option", { name: "Production" })).toBeFocused()
   await page.keyboard.press("ArrowDown")
+  await expect(page.getByRole("option", { name: "Preview" })).toBeFocused()
   await page.keyboard.press("Enter")
   await expect(page.getByRole("listbox")).toHaveCount(0)
   await expect(trigger).toHaveText("Preview")
@@ -114,8 +116,8 @@ test("sonar button: no ring with reduced motion", async ({ page }) => {
 test("switch: thumb does not animate with reduced motion", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" })
   await gotoDemo(page, "switch", "default", "dark")
-  const duration = await page
+  const property = await page
     .locator("[data-slot=switch-thumb]")
-    .evaluate((el) => getComputedStyle(el).transitionDuration)
-  expect(duration).toBe("0s")
+    .evaluate((el) => getComputedStyle(el).transitionProperty)
+  expect(property).toBe("none")
 })

@@ -156,20 +156,26 @@ orza is built to be read by coding agents as well as by people.
 
 ```
 orza/
-├── app/                    # docs site (Next.js) → orza.rwaft.live
-├── registry/
-│   └── orza/
-│       ├── hull/           # 01 primitives
-│       ├── rigging/        # 02 layout & navigation
-│       ├── current/        # 03 motion & text
-│       ├── deck/           # 04 landing-page blocks
-│       ├── signal/         # 05 feedback
-│       └── logbook/        # 06 Rwaft-native
-├── public/r/               # generated registry JSON (do not edit)
-├── registry.json           # registry index
-├── DESIGN.md               # design system, for people and agents
-└── README.md
+├── app/                      # docs site (Next.js) → orza.rwaft.live
+│   ├── (docs)/               # /docs, /components gallery, /components/[slug]
+│   ├── preview/              # bare demo pages for screenshot and axe tests
+│   └── globals.css           # design tokens: the source of truth
+├── registry/orza/ui/         # every component, as installed into projects
+├── components/
+│   ├── demos/<component>/    # one file per docs example (index.ts is generated)
+│   ├── docs/                 # page template: preview tabs, props table, Copy prompt
+│   └── site/                 # header, theme toggle, grid lines
+├── lib/
+│   ├── orza-utils.ts         # token-aware cn(), shipped with every component
+│   └── docs/                 # component metadata, families, prompt builder
+├── scripts/                  # theme sync, demo index, smoke test, screenshots
+├── tests/                    # Playwright: screenshots, axe, keyboard
+├── public/r/                 # generated registry JSON (do not edit)
+├── registry.json             # registry index
+└── DESIGN.md                 # design system, for people and agents
 ```
+
+Components live in one `ui` folder because the shadcn CLI rewrites imports between components (`@/registry/orza/ui/button` → `@/components/ui/button`) only from that path. Families are recorded as registry `categories` and in `lib/docs/content`.
 
 ## Local development
 
@@ -177,22 +183,21 @@ orza/
 git clone https://github.com/nios-x/orza.git
 cd orza
 pnpm install
-pnpm dev               # docs site on http://localhost:3000
-pnpm registry:build    # runs `shadcn build`, writes public/r/*.json
+pnpm dev                       # docs site on http://localhost:3000
+pnpm registry:build            # syncs tokens, indexes demos, writes public/r/*.json
+pnpm typecheck && pnpm lint
+pnpm build && pnpm test:e2e    # Playwright: screenshots, axe, keyboard
+pnpm test:smoke                # installs every item into fresh Next.js and Vite apps
+pnpm test:screenshots:update   # regenerates Linux baselines in Docker
 ```
 
 ### Adding a component
 
-1. Create the component in the right family folder, for example `registry/orza/current/tide-text.tsx`.
-2. Add an entry for it to `registry.json` with its name, type, dependencies and files.
-3. Run `pnpm registry:build` to generate `public/r/tide-text.json`.
-4. Add a docs page with a live demo, the install command and a Copy prompt.
-5. Check it against [DESIGN.md](./DESIGN.md):
-   - uses tokens only, with no hard-coded colours;
-   - has hover, focus-visible, active and disabled states;
-   - works with the keyboard alone;
-   - has a reduced-motion fallback;
-   - looks right in both dark and light themes.
+1. Write it in `registry/orza/ui/<name>.tsx`. Import `cn` from `@/lib/orza-utils` and other orza components from `@/registry/orza/ui/...`.
+2. Add it to `registry.json`: type `registry:ui`, its npm `dependencies`, and `registryDependencies` of at least `@orza/theme` and `@orza/utils`.
+3. Add demos in `components/demos/<name>/<demo>.tsx` and its metadata (demos, props, keyboard, Copy prompt rules) in `lib/docs/content/<family>.ts`.
+4. Run `pnpm registry:build`, then `pnpm test:screenshots:update` for its baselines.
+5. Check the definition of done in [ROADMAP.md](./ROADMAP.md): tokens only, every state, keyboard and axe, reduced motion, dark and light, smoke test, docs page, screenshots.
 
 ## Roadmap
 

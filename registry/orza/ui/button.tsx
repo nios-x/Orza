@@ -86,7 +86,7 @@ export function Button({
       {loading ? <Spinner /> : null}
       <Slot.Slottable>
         {loading && !asChild ? (
-          <span className="invisible inline-flex items-center gap-2">{children}</span>
+          <span className="inline-flex items-center gap-2 opacity-0">{children}</span>
         ) : (
           children
         )}
