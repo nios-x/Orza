@@ -28,10 +28,14 @@ Prove the whole pipeline with one throwaway component before building any real o
 - [x] Add `registry.json` with a `hello` component and a `registry:build` script (`shadcn build`, which writes `public/r/*.json`).
 - [ ] Deploy the site on Rwaft and point orza.rwaft.live at it.
   - BLOCKED: needs you. Deploying on Rwaft and pointing DNS at orza.rwaft.live need your Rwaft account. The build command is `pnpm build` (it runs `registry:build` first, which writes `public/r`).
-- [ ] Smoke test: in a fresh Next.js app, add the `@orza` registry to `components.json` and run `npx shadcn@latest add @orza/hello`.
-- [ ] GitHub Actions on every PR: typecheck, lint, registry build.
+- [x] Smoke test: in a fresh Next.js app, add the `@orza` registry to `components.json` and run `npx shadcn@latest add @orza/hello`.
+  - Note: `pnpm test:smoke` scaffolds fresh Next.js (Base UI preset) and Vite (Radix preset) apps, installs every `@orza` item from a locally served `public/r`, and runs a production build of each.
+- [x] GitHub Actions on every PR: typecheck, lint, registry build.
+  - Note: `.github/workflows/ci.yml` also runs the smoke test and the Playwright suite in the Playwright Linux container.
 
 **Gate:** a brand-new project installs `@orza/hello` from orza.rwaft.live with no manual steps.
+
+BLOCKED: the install works with no manual steps against a locally served registry (`pnpm test:smoke`), but orza.rwaft.live is not deployed yet (item 5).
 
 ## Phase 1 · Hull primitives and docs shell (weeks 2–4, Dec 21–Jan 10)
 
