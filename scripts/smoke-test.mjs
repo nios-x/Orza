@@ -1,0 +1,143 @@
+// Install smoke test (definition of done, check 6).
+//
+// Scaffolds fresh Next.js and Vite apps with the shadcn CLI, points their
+// components.json at a locally served copy of public/r, installs orza items
+// with `shadcn add @orza/...`, renders <Hello />, and builds each app.
+//
+// Usage:
+//   pnpm registry:build
+//   node scripts/smoke-test.mjs [--template next|vite] [--items hello,button] [--keep]
+//
+// The shadcn CLI comes from this repo's devDependencies, so CI is pinned.
+
+import { spawnSync } from "node:child_process"
+import fs from "node:fs"
+import http from "node:http"
+import os from "node:os"
+import path from "node:path"
+import { fileURLToPath } from "node:url"
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
+const args = process.argv.slice(2)
+const flag = (name) => {
+  const i = args.indexOf(`--${name}`)
+  return i === -1 ? undefined : args[i + 1]
+}
+const keep = args.includes("--keep")
+const templates = flag("template") ? [flag("template")] : ["next", "vite"]
+
+const publicDir = path.join(root, "public")
+const builtRegistry = path.join(publicDir, "r", "registry.json")
+if (!fs.existsSync(builtRegistry)) {
+  console.error("public/r is missing. Run `pnpm registry:build` first.")
+  process.exit(1)
+}
+
+// Every installable item unless --items narrows it. theme and utils arrive
+// as registryDependencies.
+const registry = JSON.parse(fs.readFileSync(path.join(root, "registry.json"), "utf8"))
+const installable = registry.items
+  .filter((item) => ["registry:ui", "registry:component", "registry:block"].includes(item.type))
+  .map((item) => item.name)
+const items = flag("items") ? flag("items").split(",") : installable
+for (const item of items) {
+  if (!installable.includes(item)) throw new Error(`Unknown registry item: ${item}`)
+}
+
+function run(command, cwd, extraEnv = {}) {
+  console.log(`\n$ ${command}\n  (in ${cwd})`)
+  const result = spawnSync(command, {
+    cwd,
+    shell: true,
+    stdio: ["ignore", "inherit", "inherit"],
+    env: { ...process.env, CI: "1", ...extraEnv },
+  })
+  if (result.status !== 0) throw new Error(`Command failed (${result.status}): ${command}`)
+}
+
+function serve(dir) {
+  const server = http.createServer((req, res) => {
+    const file = path.join(dir, decodeURIComponent(new URL(req.url, "http://localhost").pathname))
+    if (!file.startsWith(dir) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {
+      res.writeHead(404)
+      res.end("not found")
+      return
+    }
+    res.writeHead(200, { "content-type": "application/json" })
+    fs.createReadStream(file).pipe(res)
+  })
+  return new Promise((resolve) => server.listen(0, "127.0.0.1", () => resolve(server)))
+}
+
+function assertFile(file, pattern) {
+  if (!fs.existsSync(file)) throw new Error(`Expected file: ${file}`)
+  if (pattern && !pattern.test(fs.readFileSync(file, "utf8"))) {
+    throw new Error(`${file} does not match ${pattern}`)
+  }
+}
+
+const shadcn = "pnpm exec shadcn"
+const server = await serve(publicDir)
+const registryUrl = `http://127.0.0.1:${server.address().port}/r/{name}.json`
+const workDir = fs.mkdtempSync(path.join(os.tmpdir(), "orza-smoke-"))
+const failures = []
+
+for (const template of templates) {
+  const name = `smoke-${template}`
+  const app = path.join(workDir, name)
+  try {
+    run(`${shadcn} init -t ${template} -n ${name} -d --no-monorepo -c "${workDir}"`, root)
+
+    const configPath = path.join(app, "components.json")
+    const config = JSON.parse(fs.readFileSync(configPath, "utf8"))
+    config.registries = { ...config.registries, "@orza": registryUrl }
+    fs.writeFileSync(configPath, JSON.stringify(config, null, 2) + "\n")
+
+    run(`${shadcn} add ${items.map((item) => `@orza/${item}`).join(" ")} -y -o -c "${app}"`, root)
+
+    const src = template === "next" ? app : path.join(app, "src")
+    const css = template === "next" ? path.join(app, "app", "globals.css") : path.join(src, "index.css")
+    assertFile(path.join(src, "lib", "orza-utils.ts"), /createCn/)
+    assertFile(css, /--flare:\s*#ff5b1f/)
+    assertFile(css, /\.light\s*\{/)
+    for (const item of items) assertFile(path.join(src, "components", "ui", `${item}.tsx`))
+
+    // Render the pipeline component so the build has to compile and style it.
+    if (template === "next") {
+      fs.writeFileSync(
+        path.join(app, "app", "page.tsx"),
+        'import { Hello } from "@/components/ui/hello"\n\nexport default function Page() {\n  return <Hello name="smoke test" />\n}\n'
+      )
+    } else {
+      fs.writeFileSync(
+        path.join(src, "App.tsx"),
+        'import { Hello } from "@/components/ui/hello"\n\nexport default function App() {\n  return <Hello name="smoke test" />\n}\n'
+      )
+    }
+
+    run("pnpm run build", app)
+
+    const outDir = template === "next" ? path.join(app, ".next") : path.join(app, "dist")
+    const cssFiles = fs
+      .readdirSync(outDir, { recursive: true })
+      .filter((file) => String(file).endsWith(".css"))
+      .map((file) => fs.readFileSync(path.join(outDir, String(file)), "utf8"))
+      .join("\n")
+    if (!/\.bg-flare\b/.test(cssFiles)) throw new Error("Built CSS has no .bg-flare rule")
+
+    console.log(`\n✔ ${template}: installed ${items.join(", ")} and built`)
+  } catch (error) {
+    console.error(`\n✘ ${template}: ${error.message}`)
+    failures.push(template)
+  }
+}
+
+server.close()
+if (keep) console.log(`\nKept apps in ${workDir}`)
+else fs.rmSync(workDir, { recursive: true, force: true })
+
+if (failures.length > 0) {
+  console.error(`\nSmoke test failed for: ${failures.join(", ")}`)
+  process.exit(1)
+}
+console.log("\nSmoke test passed")

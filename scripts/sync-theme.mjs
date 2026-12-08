@@ -108,12 +108,23 @@ if (!theme) throw new Error('registry.json has no item named "theme"')
 theme.cssVars = {
   theme: Object.fromEntries(themeDecls.map(([name, value]) => [name.replace(/^--/, ""), value])),
 }
+// @keyframes orza-* → { "@keyframes orza-x": { "from": { "opacity": "0" } } }
+const keyframes = Object.fromEntries(
+  [...blocks]
+    .filter(([prelude]) => /^@keyframes orza-[a-z0-9-]+$/.test(prelude))
+    .map(([prelude, body]) => [
+      prelude,
+      Object.fromEntries([...topLevelBlocks(body)].map(([step, decls]) => [step, Object.fromEntries(declarations(decls))])),
+    ])
+)
+
 theme.css = {
   ":root": Object.fromEntries(rootDecls),
   ".light": Object.fromEntries(lightDecls),
+  ...keyframes,
 }
 
 writeFileSync(registryPath, JSON.stringify(registry, null, 2) + "\n")
 console.log(
-  `Synced ${themeDecls.length} theme, ${rootDecls.length} :root and ${lightDecls.length} .light declarations into registry.json`
+  `Synced ${themeDecls.length} theme, ${rootDecls.length} :root, ${lightDecls.length} .light declarations and ${Object.keys(keyframes).length} keyframes into registry.json`
 )
