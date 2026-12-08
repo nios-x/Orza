@@ -477,7 +477,8 @@
       "description": "A sticky 56px bar with a 12px backdrop blur; the hairline underneath appears once the page scrolls.",
       "author": "nios-x <https://github.com/nios-x>",
       "dependencies": [
-        "lucide-react"
+        "lucide-react",
+        "radix-ui"
       ],
       "registryDependencies": [
         "@orza/theme",

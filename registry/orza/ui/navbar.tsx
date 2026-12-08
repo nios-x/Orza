@@ -1,6 +1,7 @@
 "use client"
 
 import { MenuIcon, XIcon } from "lucide-react"
+import { Slot } from "radix-ui"
 import {
   createContext,
   useContext,
@@ -75,9 +76,11 @@ export function NavbarContent({ className, ...props }: ComponentProps<"div">) {
   )
 }
 
-export function NavbarBrand({ className, ...props }: ComponentProps<"a">) {
+/** The wordmark link. Pass `asChild` to use your router's link. */
+export function NavbarBrand({ className, asChild, ...props }: ComponentProps<"a"> & { asChild?: boolean }) {
+  const Comp = asChild ? Slot.Root : "a"
   return (
-    <a
+    <Comp
       data-slot="navbar-brand"
       className={cn(
         "inline-flex shrink-0 items-center gap-2 rounded-sm text-title-md text-primary",
@@ -94,17 +97,26 @@ export function NavbarLinks({ className, ...props }: ComponentProps<"nav">) {
   return <nav data-slot="navbar-links" className={cn("hidden items-center gap-1 md:flex", className)} {...props} />
 }
 
-export const navbarLinkClass = cn(
+const navbarLinkClass = cn(
   "inline-flex h-8 items-center gap-1.5 rounded-md px-3 text-label-md text-secondary transition-colors duration-150 ease-standard",
   "hover:text-primary aria-[current=page]:text-primary",
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-flare",
   "[&_svg:not([class*='size-'])]:size-4"
 )
 
-/** A plain link. For Next.js, pass className={navbarLinkClass} to <Link>. */
-export function NavbarLink({ className, active, ...props }: ComponentProps<"a"> & { active?: boolean }) {
+/**
+ * A navbar link. Pass `asChild` to style your router's link instead, such as
+ * <NavbarLink asChild><Link href="/docs">Docs</Link></NavbarLink>.
+ */
+export function NavbarLink({
+  className,
+  active,
+  asChild,
+  ...props
+}: ComponentProps<"a"> & { active?: boolean; asChild?: boolean }) {
+  const Comp = asChild ? Slot.Root : "a"
   return (
-    <a
+    <Comp
       data-slot="navbar-link"
       aria-current={active ? "page" : undefined}
       className={cn(navbarLinkClass, className)}

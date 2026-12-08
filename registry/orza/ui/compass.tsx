@@ -95,7 +95,7 @@ export function CompassTrigger({
     <DialogPrimitive.Trigger
       data-slot="compass-trigger"
       className={cn(
-        "inline-flex h-9 w-56 items-center gap-2 rounded-md bg-surface pr-2 pl-3 text-body-sm text-tertiary shadow-hairline",
+        "inline-flex h-9 w-60 items-center gap-2 rounded-md bg-surface pr-2 pl-3 text-body-sm text-tertiary shadow-hairline",
         "transition-[color,background-color,box-shadow] duration-150 ease-standard hover:bg-surface-raised hover:text-secondary hover:shadow-raised",
         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-flare",
         "disabled:cursor-not-allowed disabled:opacity-40",
@@ -224,7 +224,7 @@ export function CompassItem({
       }}
       className={cn(
         "flex h-10 cursor-pointer items-center gap-3 rounded-md px-3 text-label-md text-secondary select-none",
-        "data-[selected=true]:bg-surface-raised data-[selected=true]:text-primary",
+        "data-[selected=true]:bg-primary/8 data-[selected=true]:text-primary",
         "data-[disabled=true]:cursor-not-allowed data-[disabled=true]:opacity-40",
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
