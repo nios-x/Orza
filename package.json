@@ -10,7 +10,9 @@
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "registry:build": "node scripts/sync-theme.mjs && node scripts/gen-demos.mjs && shadcn build",
-    "test:smoke": "node scripts/smoke-test.mjs"
+    "test:smoke": "node scripts/smoke-test.mjs",
+    "test:e2e": "playwright test",
+    "test:screenshots:update": "bash scripts/update-screenshots.sh"
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",
