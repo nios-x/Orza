@@ -24,14 +24,16 @@ function useNavbar() {
 
 /**
  * Sticky 56px bar with a 12px backdrop blur over the background at 70%.
- * The hairline underneath appears once the page scrolls.
+ * The hairline underneath appears once the window scrolls; pass `scrolled`
+ * to drive it yourself, for example when an inner container scrolls.
  */
 export function Navbar({
   className,
   children,
   sticky = true,
+  scrolled: scrolledProp,
   ...props
-}: ComponentProps<"header"> & { sticky?: boolean }) {
+}: ComponentProps<"header"> & { sticky?: boolean; scrolled?: boolean }) {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const menuId = useId()
@@ -47,7 +49,7 @@ export function Navbar({
     <Context.Provider value={{ menuOpen, setMenuOpen, menuId }}>
       <header
         data-slot="navbar"
-        data-scrolled={scrolled ? "" : undefined}
+        data-scrolled={(scrolledProp ?? scrolled) ? "" : undefined}
         className={cn(
           "top-0 z-40 w-full bg-background/70 backdrop-blur-md",
           "shadow-[0_1px_0_0_transparent] transition-shadow duration-200 ease-standard data-scrolled:shadow-[0_1px_0_0_var(--border)]",
