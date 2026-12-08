@@ -1,0 +1,47 @@
+export type FamilySlug = "hull" | "rigging" | "current" | "deck" | "signal" | "logbook"
+
+export type Family = {
+  slug: FamilySlug
+  number: string
+  name: string
+  summary: string
+}
+
+export type PropDoc = {
+  name: string
+  type: string
+  default?: string
+  description: string
+}
+
+export type DemoDoc = {
+  slug: string
+  title: string
+  description?: string
+  /** How the screenshot test gets the demo into its interesting state. */
+  interact?: { action: "focus" | "click" | "hover"; selector: string }
+}
+
+export type ComponentDoc = {
+  slug: string
+  name: string
+  family: FamilySlug
+  description: string
+  /** Registry item name: `npx shadcn@latest add @orza/<registry>`. */
+  registry: string
+  /** Files under registry/orza/ui, for the source link and Copy prompt. */
+  files: string[]
+  /** Exported names, for the import line. */
+  exports: string[]
+  usage: string
+  demos: DemoDoc[]
+  props: { component: string; description?: string; props: PropDoc[] }[]
+  keyboard?: { keys: string; action: string }[]
+  /** Component-specific rules for the Copy prompt, from DESIGN.md. */
+  rules: string[]
+  tags: string[]
+  /** Built on a third-party primitive. */
+  primitive?: { name: string; href: string }
+  signature?: boolean
+  author: string
+}

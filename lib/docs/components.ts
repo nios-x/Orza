@@ -1,0 +1,23 @@
+import { hull } from "./content/hull"
+import { families } from "./families"
+import type { ComponentDoc, FamilySlug } from "./types"
+
+/** Every documented component, in family order. */
+export const componentDocs: ComponentDoc[] = [...hull]
+
+export function getComponentDoc(slug: string) {
+  return componentDocs.find((doc) => doc.slug === slug)
+}
+
+export function docsByFamily() {
+  return families
+    .map((family) => ({
+      family,
+      docs: componentDocs.filter((doc) => doc.family === family.slug),
+    }))
+    .filter((group) => group.docs.length > 0)
+}
+
+export function familyDocs(slug: FamilySlug) {
+  return componentDocs.filter((doc) => doc.family === slug)
+}
