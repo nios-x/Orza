@@ -120,6 +120,15 @@
   --animate-fade-in: orza-fade-in 150ms ease-out;
   --animate-fade-out: orza-fade-out 150ms ease-in forwards;
 
+  /* Live loops: Beacon's ping, indeterminate Progress, Skeleton's pulse.
+     All of them stop under prefers-reduced-motion. */
+  --animate-beacon: orza-beacon 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+  --animate-progress: orza-progress 1.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  --animate-skeleton: orza-skeleton 2s ease-in-out infinite;
+
+  /* A toast leaving after a swipe, from where the finger let go. */
+  --animate-swipe-out: orza-swipe-out 160ms cubic-bezier(0.4, 0, 1, 1) forwards;
+
   /* Layout */
   --container-page: 1200px;
 }
@@ -211,6 +220,43 @@
 @keyframes orza-fade-out {
   to {
     opacity: 0;
+  }
+}
+
+@keyframes orza-beacon {
+  0% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  80%,
+  100% {
+    opacity: 0;
+    transform: scale(2.75);
+  }
+}
+
+@keyframes orza-progress {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+
+@keyframes orza-skeleton {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes orza-swipe-out {
+  from {
+    transform: translateX(var(--radix-toast-swipe-end-x, 0));
+  }
+  to {
+    opacity: 0;
+    transform: translateX(calc(100% + 24px));
   }
 }
 
