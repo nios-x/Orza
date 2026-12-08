@@ -11,14 +11,14 @@ export const themes: Theme[] = ["dark", "light"]
 export const allDemos = componentDocs.flatMap((doc) => doc.demos.map((demo) => ({ doc, demo })))
 
 /** Sets the stored theme before any page script runs (see lib/theme.ts). */
-export async function useTheme(page: Page, theme: Theme) {
+export async function setTheme(page: Page, theme: Theme) {
   if (theme === "light") {
     await page.addInitScript(() => localStorage.setItem("orza-theme", "light"))
   }
 }
 
 export async function gotoDemo(page: Page, component: string, demo: string, theme: Theme) {
-  await useTheme(page, theme)
+  await setTheme(page, theme)
   await page.goto(`/preview/${component}/${demo}`)
   await page.locator("[data-preview]").waitFor()
   if (theme === "light") await expect(page.locator("html")).toHaveClass(/\blight\b/)
