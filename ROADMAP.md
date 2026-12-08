@@ -43,19 +43,22 @@ Build the nine basic components and the docs page template they all share. This 
 
 **Components**
 
-- [ ] Button: primary, secondary, ghost and flare variants; sm, md and lg sizes; loading state.
-- [ ] Input, Kbd, Badge.
-- [ ] Tooltip, Switch, Checkbox, Select (Radix underneath for keyboard and screen-reader support).
-- [ ] Sonar Button: a ring ripples out from the click point; no ripple with reduced motion.
+- [x] Button: primary, secondary, ghost and flare variants; sm, md and lg sizes; loading state.
+- [x] Input, Kbd, Badge.
+- [x] Tooltip, Switch, Checkbox, Select (Radix underneath for keyboard and screen-reader support).
+- [x] Sonar Button: a ring ripples out from the click point; no ripple with reduced motion.
 
 **Docs shell**
 
-- [ ] Docs site with Fumadocs (or plain MDX).
-- [ ] Component page template: Preview and Code tabs, install command with a copy button, props table, a slot for Copy prompt.
-- [ ] Gallery page: a grid of preview tiles, three columns on desktop.
-- [ ] Playwright screenshot test per demo and an axe accessibility check in CI.
+- [x] Docs site with Fumadocs (or plain MDX).
+  - Note: built as plain App Router pages driven by typed metadata in `lib/docs/` instead of MDX. The same metadata feeds the component pages, the gallery and the Copy prompt, so nothing is written twice.
+- [x] Component page template: Preview and Code tabs, install command with a copy button, props table, a slot for Copy prompt.
+- [x] Gallery page: a grid of preview tiles, three columns on desktop.
+- [x] Playwright screenshot test per demo and an axe accessibility check in CI.
 
 **Gate:** all nine Hull components meet the definition of done, and v0.1 is tagged.
+
+GATE PASSED: typecheck, lint, registry build, smoke install into Next.js and Vite, 135 Playwright tests (axe in both themes, keyboard, reduced motion) and 50 Linux screenshot baselines all pass. Tagged `v0.1.0`.
 
 ## Phase 2 · Rigging and Signal (weeks 5–6, Jan 11–24)
 
