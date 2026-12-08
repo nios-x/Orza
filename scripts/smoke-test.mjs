@@ -10,7 +10,7 @@
 //
 // The shadcn CLI comes from this repo's devDependencies, so CI is pinned.
 
-import { spawnSync } from "node:child_process"
+import { spawn } from "node:child_process"
 import fs from "node:fs"
 import http from "node:http"
 import os from "node:os"
@@ -44,15 +44,20 @@ for (const item of items) {
   if (!installable.includes(item)) throw new Error(`Unknown registry item: ${item}`)
 }
 
-function run(command, cwd, extraEnv = {}) {
+// Async on purpose: the registry server runs in this process, so the event
+// loop must stay free while the CLI fetches from it.
+function run(command, cwd) {
   console.log(`\n$ ${command}\n  (in ${cwd})`)
-  const result = spawnSync(command, {
-    cwd,
-    shell: true,
-    stdio: ["ignore", "inherit", "inherit"],
-    env: { ...process.env, CI: "1", ...extraEnv },
+  return new Promise((resolve, reject) => {
+    const child = spawn(command, {
+      cwd,
+      shell: true,
+      stdio: ["ignore", "inherit", "inherit"],
+      env: { ...process.env, CI: "1" },
+    })
+    child.on("error", reject)
+    child.on("exit", (code) => (code === 0 ? resolve() : reject(new Error(`Command failed (${code}): ${command}`))))
   })
-  if (result.status !== 0) throw new Error(`Command failed (${result.status}): ${command}`)
 }
 
 function serve(dir) {
@@ -86,14 +91,14 @@ for (const template of templates) {
   const name = `smoke-${template}`
   const app = path.join(workDir, name)
   try {
-    run(`${shadcn} init -t ${template} -n ${name} -d --no-monorepo -c "${workDir}"`, root)
+    await run(`${shadcn} init -t ${template} -n ${name} -d --no-monorepo -c "${workDir}"`, root)
 
     const configPath = path.join(app, "components.json")
     const config = JSON.parse(fs.readFileSync(configPath, "utf8"))
     config.registries = { ...config.registries, "@orza": registryUrl }
     fs.writeFileSync(configPath, JSON.stringify(config, null, 2) + "\n")
 
-    run(`${shadcn} add ${items.map((item) => `@orza/${item}`).join(" ")} -y -o -c "${app}"`, root)
+    await run(`${shadcn} add ${items.map((item) => `@orza/${item}`).join(" ")} -y -o -c "${app}"`, root)
 
     const src = template === "next" ? app : path.join(app, "src")
     const css = template === "next" ? path.join(app, "app", "globals.css") : path.join(src, "index.css")
@@ -115,7 +120,7 @@ for (const template of templates) {
       )
     }
 
-    run("pnpm run build", app)
+    await run("pnpm run build", app)
 
     const outDir = template === "next" ? path.join(app, ".next") : path.join(app, "dist")
     const cssFiles = fs

@@ -24,7 +24,12 @@ export function DocsSidebar() {
           {docs.map((doc) => (
             <NavLink key={doc.slug} href={`/components/${doc.slug}`} className={linkClass}>
               {doc.name}
-              {doc.signature ? <span aria-label="Signature piece" className="size-1.5 rounded-full bg-flare" /> : null}
+              {doc.signature ? (
+                <span className="flex items-center">
+                  <span aria-hidden className="size-1.5 rounded-full bg-flare" />
+                  <span className="sr-only">, signature piece</span>
+                </span>
+              ) : null}
             </NavLink>
           ))}
         </div>
