@@ -15,6 +15,10 @@ const lazyDemos: Record<string, Record<string, ComponentType>> = {
   "bento-grid": {
     "default": dynamic(() => import("./bento-grid/default"), { loading: () => null }),
   },
+  "build-log": {
+    "failed": dynamic(() => import("./build-log/failed"), { loading: () => null }),
+    "stream": dynamic(() => import("./build-log/stream"), { loading: () => null }),
+  },
   "button": {
     "disabled": dynamic(() => import("./button/disabled"), { loading: () => null }),
     "icons": dynamic(() => import("./button/icons"), { loading: () => null }),
@@ -37,12 +41,23 @@ const lazyDemos: Record<string, Record<string, ComponentType>> = {
   "deck-section": {
     "default": dynamic(() => import("./deck-section/default"), { loading: () => null }),
   },
+  "deploy-status": {
+    "badge": dynamic(() => import("./deploy-status/badge"), { loading: () => null }),
+    "default": dynamic(() => import("./deploy-status/default"), { loading: () => null }),
+  },
   "dock": {
     "default": dynamic(() => import("./dock/default"), { loading: () => null }),
+  },
+  "domain-card": {
+    "default": dynamic(() => import("./domain-card/default"), { loading: () => null }),
+    "error": dynamic(() => import("./domain-card/error"), { loading: () => null }),
   },
   "empty-state": {
     "default": dynamic(() => import("./empty-state/default"), { loading: () => null }),
     "search": dynamic(() => import("./empty-state/search"), { loading: () => null }),
+  },
+  "env-table": {
+    "default": dynamic(() => import("./env-table/default"), { loading: () => null }),
   },
   "features": {
     "default": dynamic(() => import("./features/default"), { loading: () => null }),

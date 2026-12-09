@@ -20,6 +20,8 @@ export type DemoDoc = {
   description?: string
   /** How the screenshot test gets the demo into its interesting state. */
   interact?: { action: "focus" | "click" | "hover"; selector: string }
+  /** A selector that appears once the demo has settled, such as a finished stream. */
+  ready?: string
 }
 
 export type ComponentDoc = {

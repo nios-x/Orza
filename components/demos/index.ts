@@ -6,6 +6,8 @@ import BadgeVariantsDemo from "./badge/variants"
 import BeaconDefaultDemo from "./beacon/default"
 import BeaconInlineDemo from "./beacon/inline"
 import BentoGridDefaultDemo from "./bento-grid/default"
+import BuildLogFailedDemo from "./build-log/failed"
+import BuildLogStreamDemo from "./build-log/stream"
 import ButtonDisabledDemo from "./button/disabled"
 import ButtonIconsDemo from "./button/icons"
 import ButtonLinkDemo from "./button/link"
@@ -18,9 +20,14 @@ import CheckboxStatesDemo from "./checkbox/states"
 import CompassDefaultDemo from "./compass/default"
 import CtaDefaultDemo from "./cta/default"
 import DeckSectionDefaultDemo from "./deck-section/default"
+import DeployStatusBadgeDemo from "./deploy-status/badge"
+import DeployStatusDefaultDemo from "./deploy-status/default"
 import DockDefaultDemo from "./dock/default"
+import DomainCardDefaultDemo from "./domain-card/default"
+import DomainCardErrorDemo from "./domain-card/error"
 import EmptyStateDefaultDemo from "./empty-state/default"
 import EmptyStateSearchDemo from "./empty-state/search"
+import EnvTableDefaultDemo from "./env-table/default"
 import FeaturesDefaultDemo from "./features/default"
 import FlipTextDefaultDemo from "./flip-text/default"
 import FlipTextHoverDemo from "./flip-text/hover"
@@ -73,6 +80,10 @@ export const demos: Record<string, Record<string, ComponentType>> = {
   "bento-grid": {
     "default": BentoGridDefaultDemo,
   },
+  "build-log": {
+    "failed": BuildLogFailedDemo,
+    "stream": BuildLogStreamDemo,
+  },
   "button": {
     "disabled": ButtonDisabledDemo,
     "icons": ButtonIconsDemo,
@@ -95,12 +106,23 @@ export const demos: Record<string, Record<string, ComponentType>> = {
   "deck-section": {
     "default": DeckSectionDefaultDemo,
   },
+  "deploy-status": {
+    "badge": DeployStatusBadgeDemo,
+    "default": DeployStatusDefaultDemo,
+  },
   "dock": {
     "default": DockDefaultDemo,
+  },
+  "domain-card": {
+    "default": DomainCardDefaultDemo,
+    "error": DomainCardErrorDemo,
   },
   "empty-state": {
     "default": EmptyStateDefaultDemo,
     "search": EmptyStateSearchDemo,
+  },
+  "env-table": {
+    "default": EnvTableDefaultDemo,
   },
   "features": {
     "default": FeaturesDefaultDemo,
