@@ -24,8 +24,8 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm lint
       - run: pnpm registry:build
-      - name: registry.json matches app/globals.css
-        run: git diff --exit-code registry.json
+      - name: Generated files are committed (registry.json, demo indexes)
+        run: git diff --exit-code registry.json components/demos/index.ts components/demos/lazy.tsx
 
   smoke:
     name: Install smoke test (Next.js, Vite)
