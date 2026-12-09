@@ -104,38 +104,58 @@ GATE PASSED: `tests/perf.spec.ts` runs each effect at 4× CPU throttle. Every ef
 
 Build full landing-page sections, then build orza's own homepage only from them. This phase ends with release v0.5.
 
-- [ ] Horizon Hero: visible grid lines with slow light rays.
-- [ ] Features (bento), Pricing, Testimonials, CTA, Footer, published as `registry:block` items.
-- [ ] orza.rwaft.live homepage: hero, numbered library map (`01 / 06`), live preview tiles, install command.
-- [ ] Light-theme pass over every component built so far.
+- [x] Horizon Hero: visible grid lines with slow light rays.
+  Note: the rays rise in once and then hold still. An earlier `drift` option swayed them forever, which DESIGN.md rules out for anything that is not live, so it was removed.
+- [x] Features (bento), Pricing, Testimonials, CTA, Footer, published as `registry:block` items.
+  Note: blocks install to `components/blocks` (each file sets a `target`), with Deck Section as the shared band. Registry files must not use `asChild` in JSX: the shadcn CLI rewrites it to `render` in Base UI projects. ESLint now enforces this. Block previews render the real page in a 1280px frame scaled to fit.
+- [x] orza.rwaft.live homepage: hero, numbered library map (`01 / 06`), live preview tiles, install command.
+  Note: Horizon Hero with Tide Text, the library map on Bento Grid, one tile per family signature, then the CTA (install command) and Footer blocks. Site glue (header, tiles) is itself built from orza components.
+- [x] Light-theme pass over every component built so far.
+  Note: fixes from the pass: light Flare badge text steps down to `flare-hover` for AA contrast on surfaces, Horizon Hero rays drop to 5% in light, Flip Text kept its word spaces (a bug in both themes), and wide demos got container queries and tile scaling. axe checks every demo and page in both themes.
 - [ ] Lighthouse mobile performance score of 90 or more on the homepage.
+  BLOCKED: needs the deployed site. Locally (`next start`, simulated mobile) the homepage scores 79–90 between runs, and accessibility, best practices and SEO score 100. On loopback every script runs before first paint, so Lighthouse counts all of it toward LCP (3.6s simulated, 0.4s real). /docs, which loads the same framework and header, scores 82–85, so this is the site-wide baseline (React, Next, the `cn` merger, Compass) rather than the homepage. Done so far: gallery tiles load demo code only when they mount, and the hero no longer loops. Run PageSpeed Insights on orza.rwaft.live after deploy; if it is under 90, lazy-load Compass's cmdk palette next.
 
 **Gate:** the homepage uses no code outside orza, and v0.5 is tagged.
+
+GATE MET, NOT PASSED: the homepage is built only from orza, and v0.5.0 is tagged. It is not marked passed while the Lighthouse item is BLOCKED.
 
 ## Phase 5 · Logbook and Rwaft (weeks 11–12, Feb 22–Mar 7)
 
 Build the deploy UI that only orza has, and run it inside Rwaft for real.
 
-- [ ] Deploy Status: queued, building, ready and error states, with Beacon for live builds.
-- [ ] Live Build Log: streams lines over SSE or WebSocket, colours ANSI output, auto-scrolls until the user scrolls up.
-- [ ] Domain Card: DNS records to add, verification status, copy buttons.
-- [ ] Env Table: masked values, reveal on click, copy, add and delete rows.
+- [x] Deploy Status: queued, building, ready and error states, with Beacon for live builds.
+  Note: also canceled. The timer reads the clock only after hydration, so prerendered pages match.
+- [x] Live Build Log: streams lines over SSE or WebSocket, colours ANSI output, auto-scrolls until the user scrolls up.
+  Note: `useLogStream` handles both transports; the demo streams from this site's `/api/build-log`. ANSI dim maps to the tertiary token rather than opacity, to keep AA contrast.
+- [x] Domain Card: DNS records to add, verification status, copy buttons.
+- [x] Env Table: masked values, reveal on click, copy, add and delete rows.
 - [ ] Replace the matching screens in the Rwaft dashboard with these components.
+  BLOCKED: the Rwaft dashboard is a separate codebase and deploy that this repo cannot reach. Install with `npx shadcn@latest add @orza/deploy-status @orza/build-log @orza/domain-card @orza/env-table` there.
 
 **Gate:** the Rwaft dashboard runs the Logbook components in production.
+
+BLOCKED: waits on the Rwaft dashboard item above.
 
 ## Phase 6 · Agent-ready and launch (weeks 13–14, Mar 8–21)
 
 Make orza easy for AI coding tools to use, get it into the shadcn directory, and launch v1.0.
 
-- [ ] Copy prompt on every component, generated from its registry JSON plus the matching DESIGN.md rules.
-- [ ] An `llms.txt` at orza.rwaft.live listing every component with its install command.
+- [x] Copy prompt on every component, generated from its registry JSON plus the matching DESIGN.md rules.
+  Note: prompts are built from each component's docs entry plus DESIGN.md rules. `tests/agents.spec.ts` checks every entry against its registry item, and that every installable item has a prompt.
+- [x] An `llms.txt` at orza.rwaft.live listing every component with its install command.
+  Note: generated at build time from the same docs data, at `/llms.txt`.
 - [ ] Submit `@orza` to the shadcn registry directory: add it to `apps/v4/registry/directory.json`, run `pnpm validate:registries`, open a PR to `shadcn-ui/ui` ([how to add a registry](https://ui.shadcn.com/docs/registry/registry-index)). Once accepted, `@orza/...` installs work with no `components.json` setup.
-- [ ] Stretch: an orza MCP server with list, search and get-component tools.
+  BLOCKED: opening the PR needs you, and review fetches the live registry, so deploy first. The entry is ready in `launch/shadcn-directory-entry.json`, with the steps in `launch/README.md`. The registry already meets the listed requirements (flat, schema-valid, no `content` in the index).
+- [x] Stretch: an orza MCP server with list, search and get-component tools.
+  Note: Streamable HTTP at `/mcp`, stateless, no install: `claude mcp add --transport http orza https://orza.rwaft.live/mcp`. `get_component` returns the Copy prompt plus the source files.
 - [ ] Launch: a 30-second demo video, a "how I built orza" post, and posts on X, LinkedIn, Peerlist, dev.to and r/reactjs.
-- [ ] Tag v1.0.0 and publish a changelog.
+  BLOCKED: posting needs your accounts, and the site should be live first.
+- [x] Tag v1.0.0 and publish a changelog.
+  Note: `CHANGELOG.md`, linked from the homepage footer.
 
 **Gate:** v1.0 is live and the directory PR is open.
+
+BLOCKED: the code for v1.0 is tagged, but going live needs the deploy and the PR needs you (see `launch/README.md`).
 
 ## Definition of done for every component
 

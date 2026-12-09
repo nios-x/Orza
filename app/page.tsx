@@ -168,6 +168,7 @@ export default function Home() {
               { label: "Components", href: "/components" },
               { label: "Blocks", href: "/components#family-deck" },
               { label: "Docs", href: "/docs" },
+              { label: "Changelog", href: `${site.github}/blob/main/CHANGELOG.md` },
             ],
           },
           {
