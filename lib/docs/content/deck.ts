@@ -60,7 +60,7 @@ export const deck: ComponentDoc[] = [
     ],
     rules: [
       ...blockRules,
-      "The rays and the cursor spotlight are the only gradients orza allows. Rays are primary at 12% fading to nothing, blurred, rotated from the top centre.",
+      "The rays and the cursor spotlight are the only gradients orza allows. Rays are primary at 12% (5% in light) fading to nothing, blurred, rotated from the top centre.",
       "The rays animate only transform and opacity, and stand still with reduced motion.",
       "display-xl appears once per page, here.",
     ],

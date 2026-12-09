@@ -813,7 +813,8 @@
       "files": [
         {
           "path": "registry/orza/components/blocks/deck-section.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "components/blocks/deck-section.tsx"
         }
       ],
       "categories": [
@@ -833,7 +834,8 @@
       "files": [
         {
           "path": "registry/orza/components/blocks/horizon-hero.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "components/blocks/horizon-hero.tsx"
         }
       ],
       "categories": [
@@ -862,7 +864,8 @@
       "files": [
         {
           "path": "registry/orza/components/blocks/features.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "components/blocks/features.tsx"
         }
       ],
       "categories": [
@@ -891,7 +894,8 @@
       "files": [
         {
           "path": "registry/orza/components/blocks/pricing.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "components/blocks/pricing.tsx"
         }
       ],
       "categories": [
@@ -913,7 +917,8 @@
       "files": [
         {
           "path": "registry/orza/components/blocks/testimonials.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "components/blocks/testimonials.tsx"
         }
       ],
       "categories": [
@@ -939,7 +944,8 @@
       "files": [
         {
           "path": "registry/orza/components/blocks/cta.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "components/blocks/cta.tsx"
         }
       ],
       "categories": [
@@ -960,7 +966,8 @@
       "files": [
         {
           "path": "registry/orza/components/blocks/footer.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "components/blocks/footer.tsx"
         }
       ],
       "categories": [

@@ -1,7 +1,7 @@
 "use client"
 
 import { motion } from "motion/react"
-import { useState, type ComponentProps } from "react"
+import { Fragment, useState, type ComponentProps } from "react"
 
 import { reducedFade, spring, usePrefersReducedMotion } from "@/lib/orza-motion"
 import { cn } from "@/lib/orza-utils"
@@ -39,29 +39,32 @@ export function FlipText({
       <span className="sr-only">{children}</span>
       <span key={run} aria-hidden>
         {words.map((word, wordIndex) => (
-          <span key={wordIndex} className="inline-block whitespace-nowrap">
-            {[...word].map((char) => {
-              const index = letter++
-              const delay = index * stagger
-              return (
-                <motion.span
-                  key={index}
-                  initial={{ opacity: 0, rotateX: 90 }}
-                  whileInView={{ opacity: 1, rotateX: 0 }}
-                  viewport={{ once: true }}
-                  transition={
-                    reduceMotion
-                      ? { duration: 0, opacity: reducedFade }
-                      : { ...spring.soft, delay, opacity: { duration: 0.2, delay } }
-                  }
-                  className="inline-block origin-[50%_70%] [backface-visibility:hidden]"
-                >
-                  {char}
-                </motion.span>
-              )
-            })}
-            {wordIndex < words.length - 1 ? " " : null}
-          </span>
+          <Fragment key={wordIndex}>
+            {/* The space sits between word boxes: inside one, it would collapse. */}
+            {wordIndex > 0 ? " " : null}
+            <span className="inline-block whitespace-nowrap">
+              {[...word].map((char) => {
+                const index = letter++
+                const delay = index * stagger
+                return (
+                  <motion.span
+                    key={index}
+                    initial={{ opacity: 0, rotateX: 90 }}
+                    whileInView={{ opacity: 1, rotateX: 0 }}
+                    viewport={{ once: true }}
+                    transition={
+                      reduceMotion
+                        ? { duration: 0, opacity: reducedFade }
+                        : { ...spring.soft, delay, opacity: { duration: 0.2, delay } }
+                    }
+                    className="inline-block origin-[50%_70%] [backface-visibility:hidden]"
+                  >
+                    {char}
+                  </motion.span>
+                )
+              })}
+            </span>
+          </Fragment>
         ))}
       </span>
     </span>

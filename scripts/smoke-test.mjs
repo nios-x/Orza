@@ -108,14 +108,12 @@ for (const template of templates) {
     assertFile(path.join(src, "lib", "orza-utils.ts"), /createCn/)
     assertFile(css, /--flare:\s*#ff5b1f/)
     assertFile(css, /\.light\s*\{/)
-    // UI files land in components/ui; blocks keep their path below
-    // registry/orza/components (so blocks/x.tsx lands in components/blocks).
+    // UI files land in components/ui; block files name their target
+    // (components/blocks/x.tsx), which matches the imports the CLI rewrites.
     for (const item of items) {
       for (const file of registry.items.find((entry) => entry.name === item).files) {
-        const target = file.path.includes("/ui/")
-          ? path.join("ui", path.basename(file.path))
-          : file.path.split("/components/").pop()
-        assertFile(path.join(src, "components", target))
+        const target = file.target ?? path.join("components", "ui", path.basename(file.path))
+        assertFile(path.join(src, target))
       }
     }
 

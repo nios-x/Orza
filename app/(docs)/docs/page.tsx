@@ -59,7 +59,9 @@ export default function DocsPage() {
         <InstallCommand command="npx shadcn@latest add @orza/button" />
         <p className={prose}>
           The CLI copies the component into <code className={inlineCode}>components/ui</code>, adds orza&apos;s theme
-          tokens to your global CSS and installs what the component needs.
+          tokens to your global CSS and installs what the component needs. Deck blocks such as{" "}
+          <code className={inlineCode}>@orza/pricing</code> land in <code className={inlineCode}>components/blocks</code>{" "}
+          and bring the components they use with them.
         </p>
       </Section>
 

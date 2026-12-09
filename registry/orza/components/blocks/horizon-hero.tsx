@@ -34,15 +34,20 @@ export function HorizonHero({
             "[mask-image:radial-gradient(ellipse_60%_70%_at_50%_30%,black,transparent)]"
           )}
         />
-        {/* The light rays. */}
-        <div className={cn("absolute inset-x-0 -top-24 h-[120%]", drift && "motion-safe:animate-ray-drift")}>
+        {/* The light rays: primary light, softer on a light page where it reads as shade. */}
+        <div
+          className={cn(
+            "absolute inset-x-0 -top-24 h-[120%] [--ray-mix:12%] [.light_&]:[--ray-mix:5%]",
+            drift && "motion-safe:animate-ray-drift"
+          )}
+        >
           {rays.map((ray) => (
             <span
               key={ray.angle}
               style={{ rotate: `${ray.angle}deg` }}
               className={cn(
                 "absolute top-0 left-1/2 h-full -translate-x-1/2 origin-top blur-xl",
-                "bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--primary)_12%,transparent),transparent_75%)]",
+                "bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--primary)_var(--ray-mix),transparent),transparent_75%)]",
                 "motion-safe:animate-ray-in",
                 ray.width,
                 ray.delay
