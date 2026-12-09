@@ -15,7 +15,9 @@ export const badgeVariants = cva(
     variants: {
       variant: {
         default: "bg-surface-raised text-secondary [a&]:hover:text-primary",
-        flare: "bg-flare-muted text-flare",
+        // Light Flare on its own tint falls just under 4.5:1 on surface, so light
+        // text steps down to flare-hover (about 7:1).
+        flare: "bg-flare-muted text-flare [.light_&]:text-flare-hover",
         outline: "text-secondary shadow-hairline [a&]:hover:text-primary",
         // Status colours are for state only (deploy ready, build failed).
         info: "bg-info/12 text-info",

@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test"
 import { gotoDemo } from "./helpers"
 import { ALLOWED, effects, kebab, startRecording, stopRecording } from "./motion"
 
-// Phase 3 gate: every Current effect stays smooth at 4× CPU throttling and
+// Phase 3 gate: every Current effect (and the Horizon Hero rays) stays smooth at 4× CPU throttling and
 // animates only transform and opacity (plus filter for reveals).
 //
 // Runs as its own Playwright project after every other test, one at a time,
