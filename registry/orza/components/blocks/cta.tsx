@@ -3,7 +3,7 @@
 import { CheckIcon, CopyIcon } from "lucide-react"
 import { useEffect, useState, type ReactNode } from "react"
 
-import { Button } from "@/registry/orza/ui/button"
+import { Button, buttonVariants } from "@/registry/orza/ui/button"
 import { SonarButton } from "@/registry/orza/ui/sonar-button"
 import { DeckSection } from "@/registry/orza/components/blocks/deck-section"
 
@@ -59,9 +59,10 @@ export function CTA({
       <SonarButton variant="flare" size="lg">
         Start building
       </SonarButton>
-      <Button variant="ghost" size="lg" asChild>
-        <a href="#">Read the docs</a>
-      </Button>
+      {/* A styled link, not asChild: the shadcn CLI rewrites asChild in Base UI projects. */}
+      <a href="#" className={buttonVariants({ variant: "ghost", size: "lg" })}>
+        Read the docs
+      </a>
     </>
   ),
 }: {
