@@ -1,12 +1,14 @@
-import { ArrowRightIcon } from "lucide-react"
+import { ArrowRightIcon, SparklesIcon } from "lucide-react"
 import Link from "next/link"
 
 import { PreviewTile } from "@/components/docs/preview-tile"
+import { CommandBox } from "@/components/site/home/command-box"
+import { LibraryMap } from "@/components/site/home/library-map"
+import { WhyOrza } from "@/components/site/home/why-orza"
 import { SiteHeader } from "@/components/site/site-header"
-import { componentDocs, familyDocs, getComponentDoc } from "@/lib/docs/components"
-import { families } from "@/lib/docs/families"
+import { componentDocs, getComponentDoc } from "@/lib/docs/components"
 import { site } from "@/lib/docs/site"
-import type { ComponentDoc, FamilySlug } from "@/lib/docs/types"
+import type { ComponentDoc } from "@/lib/docs/types"
 import { CTA } from "@/registry/orza/components/blocks/cta"
 import { DeckHeader, DeckSection } from "@/registry/orza/components/blocks/deck-section"
 import { Footer } from "@/registry/orza/components/blocks/footer"
@@ -14,46 +16,20 @@ import {
   HorizonHero,
   HorizonHeroActions,
   HorizonHeroDescription,
-  HorizonHeroEyebrow,
   HorizonHeroTitle,
 } from "@/registry/orza/components/blocks/horizon-hero"
-import {
-  BentoCell,
-  BentoCellDescription,
-  BentoCellEyebrow,
-  BentoCellTitle,
-  BentoGrid,
-} from "@/registry/orza/ui/bento-grid"
+import { Bioluminescence } from "@/registry/orza/ui/bioluminescence"
 import { Button } from "@/registry/orza/ui/button"
-import { Reveal } from "@/registry/orza/ui/reveal"
+import { QuicksilverButton } from "@/registry/orza/ui/quicksilver-button"
 import { TideText } from "@/registry/orza/ui/tide-text"
 
-// The homepage is built only from orza: the Navbar and Compass in the
-// header, then Deck blocks and orza components all the way down.
+// The homepage is built only from orza: the Navbar and Compass in the header,
+// then Deck blocks, shader components and orza parts all the way down.
 
-const signatures: Record<FamilySlug, string> = {
-  hull: "Sonar Button",
-  rigging: "Compass",
-  current: "Wake Trail",
-  deck: "Horizon Hero",
-  signal: "Beacon",
-  logbook: "Live Build Log",
-}
-
-/** What a family will hold before its components are documented. */
-const planned: Partial<Record<FamilySlug, string>> = {
-  logbook: "Deploy Status, Live Build Log, Domain Card, Env Table",
-}
-
-/** Bento spans for the six families, two cells to a row. */
-const spans = [8, 4, 4, 8, 6, 6] as const
-
-/** One live tile per family signature (the hero is Deck's), plus Spotlight Card. */
-const tiles = ["sonar-button", "compass", "wake-trail", "beacon", "build-log", "spotlight-card"]
+/** Effects worth hovering: the shaders first, then the signatures. */
+const tiles = ["quicksilver-button", "ripple-text", "bioluminescence", "compass", "build-log", "wake-trail"]
   .map((slug) => getComponentDoc(slug))
   .filter((doc): doc is ComponentDoc => Boolean(doc))
-
-const install = "npx shadcn@latest add @orza/horizon-hero"
 
 export default function Home() {
   return (
@@ -61,20 +37,27 @@ export default function Home() {
       <SiteHeader />
 
       <main>
-        <HorizonHero>
-          <HorizonHeroEyebrow>The Rwaft component library</HorizonHeroEyebrow>
+        <HorizonHero backdrop={<Bioluminescence className="opacity-80 [.dark_&]:opacity-55" />}>
+          <Link
+            href="/components/quicksilver-button"
+            className="inline-flex items-center gap-2 rounded-full bg-surface-overlay py-1 pr-3 pl-1 text-label-sm text-secondary shadow-[0_0_0_1px_var(--border),0_1px_2px_var(--shadow-ambient)] transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-flare"
+          >
+            <span className="rounded-full bg-flare px-2 py-0.5 text-on-flare">New</span>
+            Shader components
+            <ArrowRightIcon aria-hidden className="size-3.5" strokeWidth={1.5} />
+          </Link>
           <HorizonHeroTitle>
             Components that steer into the{" "}
             <TideText words={["current", "tide", "wind"]} className="font-serif font-normal text-iris italic pr-[0.08em]" />
           </HorizonHeroTitle>
-          <HorizonHeroDescription>
-            Monochrome, motion-first React components and landing-page blocks. Install them with the shadcn CLI, then
-            own the code.
+          <HorizonHeroDescription className="font-mono text-mono-md">
+            Monochrome, motion-first React components, shader effects and landing-page blocks for Rwaft. Install with the
+            shadcn CLI; the code is yours.
           </HorizonHeroDescription>
           <HorizonHeroActions>
-            <Button variant="flare" size="lg" asChild>
-              <Link href="/components">Browse components</Link>
-            </Button>
+            <QuicksilverButton href="/components" size="lg" icon={<SparklesIcon aria-hidden strokeWidth={1.5} />}>
+              Browse components
+            </QuicksilverButton>
             <Button variant="ghost" size="lg" asChild>
               <Link href="/docs">
                 Read the docs
@@ -82,52 +65,18 @@ export default function Home() {
               </Link>
             </Button>
           </HorizonHeroActions>
-          <p className="font-mono text-eyebrow text-tertiary uppercase">
-            {componentDocs.length} components and blocks · MIT
-          </p>
+          <CommandBox command="npx shadcn@latest add @orza/quicksilver-button" className="mt-2 w-full max-w-lg" />
         </HorizonHero>
 
-        <DeckSection aria-labelledby="library-title">
-          <DeckHeader
-            eyebrow="01 / Library"
-            title={<span id="library-title">Six families, one grid</span>}
-            description="From a button to a whole landing page. Each family has a signature piece that only orza has."
-          />
-          <Reveal className="mt-12">
-            <BentoGrid>
-              {families.map((family, index) => {
-                const docs = familyDocs(family.slug)
-                return (
-                  <BentoCell key={family.slug} span={spans[index]} asChild>
-                    <Link href={`/components#family-${family.slug}`}>
-                      <BentoCellEyebrow className="tabular-nums">
-                        {family.number} / {String(families.length).padStart(2, "0")}
-                      </BentoCellEyebrow>
-                      <BentoCellTitle>
-                        {family.name} <span className="text-tertiary">· {family.summary}</span>
-                      </BentoCellTitle>
-                      <BentoCellDescription>
-                        {docs.length > 0 ? docs.map((doc) => doc.name).join(", ") : planned[family.slug]}
-                      </BentoCellDescription>
-                      <p className="mt-auto flex flex-wrap justify-between gap-x-4 gap-y-1 pt-4 text-body-sm text-tertiary">
-                        <span>
-                          Signature: <span className="text-secondary">{signatures[family.slug]}</span>
-                        </span>
-                        <span className="tabular-nums">{docs.length > 0 ? `${docs.length} items` : "Coming in v1.0"}</span>
-                      </p>
-                    </Link>
-                  </BentoCell>
-                )
-              })}
-            </BentoGrid>
-          </Reveal>
-        </DeckSection>
+        <LibraryMap />
+
+        <WhyOrza />
 
         <DeckSection aria-labelledby="signatures-title">
           <DeckHeader
-            eyebrow="02 / Signatures"
+            eyebrow="Signatures"
             title={<span id="signatures-title">Hover to play</span>}
-            description="Every tile is the real component. Copy prompt hands it to your coding agent; the other button copies its install command."
+            description="Every tile is the real component, loaded when it scrolls into view. Copy prompt hands it to your coding agent."
           />
           <div className="mt-12 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
             {tiles.map((doc) => (
@@ -137,17 +86,17 @@ export default function Home() {
         </DeckSection>
 
         <CTA
-          eyebrow="03 / Install"
+          eyebrow="Install"
           title={
             <>
               Add it, then <em className="font-serif font-normal">own</em> it.
             </>
           }
-          description="Add the @orza registry to components.json once. After that, every component and block installs by name."
-          command={install}
+          description={`${componentDocs.length} components and blocks. Add the @orza registry to components.json once, then install anything by name.`}
+          command="npx shadcn@latest add @orza/horizon-hero"
           actions={
             <>
-              <Button variant="primary" size="lg" asChild>
+              <Button size="lg" asChild>
                 <Link href="/docs#installation">Set up the registry</Link>
               </Button>
               <Button variant="ghost" size="lg" asChild>

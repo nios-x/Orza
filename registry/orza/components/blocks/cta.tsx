@@ -76,7 +76,7 @@ export function CTA({
   return (
     <DeckSection className="flex flex-col items-center gap-6 text-center">
       <p className="font-mono text-eyebrow text-tertiary uppercase">{eyebrow}</p>
-      <h2 className="max-w-3xl text-headline-lg text-primary sm:text-display-lg">{title}</h2>
+      <h2 className="max-w-3xl font-display text-headline-lg font-normal text-primary sm:text-display-lg">{title}</h2>
       <p className="max-w-[60ch] text-body-lg text-secondary">{description}</p>
       <InstallLine command={command} />
       <div className="mt-2 flex flex-wrap items-center justify-center gap-3">{actions}</div>

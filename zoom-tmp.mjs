@@ -1,7 +1,7 @@
 import { chromium } from "@playwright/test"
 const [out, theme, ...paths] = process.argv.slice(2)
 const browser = await chromium.launch()
-const context = await browser.newContext({ viewport: { width: 640, height: 300 }, deviceScaleFactor: 2, reducedMotion: "reduce" })
+const context = await browser.newContext({ viewport: { width: 640, height: 300 }, deviceScaleFactor: 2, reducedMotion: "no-preference" })
 const page = await context.newPage()
 await page.goto("http://localhost:3200/")
 await page.evaluate((t) => localStorage.setItem("orza-theme", t), theme)

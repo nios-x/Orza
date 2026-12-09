@@ -36,10 +36,10 @@ void main() {
 
   // Caustic veins where the field folds.
   float veins = pow(abs(sin((w.x + w.y) * 9.0 + t * 6.0 + sin(w.x * 4.0 - t * 3.0) * 2.0)), 18.0);
-  light += veins * energy * 0.25 * (0.6 + 0.4 * u_dark);
+  light += veins * energy * mix(0.22, 0.12, u_dark);
 
   // Paper: a pastel wash. Ink: a glow.
-  float strength = mix(0.55, 0.9, u_dark);
+  float strength = mix(0.55, 0.62, u_dark);
   float alpha = clamp(energy * strength, 0.0, 1.0);
   vec3 col = light / max(energy, 0.001);
   col = mix(col, vec3(1.0), (1.0 - u_dark) * 0.35);
@@ -60,11 +60,14 @@ void main() {
 export function Bioluminescence({ className, ...props }: ComponentProps<"div">) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const wrapRef = useRef<HTMLDivElement>(null)
-  // The backdrop ignores the pointer itself, so it listens on its container.
+  // The backdrop ignores the pointer, so it listens on the nearest ancestor
+  // that receives pointer events (the section it decorates).
   const containerRef = useMemo(
     () => ({
       get current() {
-        return wrapRef.current?.parentElement ?? null
+        let element = wrapRef.current?.parentElement ?? null
+        while (element && getComputedStyle(element).pointerEvents === "none") element = element.parentElement
+        return element
       },
     }),
     []

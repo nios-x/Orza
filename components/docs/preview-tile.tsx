@@ -19,11 +19,12 @@ export function PreviewTile({ doc }: { doc: ComponentDoc }) {
   const block = doc.kind === "block"
   return (
     <TilePlayer
-      className="group relative flex flex-col gap-4"
+      // min-w-0: a wide demo (scaled down visually) must not widen the grid track.
+      className="group relative flex min-w-0 flex-col gap-4"
       // A block frame is a whole page: remounting it on hover would reload it.
       replay={!block}
       stageClassName={cn(
-        "flex h-70 items-center justify-center overflow-hidden rounded-xl bg-background shadow-hairline transition-shadow duration-150 group-hover:shadow-raised",
+        "stage-grid flex h-70 items-center justify-center overflow-hidden rounded-xl shadow-hairline transition-shadow duration-150 group-hover:shadow-raised",
         block ? "items-stretch" : "p-6"
       )}
       stage={

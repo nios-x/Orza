@@ -41,8 +41,8 @@ void main() {
   float wave = sin(dist * 34.0 - u_time * 7.0) * exp(-dist * 5.5);
   vec2 offset = normalize(d + 1e-5) / aspect * wave * 0.018 * u_strength;
 
-  // Split the channels a little for an iridescent fringe.
-  float split = 0.006 * u_strength;
+  // Split the channels where the wave is, for an iridescent fringe.
+  float split = 0.009 * u_strength * exp(-dist * 4.0) * abs(wave);
   float a = texture2D(u_text, uv + offset).a;
   float a1 = texture2D(u_text, uv + offset * 1.0 + vec2(split, 0.0)).a;
   float a3 = texture2D(u_text, uv + offset * 1.0 - vec2(split, 0.0)).a;
@@ -142,11 +142,11 @@ export function RippleText({
     }
     const draw2d = () => {
       const ratio = Math.min(window.devicePixelRatio || 1, 2)
-      const box = wrap.getBoundingClientRect()
-      const base = baseline.getBoundingClientRect()
+      // Layout sizes, not client rects: a scaled ancestor (such as a gallery
+      // tile) must not shrink the texture under an unscaled font.
       const style = getComputedStyle(text)
-      const width = Math.ceil((box.width + PAD * 2) * ratio)
-      const height = Math.ceil((box.height + PAD * 2) * ratio)
+      const width = Math.ceil((wrap.offsetWidth + PAD * 2) * ratio)
+      const height = Math.ceil((wrap.offsetHeight + PAD * 2) * ratio)
       canvas.width = paint.width = width
       canvas.height = paint.height = height
       gl.viewport(0, 0, width, height)
@@ -156,7 +156,8 @@ export function RippleText({
       ctx.letterSpacing = style.letterSpacing
       ctx.fillStyle = getComputedStyle(wrap).color
       ctx.textBaseline = "alphabetic"
-      ctx.fillText(children, PAD + (text.getBoundingClientRect().left - box.left), PAD + (base.top - box.top))
+      // The wrapper is positioned, so offsets are relative to it.
+      ctx.fillText(children, PAD + text.offsetLeft, PAD + baseline.offsetTop)
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, paint)
       gl.uniform2f(u.resolution, width, height)
       const [r1, g1, b1] = rgb("--iris-1")
@@ -206,7 +207,11 @@ export function RippleText({
       wake()
     }
 
+    // Fonts load asynchronously; skip if this run was torn down meanwhile
+    // (for example, reduced motion switched on during hydration).
+    let disposed = false
     void document.fonts.ready.then(() => {
+      if (disposed) return
       draw2d()
       render()
       setRunning(true)
@@ -225,6 +230,7 @@ export function RippleText({
     themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] })
 
     return () => {
+      disposed = true
       cancelAnimationFrame(frame)
       wrap.removeEventListener("pointermove", onMove)
       wrap.removeEventListener("pointerleave", onLeave)
