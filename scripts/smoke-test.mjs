@@ -106,8 +106,8 @@ for (const template of templates) {
     const src = template === "next" ? app : path.join(app, "src")
     const css = template === "next" ? path.join(app, "app", "globals.css") : path.join(src, "index.css")
     assertFile(path.join(src, "lib", "orza-utils.ts"), /createCn/)
-    assertFile(css, /--flare:\s*#ff5b1f/)
-    assertFile(css, /\.light\s*\{/)
+    assertFile(css, /--iris-2:\s*#9a4dff/)
+    assertFile(css, /\.dark\s*\{/)
     // UI files land in components/ui; block files name their target
     // (components/blocks/x.tsx), which matches the imports the CLI rewrites.
     for (const item of items) {

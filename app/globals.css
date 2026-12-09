@@ -3,12 +3,18 @@
 /*
  * orza design tokens, from DESIGN.md.
  *
- * Dark is the default theme. Add the `light` class to <html>, or to any
- * subtree, for the light theme.
+ * Light is the default theme. Add the `dark` class to <html>, or to any
+ * subtree, for the dark theme (shadcn's convention).
+ *
+ * The palette is monochrome: `flare` is the signal ink (near-black in light,
+ * off-white in dark) for the main action, focus and selection. Colour lives
+ * only in status (info, success, warning, danger) and in effects, through the
+ * four `iris` tokens: blue, violet, pink and cyan.
  *
  * `scripts/sync-theme.mjs` copies the token blocks below (@theme inline,
- * :root, .light and the @keyframes orza-* rules) into the `theme` item in
- * registry.json, so edit tokens here and run `pnpm registry:build`.
+ * :root, .dark, the @utility rules and the @keyframes orza-* rules) into the
+ * `theme` item in registry.json, so edit tokens here and run
+ * `pnpm registry:build`.
  *
  * Naming note: orza's `primary`, `secondary` and `tertiary` are text and fill
  * roles from DESIGN.md, not shadcn's `primary` / `secondary` button pairs.
@@ -34,40 +40,47 @@
   --color-flare-hover: var(--flare-hover);
   --color-flare-muted: var(--flare-muted);
   --color-on-flare: var(--on-flare);
+  --color-iris-1: var(--iris-1);
+  --color-iris-2: var(--iris-2);
+  --color-iris-3: var(--iris-3);
+  --color-iris-4: var(--iris-4);
   --color-info: var(--info);
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-danger: var(--danger);
 
-  /* Fonts. Geist from the `geist` package, Instrument Serif from next/font. */
+  /* Fonts. Geist from the `geist` package; Michroma (display) and Instrument
+     Serif (one accent word) from next/font. Michroma has one weight: pair
+     font-display with font-normal so browsers never fake a bold. */
   --font-sans: var(--font-geist-sans), "Geist", Inter, system-ui, sans-serif;
+  --font-display: var(--font-michroma), "Michroma", var(--font-geist-sans), "Geist", system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), "Geist Mono", ui-monospace, monospace;
   --font-serif: var(--font-instrument-serif), "Instrument Serif", Georgia, serif;
 
   /* Type scale: text-display-xl, text-label-md, text-eyebrow, ... */
-  --text-display-xl: 72px;
-  --text-display-xl--line-height: 72px;
-  --text-display-xl--letter-spacing: -3.6px;
+  --text-display-xl: 60px;
+  --text-display-xl--line-height: 68px;
+  --text-display-xl--letter-spacing: -1.2px;
   --text-display-xl--font-weight: 600;
-  --text-display-lg: 56px;
-  --text-display-lg--line-height: 60px;
-  --text-display-lg--letter-spacing: -2.52px;
+  --text-display-lg: 46px;
+  --text-display-lg--line-height: 54px;
+  --text-display-lg--letter-spacing: -0.92px;
   --text-display-lg--font-weight: 600;
   --text-display-serif: 72px;
   --text-display-serif--line-height: 72px;
   --text-display-serif--letter-spacing: -1.44px;
   --text-display-serif--font-weight: 400;
-  --text-headline-lg: 40px;
-  --text-headline-lg--line-height: 48px;
-  --text-headline-lg--letter-spacing: -1.6px;
+  --text-headline-lg: 34px;
+  --text-headline-lg--line-height: 42px;
+  --text-headline-lg--letter-spacing: -0.68px;
   --text-headline-lg--font-weight: 600;
-  --text-headline-md: 32px;
-  --text-headline-md--line-height: 40px;
-  --text-headline-md--letter-spacing: -1.12px;
+  --text-headline-md: 28px;
+  --text-headline-md--line-height: 36px;
+  --text-headline-md--letter-spacing: -0.56px;
   --text-headline-md--font-weight: 600;
-  --text-headline-sm: 24px;
-  --text-headline-sm--line-height: 32px;
-  --text-headline-sm--letter-spacing: -0.72px;
+  --text-headline-sm: 22px;
+  --text-headline-sm--line-height: 30px;
+  --text-headline-sm--letter-spacing: -0.33px;
   --text-headline-sm--font-weight: 600;
   --text-title-md: 18px;
   --text-title-md--line-height: 28px;
@@ -105,7 +118,9 @@
   --shadow-hairline: 0 0 0 1px var(--border);
   --shadow-raised: inset 0 1px 0 var(--highlight), 0 0 0 1px var(--border-strong), 0 8px 24px -8px var(--shadow-ambient);
   --shadow-overlay: inset 0 1px 0 var(--highlight), 0 0 0 1px var(--border-strong), 0 24px 64px -16px var(--shadow-deep);
-  --shadow-glow: 0 0 0 1px color-mix(in srgb, var(--flare) 40%, transparent), 0 0 24px -4px color-mix(in srgb, var(--flare) 45%, transparent);
+  --shadow-soft: 0 1px 2px var(--shadow-ambient), 0 12px 32px -12px var(--shadow-ambient);
+  /* Iridescent glow: violet edge, blue and pink light. For the one signal on screen. */
+  --shadow-glow: 0 0 0 1px color-mix(in oklab, var(--iris-2) 35%, transparent), 0 8px 28px -8px color-mix(in oklab, var(--iris-1) 55%, transparent), 0 12px 36px -12px color-mix(in oklab, var(--iris-3) 45%, transparent);
 
   /* Motion curves. Durations are the plain vars in :root. */
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
@@ -141,6 +156,46 @@
 }
 
 :root {
+  --background: #ffffff;
+  --surface: #fafafa;
+  --surface-raised: #f4f4f5;
+  --surface-overlay: #ffffff;
+  --border: #e7e7ea;
+  --border-strong: #d4d4d8;
+  --primary: #09090b;
+  --primary-hover: #27272a;
+  --on-primary: #fafafa;
+  --secondary: #52525b;
+  --tertiary: #6b6b74;
+  --flare: #09090b;
+  --flare-hover: #27272a;
+  --flare-muted: rgb(9 9 11 / 0.06);
+  --on-flare: #fafafa;
+  --iris-1: #3d6bff;
+  --iris-2: #9a4dff;
+  --iris-3: #ec4f98;
+  --iris-4: #10b0d0;
+  --info: #0063d1;
+  --success: #007339;
+  --warning: #a35200;
+  --danger: #bf1029;
+
+  --highlight: rgb(255 255 255 / 0.9);
+  --shadow-ambient: rgb(9 9 11 / 0.08);
+  --shadow-deep: rgb(9 9 11 / 0.14);
+
+  --duration-hover: 150ms;
+  --duration-press: 100ms;
+  --duration-state-change: 200ms;
+  --duration-enter: 240ms;
+  --duration-exit: 160ms;
+  --duration-reveal: 700ms;
+  --duration-marquee: 40000ms;
+
+  color-scheme: light;
+}
+
+.dark {
   --background: #050505;
   --surface: #0a0a0b;
   --surface-raised: #111113;
@@ -151,11 +206,15 @@
   --primary-hover: #ffffff;
   --on-primary: #050505;
   --secondary: #a1a1aa;
-  --tertiary: #808089;
-  --flare: #ff5b1f;
-  --flare-hover: #ff7a47;
-  --flare-muted: #ff5b1f1f;
-  --on-flare: #0a0a0a;
+  --tertiary: #8a8a93;
+  --flare: #ededed;
+  --flare-hover: #ffffff;
+  --flare-muted: rgb(237 237 237 / 0.08);
+  --on-flare: #050505;
+  --iris-1: #6f8fff;
+  --iris-2: #b57dff;
+  --iris-3: #ff7cba;
+  --iris-4: #4fd6ee;
   --info: #3b9eff;
   --success: #2bd67b;
   --warning: #ffb224;
@@ -165,43 +224,20 @@
   --shadow-ambient: rgb(0 0 0 / 0.6);
   --shadow-deep: rgb(0 0 0 / 0.7);
 
-  --duration-hover: 150ms;
-  --duration-press: 100ms;
-  --duration-state-change: 200ms;
-  --duration-enter: 240ms;
-  --duration-exit: 160ms;
-  --duration-reveal: 700ms;
-  --duration-marquee: 40000ms;
-
   color-scheme: dark;
 }
 
-.light {
-  --background: #ffffff;
-  --surface: #fafafa;
-  --surface-raised: #f4f4f5;
-  --surface-overlay: #ffffff;
-  --border: #e4e4e7;
-  --border-strong: #d4d4d8;
-  --primary: #0a0a0a;
-  --primary-hover: #27272a;
-  --on-primary: #fafafa;
-  --secondary: #52525b;
-  --tertiary: #71717a;
-  --flare: #c2410c;
-  --flare-hover: #9a3412;
-  --flare-muted: #c2410c14;
-  --on-flare: #fafafa;
-  --info: #0063d1;
-  --success: #007339;
-  --warning: #a35200;
-  --danger: #bf1029;
+/* Iridescence, for effects only: the hero's one accent word, glows and
+   shader fallbacks. Never on body text or buttons' labels. */
+@utility text-iris {
+  background-image: linear-gradient(100deg, var(--iris-1), var(--iris-2) 45%, var(--iris-3) 80%, var(--iris-4));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
 
-  --highlight: transparent;
-  --shadow-ambient: rgb(0 0 0 / 0.3);
-  --shadow-deep: rgb(0 0 0 / 0.35);
-
-  color-scheme: light;
+@utility bg-iris {
+  background-image: linear-gradient(100deg, var(--iris-1), var(--iris-2) 45%, var(--iris-3) 80%, var(--iris-4));
 }
 
 @keyframes orza-enter {
@@ -287,6 +323,16 @@
 }
 
 @layer base {
+  html {
+    /* Michroma and Instrument Serif have one weight each: no faux bold. */
+    font-synthesis-weight: none;
+  }
+
+  h1,
+  h2 {
+    font-family: var(--font-display);
+  }
+
   body {
     background-color: var(--background);
     color: var(--primary);

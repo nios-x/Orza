@@ -5,12 +5,12 @@ import type { ComponentDoc } from "./types"
 /** Rules every orza component prompt carries, condensed from DESIGN.md. */
 const designRules = [
   "Use orza tokens only (bg-background, bg-surface, text-primary, text-secondary, text-tertiary, bg-flare, shadow-hairline, rounded-md, text-label-md and so on). No hex values and no Tailwind palette colours.",
-  "Flare (bg-flare / text-flare) marks the single most important action or highlight on a screen. Count Flare elements: more than two means demote the extras to primary or secondary.",
+  "The palette is monochrome. Flare (bg-flare / text-flare) is the signal ink for the single most important action. Colour comes only from status tokens and from the iris tokens (text-iris, bg-iris, shadow-glow), used for effects and at most once per screen.",
   "Structure comes from 1px hairlines (shadow-hairline) and the grid, not heavy fills or drop shadows.",
   "UI copy is sentence case, short and direct. Buttons start with a verb and use two words at most. No exclamation marks and no emoji.",
-  "Keep the 2px Flare focus ring (focus-visible:outline-flare). Never remove focus styles.",
+  "Keep the 2px focus ring (focus-visible:outline-flare, the ink colour). Never remove focus styles.",
   "Respect prefers-reduced-motion: no transforms, only opacity fades of 150ms or less.",
-  "The theme is dark by default; the `light` class on <html> switches to light. Check both.",
+  "The theme is light by default; the `dark` class on <html> switches to dark. Check both. Headings use font-display with font-normal (Michroma has one weight).",
 ]
 
 export function installCommand(doc: Pick<ComponentDoc, "registry">) {

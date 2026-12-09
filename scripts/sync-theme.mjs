@@ -69,7 +69,7 @@ const blocks = topLevelBlocks(read("app/globals.css"))
 // never push them into someone else's project.
 const themeDecls = requireBlock(blocks, "@theme inline").filter(([name]) => !name.endsWith("-*"))
 const rootDecls = requireBlock(blocks, ":root")
-const lightDecls = requireBlock(blocks, ".light")
+const darkDecls = requireBlock(blocks, ".dark")
 
 // --- Check cn() knows every custom token ---------------------------------
 
@@ -118,13 +118,19 @@ const keyframes = Object.fromEntries(
     ])
 )
 
+// @utility text-iris { ... } → { "@utility text-iris": { "background-image": "..." } }
+const utilities = Object.fromEntries(
+  [...blocks].filter(([prelude]) => prelude.startsWith("@utility ")).map(([prelude, body]) => [prelude, Object.fromEntries(declarations(body))])
+)
+
 theme.css = {
   ":root": Object.fromEntries(rootDecls),
-  ".light": Object.fromEntries(lightDecls),
+  ".dark": Object.fromEntries(darkDecls),
+  ...utilities,
   ...keyframes,
 }
 
 writeFileSync(registryPath, JSON.stringify(registry, null, 2) + "\n")
 console.log(
-  `Synced ${themeDecls.length} theme, ${rootDecls.length} :root, ${lightDecls.length} .light declarations and ${Object.keys(keyframes).length} keyframes into registry.json`
+  `Synced ${themeDecls.length} theme, ${rootDecls.length} :root, ${darkDecls.length} .dark declarations, ${Object.keys(utilities).length} utilities and ${Object.keys(keyframes).length} keyframes into registry.json`
 )

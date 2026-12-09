@@ -12,14 +12,14 @@ function subscribe(onChange: () => void) {
   return () => observer.disconnect()
 }
 
-const getTheme = () => (document.documentElement.classList.contains("light") ? "light" : "dark")
+const getTheme = () => (document.documentElement.classList.contains("dark") ? "dark" : "light")
 
 export function ThemeToggle() {
-  const theme = useSyncExternalStore(subscribe, getTheme, () => "dark")
+  const theme = useSyncExternalStore(subscribe, getTheme, () => "light")
   const next = theme === "light" ? "dark" : "light"
 
   function toggle() {
-    document.documentElement.classList.toggle("light", next === "light")
+    document.documentElement.classList.toggle("dark", next === "dark")
     try {
       localStorage.setItem(themeStorageKey, next)
     } catch {}
