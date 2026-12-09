@@ -93,6 +93,8 @@ test("reveal and flip-text: content is readable with reduced motion", async ({ p
   await gotoDemo(page, "flip-text", "default", "dark")
   await expect(page.locator("[data-slot=flip-text] .sr-only")).toHaveText("Built to move")
   await expect(page.locator("[data-slot=flip-text] [aria-hidden] span span").last()).toHaveCSS("opacity", "1")
+  // The letters keep their word gaps (innerText follows the rendered spaces).
+  expect(await page.locator("[data-slot=flip-text] > [aria-hidden]").evaluate((el) => (el as HTMLElement).innerText)).toBe("Built to move")
 })
 
 test("gallery: tiles mount in view, play on hover and pause on leave", async ({ page }) => {
