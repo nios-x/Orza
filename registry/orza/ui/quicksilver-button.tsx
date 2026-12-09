@@ -13,21 +13,19 @@ import { cn } from "@/lib/orza-utils"
 const chrome = `
 void main() {
   vec2 p = (gl_FragCoord.xy - 0.5 * u_resolution) / u_resolution.y;
-  float t = u_time * (0.35 + 0.65 * u_hover);
+  float t = u_time * (0.3 + 0.7 * u_hover);
 
-  // Domain warp, twice, for a poured look.
-  vec2 q = p;
-  q += 0.18 * vec2(sin(q.y * 5.0 + t * 1.1), cos(q.x * 4.0 - t * 0.9));
-  q += 0.09 * vec2(sin(q.y * 11.0 - t * 1.7), cos(q.x * 9.0 + t * 1.3));
-
-  float field = sin((q.x * 1.4 + q.y * 2.6) * 5.0 + t * 1.6 + 1.4 * sin(q.x * 2.6 - t));
+  // Long, slow bands along the button, warped so they pour.
+  vec2 q = vec2(p.x * 0.45, p.y);
+  q += 0.22 * vec2(sin(q.y * 3.0 + t * 1.1), cos(q.x * 3.5 - t * 0.9));
+  float field = sin(q.x * 5.0 + q.y * 3.0 + t * 1.4 + 1.2 * sin(q.y * 4.0 - t));
   float m = 0.5 + 0.5 * field;
 
-  // Chrome tone curve: dark troughs, bright crests, a hot specular line.
-  float metal = smoothstep(0.08, 0.95, m);
-  metal = pow(metal, 1.4);
-  vec3 col = mix(vec3(0.13, 0.13, 0.15), vec3(0.97, 0.97, 0.99), metal);
-  col += smoothstep(0.93, 1.0, m) * 0.5;
+  // Chrome reflects a bright sky above and a dark floor below.
+  float sky = smoothstep(-0.55, 0.55, p.y);
+  float metal = smoothstep(0.05, 0.95, mix(m, sky, 0.5));
+  vec3 col = mix(vec3(0.11, 0.11, 0.13), vec3(0.98, 0.98, 1.0), pow(metal, 1.25));
+  col += smoothstep(0.9, 1.0, m) * sky * 0.35;
 
   // Iridescent dispersion where the bands turn, stronger on hover.
   float edge = smoothstep(0.35, 0.5, m) * (1.0 - smoothstep(0.5, 0.65, m));
@@ -39,9 +37,9 @@ void main() {
 `
 
 const sizes = {
-  sm: { body: "h-8 px-3 text-label-sm gap-1.5", ring: "rounded-[11px]", inner: "rounded-[9px]" },
-  md: { body: "h-10 px-4 text-label-md gap-2", ring: "rounded-[13px]", inner: "rounded-[11px]" },
-  lg: { body: "h-12 px-5 text-label-md gap-2", ring: "rounded-[16px]", inner: "rounded-[14px]" },
+  sm: { body: "h-8 px-3 text-label-sm gap-1.5", ring: "rounded-[12px]", inner: "rounded-[9px]" },
+  md: { body: "h-10 px-4 text-label-md gap-2", ring: "rounded-[14px]", inner: "rounded-[11px]" },
+  lg: { body: "h-12 px-5 text-label-md gap-2", ring: "rounded-[17px]", inner: "rounded-[14px]" },
 } as const
 
 /**
@@ -54,10 +52,13 @@ export function QuicksilverButton({
   size = "md",
   tone = "ink",
   icon,
+  href,
   className,
   children,
   ...props
 }: ComponentProps<"button"> & {
+  /** Renders a link instead of a button. */
+  href?: string
   size?: keyof typeof sizes
   /** Ink (dark body) or paper (light body) inside the chrome ring. */
   tone?: "ink" | "paper"
@@ -67,14 +68,16 @@ export function QuicksilverButton({
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const running = useShader(canvasRef, chrome, { maxPixelRatio: 2 })
   const s = sizes[size]
+  // A link when it navigates, a button when it acts.
+  const Root = (href ? "a" : "button") as "button"
 
   return (
-    <button
-      type="button"
+    <Root
+      {...(href ? { href } : { type: "button" as const })}
       data-slot="quicksilver-button"
       data-running={running ? "" : undefined}
       className={cn(
-        "group/quicksilver relative isolate inline-flex shrink-0 p-[2px] select-none",
+        "group/quicksilver relative isolate inline-flex shrink-0 p-[3px] select-none",
         "shadow-[0_1px_2px_var(--shadow-ambient),0_10px_28px_-10px_var(--shadow-ambient)]",
         "transition-[scale,box-shadow] duration-150 ease-standard motion-safe:not-disabled:active:scale-[0.98]",
         "not-disabled:hover:shadow-glow",
@@ -115,6 +118,6 @@ export function QuicksilverButton({
         {icon}
         {children}
       </span>
-    </button>
+    </Root>
   )
 }

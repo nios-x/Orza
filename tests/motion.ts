@@ -40,6 +40,10 @@ export const effects: { slug: string; demo: string; drive: Driver }[] = [
   { slug: "spotlight-card", demo: "default", drive: sweep },
   // Deck: the hero's light rays rise in on load.
   { slug: "horizon-hero", demo: "default", drive: wait },
+  // Shaders: main-thread cost of driving WebGL each frame.
+  { slug: "quicksilver-button", demo: "default", drive: sweep },
+  { slug: "ripple-text", demo: "default", drive: sweep },
+  { slug: "bioluminescence", demo: "default", drive: wait },
 ]
 
 /** Starts recording frame times and every inline style property that changes. */

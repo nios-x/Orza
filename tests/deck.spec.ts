@@ -28,7 +28,7 @@ test("pricing: the billing switch rolls every price", async ({ page }) => {
   await expect(yearly).toHaveAttribute("aria-checked", "false")
   await expect(pro.locator("[data-slot=number-ticker] .sr-only")).toHaveText("$20")
   // One Flare action: only the featured plan's button.
-  await expect(page.locator("[data-preview] .bg-flare")).toHaveCount(1)
+  await expect(page.locator("[data-preview] [data-slot=button][data-variant=flare]")).toHaveCount(1)
 })
 
 test("cta: copy puts the command on the clipboard and says so", async ({ page, context }) => {
@@ -80,9 +80,10 @@ test("homepage: built from orza blocks, one h1, every family mapped", async ({ p
   await page.goto("/")
   await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1)
   await expect(page.locator("[data-slot=horizon-hero]")).toBeVisible()
-  await expect(page.locator("a[data-slot=bento-cell]")).toHaveCount(6)
-  await expect(page.locator("a[data-slot=bento-cell]").first()).toContainText("01 / 06")
-  await expect(page.locator("[data-slot=deck-section]")).toHaveCount(3)
+  const library = page.getByRole("region", { name: "Build with orza." })
+  await expect(library.locator('a[href^="/components#family-"]')).toHaveCount(6)
+  await expect(page.getByRole("region", { name: "Why orza?" })).toBeVisible()
+  await expect(page.locator("[data-slot=bioluminescence]")).toHaveCount(1)
   await expect(page.getByRole("navigation", { name: "Footer" })).toBeVisible()
   await expect(page.getByText("npx shadcn@latest add @orza/horizon-hero")).toBeVisible()
 })

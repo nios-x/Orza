@@ -1,4 +1,4 @@
-import type { ComponentProps } from "react"
+import type { ComponentProps, ReactNode } from "react"
 
 import { cn } from "@/lib/orza-utils"
 
@@ -18,10 +18,14 @@ const rays = [
  * nothing loops. With reduced motion they are simply there.
  */
 export function HorizonHero({
+  backdrop,
   className,
   children,
   ...props
-}: ComponentProps<"section">) {
+}: ComponentProps<"section"> & {
+  /** Replaces the light rays, such as a Bioluminescence shader. */
+  backdrop?: ReactNode
+}) {
   return (
     <section data-slot="horizon-hero" className="relative isolate overflow-hidden px-4 sm:px-6" {...props}>
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
@@ -33,23 +37,26 @@ export function HorizonHero({
             "[mask-image:radial-gradient(ellipse_60%_70%_at_50%_30%,black,transparent)]"
           )}
         />
+        {backdrop}
         {/* The light rays: one iridescent tone each, stronger on the dark page. */}
-        <div className="absolute inset-x-0 -top-24 h-[120%] [--ray-mix:14%] [.dark_&]:[--ray-mix:20%]">
-          {rays.map((ray) => (
-            <span
-              key={ray.angle}
-              style={{ rotate: `${ray.angle}deg` }}
-              className={cn(
-                "absolute top-0 left-1/2 h-full -translate-x-1/2 origin-top blur-xl",
-                "bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--ray)_var(--ray-mix),transparent),transparent_75%)]",
-                "motion-safe:animate-ray-in",
-                ray.width,
-                ray.delay,
-                ray.tone
-              )}
-            />
-          ))}
-        </div>
+        {backdrop ? null : (
+          <div className="absolute inset-x-0 -top-24 h-[120%] [--ray-mix:14%] [.dark_&]:[--ray-mix:20%]">
+            {rays.map((ray) => (
+              <span
+                key={ray.angle}
+                style={{ rotate: `${ray.angle}deg` }}
+                className={cn(
+                  "absolute top-0 left-1/2 h-full -translate-x-1/2 origin-top blur-xl",
+                  "bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--ray)_var(--ray-mix),transparent),transparent_75%)]",
+                  "motion-safe:animate-ray-in",
+                  ray.width,
+                  ray.delay,
+                  ray.tone
+                )}
+              />
+            ))}
+          </div>
+        )}
         {/* The horizon: one iridescent line on the water, and its glow. */}
         <div className="absolute inset-x-0 bottom-0 h-px bg-[linear-gradient(to_right,transparent,var(--iris-1)_25%,var(--iris-2)_50%,var(--iris-3)_75%,transparent)]" />
         <div className="absolute bottom-0 left-1/2 h-24 w-2/3 -translate-x-1/2 translate-y-1/2 rounded-full bg-iris opacity-20 blur-3xl" />
@@ -74,7 +81,7 @@ export function HorizonHeroEyebrow({ className, ...props }: ComponentProps<"p">)
 export function HorizonHeroTitle({ className, ...props }: ComponentProps<"h1">) {
   return (
     <h1
-      className={cn("max-w-4xl text-headline-lg text-primary sm:text-display-lg lg:text-display-xl", className)}
+      className={cn("max-w-4xl font-display text-headline-lg font-normal text-primary sm:text-display-lg lg:text-display-xl", className)}
       {...props}
     />
   )

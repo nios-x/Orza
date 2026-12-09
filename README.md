@@ -19,7 +19,7 @@ Copy them. Paste them. Own them.
 
 > **orza** — Italian: to turn a boat toward the wind. Spanish: the centreboard that keeps it on course.
 
-**orza** is the component library of [Rwaft](https://rwaft.live). It is a set of dark-first, animated React components and landing-page blocks that you install straight into your codebase through the shadcn CLI. There is no runtime package to update and nothing to fight: once a component lands in your project, it is your code.
+**orza** is the component library of [Rwaft](https://rwaft.live). It is a set of monochrome, light-first, animated React components and landing-page blocks that you install straight into your codebase through the shadcn CLI. There is no runtime package to update and nothing to fight: once a component lands in your project, it is your code.
 
 ## Why orza
 
@@ -27,7 +27,7 @@ Copy them. Paste them. Own them.
 - **Motion with a purpose.** Hover glows, cursor trails and morphing text, each tuned with spring physics and each with a built-in reduced-motion fallback.
 - **Ready for AI agents.** Every component has a **Copy prompt** button, and the repo ships a [`DESIGN.md`](./DESIGN.md), so Claude Code, Cursor or any other agent can build screens that match the system.
 - **Made for Rwaft.** The Logbook family (deploy status, build logs, domain cards) is the same UI that runs the Rwaft dashboard.
-- **Calm by default.** A monochrome palette, hairline borders and one orange **Flare** accent for the thing that matters most.
+- **Calm by default.** Ink on paper, hairline borders, and iridescence kept for effects: shader components, one accent word, one glowing action.
 
 ## Quick start
 

@@ -16,7 +16,7 @@ export function PreviewStage({ children, className }: { children: ReactNode; cla
     <div
       data-slot="preview-stage"
       className={cn(
-        "relative flex min-h-70 items-center justify-center overflow-hidden rounded-xl bg-background p-6 shadow-hairline sm:p-10",
+        "stage-grid relative flex min-h-70 items-center justify-center overflow-hidden rounded-xl p-6 shadow-hairline sm:p-10",
         className
       )}
     >
