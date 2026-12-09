@@ -51,9 +51,7 @@ export const deck: ComponentDoc[] = [
       {
         component: "HorizonHero",
         description: "A <section>. Children sit centred in the 1200px container.",
-        props: [
-          { name: "drift", type: "boolean", default: "false", description: "Adds an 18-second sway to the rays after they rise in." },
-        ],
+        props: [],
       },
       { component: "HorizonHeroTitle", description: "The page's one <h1>, display-xl on desktop.", props: [] },
       { component: "HorizonHeroEyebrow, HorizonHeroDescription, HorizonHeroActions", description: "A <p>, a <p> and a <div>.", props: [] },
