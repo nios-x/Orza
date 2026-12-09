@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     template: "%s · orza",
   },
   description:
-    "Dark-first, motion-first React components for Rwaft. Install them with the shadcn CLI, then own the code.",
+    "Monochrome, motion-first React components for Rwaft. Install them with the shadcn CLI, then own the code.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

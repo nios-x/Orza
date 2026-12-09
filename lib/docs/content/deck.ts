@@ -33,7 +33,7 @@ export const deck: ComponentDoc[] = [
     usage: `<HorizonHero>
   <HorizonHeroEyebrow>Deploy platform</HorizonHeroEyebrow>
   <HorizonHeroTitle>
-    Ship it <TideText words={["calmly", "daily"]} className="font-serif font-normal text-flare italic" />
+    Ship it <TideText words={["calmly", "daily"]} className="font-serif font-normal text-iris italic pr-[0.08em]" />
   </HorizonHeroTitle>
   <HorizonHeroDescription>Push a branch and get a preview URL.</HorizonHeroDescription>
   <HorizonHeroActions>

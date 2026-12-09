@@ -107,6 +107,7 @@
           "animate-skeleton": "orza-skeleton 2s ease-in-out infinite",
           "animate-marquee": "orza-marquee var(--marquee-duration, 40s) linear infinite",
           "animate-ray-in": "orza-ray-in 2.4s cubic-bezier(0.16, 1, 0.3, 1) both",
+          "animate-iris-spin": "orza-iris-spin 3s linear infinite",
           "animate-swipe-out": "orza-swipe-out 160ms cubic-bezier(0.4, 0, 1, 1) forwards",
           "container-page": "1200px"
         }
@@ -242,6 +243,11 @@
             "transform": "translateY(-12%) scaleY(0.6)"
           }
         },
+        "@keyframes orza-iris-spin": {
+          "to": {
+            "transform": "rotate(1turn)"
+          }
+        },
         "@keyframes orza-swipe-out": {
           "from": {
             "transform": "translateX(var(--radix-toast-swipe-end-x, 0))"
@@ -278,6 +284,22 @@
       "files": [
         {
           "path": "lib/orza-motion.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "gl",
+      "type": "registry:lib",
+      "title": "orza gl",
+      "description": "A tiny WebGL runner for orza's shader components: one triangle, theme-aware uniforms, pauses off screen.",
+      "author": "nios-x <https://github.com/nios-x>",
+      "registryDependencies": [
+        "@orza/motion"
+      ],
+      "files": [
+        {
+          "path": "lib/orza-gl.ts",
           "type": "registry:lib"
         }
       ]
@@ -505,6 +527,27 @@
       "categories": [
         "hull",
         "signature"
+      ]
+    },
+    {
+      "name": "quicksilver-button",
+      "type": "registry:ui",
+      "title": "Quicksilver Button",
+      "description": "A ring of flowing liquid chrome around an ink or paper button, drawn by a WebGL shader.",
+      "author": "nios-x <https://github.com/nios-x>",
+      "registryDependencies": [
+        "@orza/theme",
+        "@orza/utils",
+        "@orza/gl"
+      ],
+      "files": [
+        {
+          "path": "registry/orza/ui/quicksilver-button.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "hull"
       ]
     },
     {
@@ -810,6 +853,48 @@
       "files": [
         {
           "path": "registry/orza/ui/spotlight-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "current"
+      ]
+    },
+    {
+      "name": "ripple-text",
+      "type": "registry:ui",
+      "title": "Ripple Text",
+      "description": "Text that ripples like water under the pointer, its edges splitting into the iris colours. WebGL.",
+      "author": "nios-x <https://github.com/nios-x>",
+      "registryDependencies": [
+        "@orza/theme",
+        "@orza/utils",
+        "@orza/motion"
+      ],
+      "files": [
+        {
+          "path": "registry/orza/ui/ripple-text.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "current"
+      ]
+    },
+    {
+      "name": "bioluminescence",
+      "type": "registry:ui",
+      "title": "Bioluminescence",
+      "description": "A shader backdrop of slow light under water in the iris colours: pastel on paper, glowing on ink.",
+      "author": "nios-x <https://github.com/nios-x>",
+      "registryDependencies": [
+        "@orza/theme",
+        "@orza/utils",
+        "@orza/gl"
+      ],
+      "files": [
+        {
+          "path": "registry/orza/ui/bioluminescence.tsx",
           "type": "registry:ui"
         }
       ],

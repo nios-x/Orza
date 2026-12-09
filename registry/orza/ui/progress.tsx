@@ -10,7 +10,7 @@ const indicatorVariants = cva("h-full rounded-full", {
   variants: {
     variant: {
       default: "bg-primary",
-      flare: "bg-flare",
+      flare: "bg-iris",
       success: "bg-success",
       danger: "bg-danger",
     },

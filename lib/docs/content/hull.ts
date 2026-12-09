@@ -343,4 +343,41 @@ export const hull: ComponentDoc[] = [
     signature: true,
     author,
   },
+  {
+    slug: "quicksilver-button",
+    name: "Quicksilver Button",
+    family: "hull",
+    description: "A ring of flowing liquid chrome around an ink or paper button. On hover the metal speeds up and splits into the iris colours.",
+    registry: "quicksilver-button",
+    files: ["quicksilver-button.tsx"],
+    exports: ["QuicksilverButton"],
+    usage: `<QuicksilverButton size="lg" icon={<SparklesIcon />}>
+  Start building
+</QuicksilverButton>`,
+    demos: [
+      { slug: "default", title: "Ink and paper", description: "Hover or focus one: the chrome flows faster and its edges turn iridescent." },
+      { slug: "sizes", title: "Sizes", description: "Small, medium and large, and disabled at 40%." },
+    ],
+    props: [
+      {
+        component: "QuicksilverButton",
+        description: "A <button>. Also accepts its attributes.",
+        props: [
+          { name: "size", type: '"sm" | "md" | "lg"', default: '"md"', description: "32, 40 or 48px tall." },
+          { name: "tone", type: '"ink" | "paper"', default: '"ink"', description: "The body inside the chrome ring." },
+          { name: "icon", type: "ReactNode", description: "An icon before the label." },
+        ],
+      },
+    ],
+    keyboard: [{ keys: "Enter / Space", action: "Presses it. Focus speeds up the chrome like hover." }],
+    rules: [
+      "WebGL runs one fragment shader on a full-screen triangle (lib/orza-gl.ts): no textures beyond what the effect needs, device pixel ratio capped.",
+      "It renders only while on screen, with the tab visible and no data-orza-paused ancestor. With reduced motion it draws one still frame or falls back to CSS.",
+      "Colour comes from the iris tokens, read from CSS and re-read when the theme changes. No hex in the shader's callers.",
+      "Use it for one hero action at most; everywhere else use Button.",
+      "Without WebGL the ring is a still conic metal gradient made from the grey tokens.",
+    ],
+    tags: ["button", "webgl", "shader"],
+    author,
+  },
 ]

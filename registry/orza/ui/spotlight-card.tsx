@@ -59,7 +59,7 @@ export function SpotlightCard({
         style={{ x, y }}
         className={cn(
           "pointer-events-none absolute top-0 left-0 -z-10 size-80 rounded-full opacity-0",
-          "bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--primary)_7%,transparent),transparent)]",
+          "bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--iris-2)_14%,transparent),transparent)]",
           "transition-opacity duration-300 ease-standard group-hover/spotlight:opacity-100 group-focus-within/spotlight:opacity-100",
           // Reduced motion: it never follows, so park it at the top centre.
           "motion-reduce:left-1/2 motion-reduce:-translate-x-1/2 motion-reduce:-translate-y-1/2"

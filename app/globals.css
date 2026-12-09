@@ -148,6 +148,9 @@
      endless loops unless something is live). */
   --animate-ray-in: orza-ray-in 2.4s cubic-bezier(0.16, 1, 0.3, 1) both;
 
+  /* The flare button's iridescent edge turns while hovered (transform only). */
+  --animate-iris-spin: orza-iris-spin 3s linear infinite;
+
   /* A toast leaving after a swipe, from where the finger let go. */
   --animate-swipe-out: orza-swipe-out 160ms cubic-bezier(0.4, 0, 1, 1) forwards;
 
@@ -303,6 +306,12 @@
   from {
     opacity: 0;
     transform: translateY(-12%) scaleY(0.6);
+  }
+}
+
+@keyframes orza-iris-spin {
+  to {
+    transform: rotate(1turn);
   }
 }
 

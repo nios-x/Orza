@@ -23,7 +23,7 @@ export function GET() {
   const body = [
     "# orza",
     "",
-    "> Dark-first, motion-first React components and landing-page blocks for Rwaft. Install them with the shadcn CLI; the source lands in your project and is yours to change.",
+    "> Monochrome, motion-first React components and landing-page blocks for Rwaft. Install them with the shadcn CLI; the source lands in your project and is yours to change.",
     "",
     "Setup: add the registry to components.json once, then add anything by name.",
     "",
