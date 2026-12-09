@@ -5,7 +5,7 @@ import { useEffect, useState, type ReactNode } from "react"
 
 import { Button } from "@/registry/orza/ui/button"
 import { SonarButton } from "@/registry/orza/ui/sonar-button"
-import { DeckSection } from "@/registry/orza/blocks/deck-section"
+import { DeckSection } from "@/registry/orza/components/blocks/deck-section"
 
 /** The install command with a copy button that shows a check for 1.5s. */
 function InstallLine({ command }: { command: string }) {
@@ -42,7 +42,8 @@ function InstallLine({ command }: { command: string }) {
 
 /**
  * The closing call to action: a headline, the install command and the
- * page's main action as a Sonar Button.
+ * page's main action. By default that is a Flare Sonar Button with a ghost
+ * link beside it; pass `actions` to use your own (keep one Flare action).
  */
 export function CTA({
   eyebrow = "05 / Start",
@@ -53,15 +54,23 @@ export function CTA({
   ),
   description = "Add one component or a whole landing page. It lands in your repo as code you own.",
   command = "npx shadcn@latest add @orza/button",
-  primary = { label: "Start building", href: "#" },
-  secondary = { label: "Read the docs", href: "#" },
+  actions = (
+    <>
+      <SonarButton variant="flare" size="lg">
+        Start building
+      </SonarButton>
+      <Button variant="ghost" size="lg" asChild>
+        <a href="#">Read the docs</a>
+      </Button>
+    </>
+  ),
 }: {
   eyebrow?: ReactNode
   title?: ReactNode
   description?: ReactNode
   command?: string
-  primary?: { label: string; href: string }
-  secondary?: { label: string; href: string }
+  /** The buttons under the install line. */
+  actions?: ReactNode
 }) {
   return (
     <DeckSection className="flex flex-col items-center gap-6 text-center">
@@ -69,14 +78,7 @@ export function CTA({
       <h2 className="max-w-3xl text-headline-lg text-primary sm:text-display-lg">{title}</h2>
       <p className="max-w-[60ch] text-body-lg text-secondary">{description}</p>
       <InstallLine command={command} />
-      <div className="mt-2 flex flex-wrap items-center justify-center gap-3">
-        <SonarButton variant="flare" size="lg" onClick={() => window.location.assign(primary.href)}>
-          {primary.label}
-        </SonarButton>
-        <Button variant="ghost" size="lg" asChild>
-          <a href={secondary.href}>{secondary.label}</a>
-        </Button>
-      </div>
+      <div className="mt-2 flex flex-wrap items-center justify-center gap-3">{actions}</div>
     </DeckSection>
   )
 }

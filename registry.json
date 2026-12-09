@@ -801,6 +801,173 @@
       ]
     },
     {
+      "name": "deck-section",
+      "type": "registry:component",
+      "title": "Deck Section",
+      "description": "The page-grid band every Deck block sits in: a hairline on top, dashed container edges and crosshairs where they meet.",
+      "author": "nios-x <https://github.com/nios-x>",
+      "registryDependencies": [
+        "@orza/theme",
+        "@orza/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/orza/components/blocks/deck-section.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "deck"
+      ]
+    },
+    {
+      "name": "horizon-hero",
+      "type": "registry:block",
+      "title": "Horizon Hero",
+      "description": "A hero on the visible page grid, with slow light rays from above and a Flare line on the horizon.",
+      "author": "nios-x <https://github.com/nios-x>",
+      "registryDependencies": [
+        "@orza/theme",
+        "@orza/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/orza/components/blocks/horizon-hero.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "deck"
+      ]
+    },
+    {
+      "name": "features",
+      "type": "registry:block",
+      "title": "Features",
+      "description": "A bento grid of features, each cell with a small live visual built from orza parts.",
+      "author": "nios-x <https://github.com/nios-x>",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@orza/theme",
+        "@orza/utils",
+        "@orza/deck-section",
+        "@orza/beacon",
+        "@orza/bento-grid",
+        "@orza/button",
+        "@orza/number-ticker",
+        "@orza/reveal"
+      ],
+      "files": [
+        {
+          "path": "registry/orza/components/blocks/features.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "deck"
+      ]
+    },
+    {
+      "name": "pricing",
+      "type": "registry:block",
+      "title": "Pricing",
+      "description": "Three plans on Spotlight Cards with a monthly or yearly switch; prices roll with Number Ticker.",
+      "author": "nios-x <https://github.com/nios-x>",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@orza/theme",
+        "@orza/utils",
+        "@orza/deck-section",
+        "@orza/badge",
+        "@orza/button",
+        "@orza/number-ticker",
+        "@orza/spotlight-card",
+        "@orza/switch"
+      ],
+      "files": [
+        {
+          "path": "registry/orza/components/blocks/pricing.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "deck"
+      ]
+    },
+    {
+      "name": "testimonials",
+      "type": "registry:block",
+      "title": "Testimonials",
+      "description": "Two rails of quotes moving in opposite directions on Marquee, pausing on hover.",
+      "author": "nios-x <https://github.com/nios-x>",
+      "registryDependencies": [
+        "@orza/theme",
+        "@orza/utils",
+        "@orza/deck-section",
+        "@orza/marquee"
+      ],
+      "files": [
+        {
+          "path": "registry/orza/components/blocks/testimonials.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "deck"
+      ]
+    },
+    {
+      "name": "cta",
+      "type": "registry:block",
+      "title": "CTA",
+      "description": "The closing call to action: a headline, the install command with a copy button and a Sonar Button.",
+      "author": "nios-x <https://github.com/nios-x>",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@orza/theme",
+        "@orza/utils",
+        "@orza/deck-section",
+        "@orza/button",
+        "@orza/sonar-button"
+      ],
+      "files": [
+        {
+          "path": "registry/orza/components/blocks/cta.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "deck"
+      ]
+    },
+    {
+      "name": "footer",
+      "type": "registry:block",
+      "title": "Footer",
+      "description": "The page footer on the grid: brand and live status, link columns and a mono line along the bottom.",
+      "author": "nios-x <https://github.com/nios-x>",
+      "registryDependencies": [
+        "@orza/theme",
+        "@orza/utils",
+        "@orza/beacon"
+      ],
+      "files": [
+        {
+          "path": "registry/orza/components/blocks/footer.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "deck"
+      ]
+    },
+    {
       "name": "toast",
       "type": "registry:ui",
       "title": "Toast",

@@ -29,8 +29,17 @@ export type ComponentDoc = {
   description: string
   /** Registry item name: `npx shadcn@latest add @orza/<registry>`. */
   registry: string
-  /** Files under registry/orza/ui, for the source link and Copy prompt. */
+  /**
+   * Files under registry/orza/ui, or registry/orza/components/blocks for a
+   * block, for the source link and Copy prompt.
+   */
   files: string[]
+  /**
+   * A Deck block: a full-width page section. Its previews render the bare
+   * preview page in a 1280px frame scaled to fit, and it installs into
+   * components/blocks.
+   */
+  kind?: "block"
   /** Exported names, for the import line. */
   exports: string[]
   usage: string

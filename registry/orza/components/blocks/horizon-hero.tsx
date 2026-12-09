@@ -41,8 +41,8 @@ export function HorizonHero({
               key={ray.angle}
               style={{ rotate: `${ray.angle}deg` }}
               className={cn(
-                "absolute top-0 left-1/2 h-full -translate-x-1/2 origin-top blur-2xl",
-                "bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--primary)_9%,transparent),transparent_75%)]",
+                "absolute top-0 left-1/2 h-full -translate-x-1/2 origin-top blur-xl",
+                "bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--primary)_12%,transparent),transparent_75%)]",
                 "motion-safe:animate-ray-in",
                 ray.width,
                 ray.delay

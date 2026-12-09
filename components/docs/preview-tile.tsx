@@ -1,11 +1,13 @@
 import Link from "next/link"
 
+import { BlockFrame } from "@/components/docs/block-frame"
 import { DemoView } from "@/components/docs/demo-view"
 import { TilePlayer } from "@/components/docs/tile-player"
 import { CopyPromptButton } from "@/components/docs/copy-prompt-button"
 import { CopyButton } from "@/components/site/copy-button"
 import { buildPrompt, installCommand } from "@/lib/docs/prompt"
 import type { ComponentDoc } from "@/lib/docs/types"
+import { cn } from "@/lib/orza-utils"
 
 /**
  * Gallery tile (DESIGN.md, Preview tile): a 280px stage with the live demo,
@@ -14,12 +16,20 @@ import type { ComponentDoc } from "@/lib/docs/types"
  * the demo once it is in view and plays it on hover.
  */
 export function PreviewTile({ doc }: { doc: ComponentDoc }) {
+  const block = doc.kind === "block"
   return (
     <TilePlayer
       className="group relative flex flex-col gap-4"
-      stageClassName="flex h-70 items-center justify-center overflow-hidden rounded-xl bg-background p-6 shadow-hairline transition-shadow duration-150 group-hover:shadow-raised"
+      // A block frame is a whole page: remounting it on hover would reload it.
+      replay={!block}
+      stageClassName={cn(
+        "flex h-70 items-center justify-center overflow-hidden rounded-xl bg-background shadow-hairline transition-shadow duration-150 group-hover:shadow-raised",
+        block ? "items-stretch" : "p-6"
+      )}
       stage={
-        doc.tile ? (
+        block ? (
+          <BlockFrame src={`/preview/${doc.slug}/${doc.demos[0].slug}`} title={`${doc.name} preview`} fit="crop" />
+        ) : doc.tile ? (
           <div className="flex shrink-0 justify-center" style={{ width: doc.tile.width, scale: doc.tile.scale }}>
             <DemoView component={doc.slug} demo={doc.demos[0].slug} />
           </div>

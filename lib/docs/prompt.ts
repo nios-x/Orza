@@ -17,9 +17,16 @@ export function installCommand(doc: Pick<ComponentDoc, "registry">) {
   return `npx shadcn@latest add @orza/${doc.registry}`
 }
 
-export function importLine(doc: Pick<ComponentDoc, "exports" | "files">) {
+/** Where an item's files live in this repo, and where the CLI installs them. */
+export function itemDirs(doc: Pick<ComponentDoc, "kind">) {
+  return doc.kind === "block"
+    ? { source: "registry/orza/components/blocks", installed: "@/components/blocks" }
+    : { source: "registry/orza/ui", installed: "@/components/ui" }
+}
+
+export function importLine(doc: Pick<ComponentDoc, "exports" | "files" | "kind">) {
   const file = doc.files[0].replace(/\.tsx?$/, "")
-  return `import { ${doc.exports.join(", ")} } from "@/components/ui/${file}"`
+  return `import { ${doc.exports.join(", ")} } from "${itemDirs(doc).installed}/${file}"`
 }
 
 /** The text behind every Copy prompt button. */
@@ -34,7 +41,7 @@ export function buildPrompt(doc: ComponentDoc) {
     .join("\n")
 
   return [
-    `Add the orza ${doc.name} component to this project and use it.`,
+    `Add the orza ${doc.name} ${doc.kind === "block" ? "block" : "component"} to this project and use it.`,
     "",
     `${doc.name} is part of orza's ${family.name} family (${family.summary.toLowerCase()}). ${doc.description}`,
     "",

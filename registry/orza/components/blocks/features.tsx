@@ -6,7 +6,7 @@ import { BentoCell, BentoCellDescription, BentoCellEyebrow, BentoCellTitle, Bent
 import { Button } from "@/registry/orza/ui/button"
 import { NumberTicker } from "@/registry/orza/ui/number-ticker"
 import { Reveal } from "@/registry/orza/ui/reveal"
-import { DeckHeader, DeckSection } from "@/registry/orza/blocks/deck-section"
+import { DeckHeader, DeckSection } from "@/registry/orza/components/blocks/deck-section"
 
 export type Feature = {
   icon: LucideIcon

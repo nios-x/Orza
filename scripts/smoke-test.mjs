@@ -108,7 +108,16 @@ for (const template of templates) {
     assertFile(path.join(src, "lib", "orza-utils.ts"), /createCn/)
     assertFile(css, /--flare:\s*#ff5b1f/)
     assertFile(css, /\.light\s*\{/)
-    for (const item of items) assertFile(path.join(src, "components", "ui", `${item}.tsx`))
+    // UI files land in components/ui; blocks keep their path below
+    // registry/orza/components (so blocks/x.tsx lands in components/blocks).
+    for (const item of items) {
+      for (const file of registry.items.find((entry) => entry.name === item).files) {
+        const target = file.path.includes("/ui/")
+          ? path.join("ui", path.basename(file.path))
+          : file.path.split("/components/").pop()
+        assertFile(path.join(src, "components", target))
+      }
+    }
 
     // Render the pipeline component so the build has to compile and style it.
     if (template === "next") {
