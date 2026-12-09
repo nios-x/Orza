@@ -1,7 +1,7 @@
 import Link from "next/link"
 
 import { BlockFrame } from "@/components/docs/block-frame"
-import { DemoView } from "@/components/docs/demo-view"
+import { LazyDemo } from "@/components/demos/lazy"
 import { TilePlayer } from "@/components/docs/tile-player"
 import { CopyPromptButton } from "@/components/docs/copy-prompt-button"
 import { CopyButton } from "@/components/site/copy-button"
@@ -31,10 +31,10 @@ export function PreviewTile({ doc }: { doc: ComponentDoc }) {
           <BlockFrame src={`/preview/${doc.slug}/${doc.demos[0].slug}`} title={`${doc.name} preview`} fit="crop" />
         ) : doc.tile ? (
           <div className="flex shrink-0 justify-center" style={{ width: doc.tile.width, scale: doc.tile.scale }}>
-            <DemoView component={doc.slug} demo={doc.demos[0].slug} />
+            <LazyDemo component={doc.slug} demo={doc.demos[0].slug} />
           </div>
         ) : (
-          <DemoView component={doc.slug} demo={doc.demos[0].slug} />
+          <LazyDemo component={doc.slug} demo={doc.demos[0].slug} />
         )
       }
     >
