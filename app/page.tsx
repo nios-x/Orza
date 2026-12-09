@@ -48,8 +48,8 @@ const planned: Partial<Record<FamilySlug, string>> = {
 /** Bento spans for the six families, two cells to a row. */
 const spans = [8, 4, 4, 8, 6, 6] as const
 
-/** One live tile per family signature, plus two effects worth hovering. */
-const tiles = ["sonar-button", "compass", "wake-trail", "tide-text", "spotlight-card", "beacon"]
+/** One live tile per family signature (the hero is Deck's), plus Spotlight Card. */
+const tiles = ["sonar-button", "compass", "wake-trail", "beacon", "build-log", "spotlight-card"]
   .map((slug) => getComponentDoc(slug))
   .filter((doc): doc is ComponentDoc => Boolean(doc))
 

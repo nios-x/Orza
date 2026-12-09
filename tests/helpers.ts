@@ -26,6 +26,7 @@ export async function gotoDemo(page: Page, component: string, demo: string, them
 
 /** Puts a demo into the state its docs describe, such as an open tooltip. */
 export async function interact(page: Page, demo: DemoDoc) {
+  if (demo.ready) await page.locator(`[data-preview] ${demo.ready}`).first().waitFor({ timeout: 15_000 })
   if (!demo.interact) return
   const target = page.locator(`[data-preview] ${demo.interact.selector}`).first()
   if (demo.interact.action === "focus") {
@@ -46,6 +47,23 @@ export async function interact(page: Page, demo: DemoDoc) {
  * rule does not know focus is trapped, so it is skipped for that state only.
  */
 export async function expectNoAxeViolations(page: Page) {
+  // Let entrances finish first: mid-fade text has partial opacity, which axe
+  // reads as low contrast. Endless loops (Beacon, Marquee) keep running.
+  // Motion drives some fades from JS with inline styles, so check those too.
+  await page
+    .waitForFunction(
+      () =>
+        document
+          .getAnimations()
+          .every((animation) => animation.playState !== "running" || animation.effect?.getTiming().iterations === Infinity) &&
+        ![...document.querySelectorAll<HTMLElement>("[style*=opacity]")].some((element) => {
+          const opacity = Number(getComputedStyle(element).opacity)
+          return opacity > 0 && opacity < 1
+        }),
+      undefined,
+      { timeout: 5000, polling: 100 }
+    )
+    .catch(() => {})
   const modalOpen = (await page.locator("main[aria-hidden=true], body > div[aria-hidden=true]").count()) > 0
   const builder = new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
   if (modalOpen) builder.disableRules(["aria-hidden-focus"])

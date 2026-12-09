@@ -1076,6 +1076,105 @@
         "signal",
         "signature"
       ]
+    },
+    {
+      "name": "deploy-status",
+      "type": "registry:ui",
+      "title": "Deploy Status",
+      "description": "One deployment at a glance: queued, building, ready, error or canceled, with a live Beacon and a running timer.",
+      "author": "nios-x <https://github.com/nios-x>",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@orza/theme",
+        "@orza/utils",
+        "@orza/beacon"
+      ],
+      "files": [
+        {
+          "path": "registry/orza/ui/deploy-status.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "logbook"
+      ]
+    },
+    {
+      "name": "build-log",
+      "type": "registry:ui",
+      "title": "Live Build Log",
+      "description": "A terminal that streams a build over SSE or WebSocket, colours ANSI output and follows new lines until you scroll up.",
+      "author": "nios-x <https://github.com/nios-x>",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@orza/theme",
+        "@orza/utils",
+        "@orza/beacon",
+        "@orza/button"
+      ],
+      "files": [
+        {
+          "path": "registry/orza/ui/build-log.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "logbook"
+      ]
+    },
+    {
+      "name": "domain-card",
+      "type": "registry:ui",
+      "title": "Domain Card",
+      "description": "A custom domain with the DNS records to add, its verification status and copy buttons.",
+      "author": "nios-x <https://github.com/nios-x>",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@orza/theme",
+        "@orza/utils",
+        "@orza/beacon",
+        "@orza/button"
+      ],
+      "files": [
+        {
+          "path": "registry/orza/ui/domain-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "logbook"
+      ]
+    },
+    {
+      "name": "env-table",
+      "type": "registry:ui",
+      "title": "Env Table",
+      "description": "Environment variables with masked values, reveal on click, copy, and add and delete rows.",
+      "author": "nios-x <https://github.com/nios-x>",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@orza/theme",
+        "@orza/utils",
+        "@orza/button",
+        "@orza/input"
+      ],
+      "files": [
+        {
+          "path": "registry/orza/ui/env-table.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "logbook"
+      ]
     }
   ]
 }

@@ -64,7 +64,8 @@ export function parseAnsi(line: string): AnsiSegment[] {
 
   const push = (chunk: string) => {
     if (!chunk) return
-    const className = cn(colour, bold && "font-semibold", dim && "opacity-70", italic && "italic", underline && "underline") || undefined
+    // Dim is the tertiary token, not opacity, so it keeps AA contrast.
+    const className = cn(colour ?? (dim ? "text-tertiary" : undefined), bold && "font-semibold", italic && "italic", underline && "underline") || undefined
     segments.push({ text: chunk, className })
   }
 
