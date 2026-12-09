@@ -43,5 +43,10 @@ export type ComponentDoc = {
   /** Built on a third-party primitive. */
   primitive?: { name: string; href: string }
   signature?: boolean
+  /**
+   * How the gallery tile fits a wide demo: render it `width` px wide, then
+   * scale it down. The tile is inert, so scaling is only visual.
+   */
+  tile?: { width?: number; scale: number }
   author: string
 }

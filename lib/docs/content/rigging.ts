@@ -81,6 +81,7 @@ export const rigging: ComponentDoc[] = [
       "Backdrop blur is reserved for the navbar and the Compass scrim.",
     ],
     tags: ["navigation", "layout"],
+    tile: { width: 640, scale: 0.42 },
     author,
   },
   {
@@ -134,6 +135,7 @@ export const rigging: ComponentDoc[] = [
     ],
     tags: ["navigation", "motion"],
     primitive: { name: "Radix Tabs", href: radixHref("tabs") },
+    tile: { width: 448, scale: 0.6 },
     author,
   },
   {
@@ -194,6 +196,7 @@ export const rigging: ComponentDoc[] = [
       "The Dock is the one place hover scale may exceed 1.02, because magnifying is its job.",
     ],
     tags: ["navigation", "motion"],
+    tile: { scale: 0.75 },
     author,
   },
   {
@@ -238,6 +241,7 @@ export const rigging: ComponentDoc[] = [
       "The sidebar sits on surface and is separated from the page by a 1px hairline, never a heavy border.",
     ],
     tags: ["navigation", "layout"],
+    tile: { width: 576, scale: 0.45 },
     author,
   },
   {
@@ -275,6 +279,7 @@ export const rigging: ComponentDoc[] = [
       "One eyebrow, one title-md heading and at most two lines of body-sm per cell.",
     ],
     tags: ["layout", "marketing"],
+    tile: { width: 640, scale: 0.42 },
     author,
   },
   {
