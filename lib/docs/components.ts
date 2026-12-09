@@ -1,4 +1,5 @@
 import { current } from "./content/current"
+import { deck } from "./content/deck"
 import { hull } from "./content/hull"
 import { rigging } from "./content/rigging"
 import { signal } from "./content/signal"
@@ -6,7 +7,7 @@ import { families } from "./families"
 import type { ComponentDoc, FamilySlug } from "./types"
 
 /** Every documented component, in family order. */
-export const componentDocs: ComponentDoc[] = [...hull, ...rigging, ...current, ...signal]
+export const componentDocs: ComponentDoc[] = [...hull, ...rigging, ...current, ...deck, ...signal]
 
 export function getComponentDoc(slug: string) {
   return componentDocs.find((doc) => doc.slug === slug)

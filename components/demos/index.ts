@@ -16,11 +16,16 @@ import CheckboxDefaultDemo from "./checkbox/default"
 import CheckboxIndeterminateDemo from "./checkbox/indeterminate"
 import CheckboxStatesDemo from "./checkbox/states"
 import CompassDefaultDemo from "./compass/default"
+import CtaDefaultDemo from "./cta/default"
+import DeckSectionDefaultDemo from "./deck-section/default"
 import DockDefaultDemo from "./dock/default"
 import EmptyStateDefaultDemo from "./empty-state/default"
 import EmptyStateSearchDemo from "./empty-state/search"
+import FeaturesDefaultDemo from "./features/default"
 import FlipTextDefaultDemo from "./flip-text/default"
 import FlipTextHoverDemo from "./flip-text/hover"
+import FooterDefaultDemo from "./footer/default"
+import HorizonHeroDefaultDemo from "./horizon-hero/default"
 import InputDefaultDemo from "./input/default"
 import InputStatesDemo from "./input/states"
 import KbdDefaultDemo from "./kbd/default"
@@ -30,6 +35,7 @@ import MarqueeDefaultDemo from "./marquee/default"
 import NavbarDefaultDemo from "./navbar/default"
 import NumberTickerDefaultDemo from "./number-ticker/default"
 import NumberTickerLiveDemo from "./number-ticker/live"
+import PricingDefaultDemo from "./pricing/default"
 import ProgressDefaultDemo from "./progress/default"
 import ProgressVariantsDemo from "./progress/variants"
 import RevealDefaultDemo from "./reveal/default"
@@ -45,6 +51,7 @@ import SwitchDefaultDemo from "./switch/default"
 import SwitchStatesDemo from "./switch/states"
 import TabsDefaultDemo from "./tabs/default"
 import TabsIconsDemo from "./tabs/icons"
+import TestimonialsDefaultDemo from "./testimonials/default"
 import TideTextDefaultDemo from "./tide-text/default"
 import TideTextLoopDemo from "./tide-text/loop"
 import ToastDefaultDemo from "./toast/default"
@@ -82,6 +89,12 @@ export const demos: Record<string, Record<string, ComponentType>> = {
   "compass": {
     "default": CompassDefaultDemo,
   },
+  "cta": {
+    "default": CtaDefaultDemo,
+  },
+  "deck-section": {
+    "default": DeckSectionDefaultDemo,
+  },
   "dock": {
     "default": DockDefaultDemo,
   },
@@ -89,9 +102,18 @@ export const demos: Record<string, Record<string, ComponentType>> = {
     "default": EmptyStateDefaultDemo,
     "search": EmptyStateSearchDemo,
   },
+  "features": {
+    "default": FeaturesDefaultDemo,
+  },
   "flip-text": {
     "default": FlipTextDefaultDemo,
     "hover": FlipTextHoverDemo,
+  },
+  "footer": {
+    "default": FooterDefaultDemo,
+  },
+  "horizon-hero": {
+    "default": HorizonHeroDefaultDemo,
   },
   "input": {
     "default": InputDefaultDemo,
@@ -111,6 +133,9 @@ export const demos: Record<string, Record<string, ComponentType>> = {
   "number-ticker": {
     "default": NumberTickerDefaultDemo,
     "live": NumberTickerLiveDemo,
+  },
+  "pricing": {
+    "default": PricingDefaultDemo,
   },
   "progress": {
     "default": ProgressDefaultDemo,
@@ -144,6 +169,9 @@ export const demos: Record<string, Record<string, ComponentType>> = {
   "tabs": {
     "default": TabsDefaultDemo,
     "icons": TabsIconsDemo,
+  },
+  "testimonials": {
+    "default": TestimonialsDefaultDemo,
   },
   "tide-text": {
     "default": TideTextDefaultDemo,

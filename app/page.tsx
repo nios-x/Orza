@@ -1,62 +1,59 @@
-import type { ReactNode } from "react";
+import { ArrowRightIcon } from "lucide-react"
+import Link from "next/link"
 
-import { CopyButton } from "@/components/site/copy-button";
-import { GridRow } from "@/components/site/grid";
-import { SiteHeader } from "@/components/site/site-header";
-import { Hello } from "@/registry/orza/ui/hello";
+import { PreviewTile } from "@/components/docs/preview-tile"
+import { SiteHeader } from "@/components/site/site-header"
+import { componentDocs, familyDocs, getComponentDoc } from "@/lib/docs/components"
+import { families } from "@/lib/docs/families"
+import { site } from "@/lib/docs/site"
+import type { ComponentDoc, FamilySlug } from "@/lib/docs/types"
+import { CTA } from "@/registry/orza/components/blocks/cta"
+import { DeckHeader, DeckSection } from "@/registry/orza/components/blocks/deck-section"
+import { Footer } from "@/registry/orza/components/blocks/footer"
+import {
+  HorizonHero,
+  HorizonHeroActions,
+  HorizonHeroDescription,
+  HorizonHeroEyebrow,
+  HorizonHeroTitle,
+} from "@/registry/orza/components/blocks/horizon-hero"
+import {
+  BentoCell,
+  BentoCellDescription,
+  BentoCellEyebrow,
+  BentoCellTitle,
+  BentoGrid,
+} from "@/registry/orza/ui/bento-grid"
+import { Button } from "@/registry/orza/ui/button"
+import { Reveal } from "@/registry/orza/ui/reveal"
+import { TideText } from "@/registry/orza/ui/tide-text"
 
-const installCommand = "npx shadcn@latest add @orza/hello";
+// The homepage is built only from orza: the Navbar and Compass in the
+// header, then Deck blocks and orza components all the way down.
 
-const registryConfig = `{
-  "registries": {
-    "@orza": "https://orza.rwaft.live/r/{name}.json"
-  }
-}`;
-
-const families = [
-  {
-    name: "Hull",
-    contents: "Button, Input, Select, Checkbox, Switch, Badge, Kbd, Tooltip",
-    signature: "Sonar Button",
-    release: "v0.1",
-  },
-  {
-    name: "Rigging",
-    contents: "Navbar, Dock, Sidebar, Tabs, Bento Grid",
-    signature: "Compass",
-    release: "v0.5",
-  },
-  {
-    name: "Current",
-    contents: "Tide Text, Flip Text, Marquee, Reveal, Number Ticker",
-    signature: "Wake Trail",
-    release: "v0.5",
-  },
-  {
-    name: "Deck",
-    contents: "Hero, Features, Pricing, Testimonials, CTA, Footer",
-    signature: "Horizon Hero",
-    release: "v0.5",
-  },
-  {
-    name: "Signal",
-    contents: "Toast, Progress, Skeleton, Empty State",
-    signature: "Beacon",
-    release: "v0.5",
-  },
-  {
-    name: "Logbook",
-    contents: "Deploy Status, Build Log, Domain Card, Env Table",
-    signature: "Live Build Log",
-    release: "v1.0",
-  },
-];
-
-function Eyebrow({ children }: { children: ReactNode }) {
-  return (
-    <p className="font-mono text-eyebrow text-tertiary uppercase">{children}</p>
-  );
+const signatures: Record<FamilySlug, string> = {
+  hull: "Sonar Button",
+  rigging: "Compass",
+  current: "Wake Trail",
+  deck: "Horizon Hero",
+  signal: "Beacon",
+  logbook: "Live Build Log",
 }
+
+/** What a family will hold before its components are documented. */
+const planned: Partial<Record<FamilySlug, string>> = {
+  logbook: "Deploy Status, Live Build Log, Domain Card, Env Table",
+}
+
+/** Bento spans for the six families, two cells to a row. */
+const spans = [8, 4, 4, 8, 6, 6] as const
+
+/** One live tile per family signature, plus two effects worth hovering. */
+const tiles = ["sonar-button", "compass", "wake-trail", "tide-text", "spotlight-card", "beacon"]
+  .map((slug) => getComponentDoc(slug))
+  .filter((doc): doc is ComponentDoc => Boolean(doc))
+
+const install = "npx shadcn@latest add @orza/horizon-hero"
 
 export default function Home() {
   return (
@@ -64,111 +61,132 @@ export default function Home() {
       <SiteHeader />
 
       <main>
-        <GridRow className="grid gap-12 px-4 py-16 sm:px-12 sm:py-24 lg:grid-cols-12 lg:gap-6">
-          <div className="lg:col-span-7">
-            <Eyebrow>00 / Foundations</Eyebrow>
-            <h1 className="mt-6 text-headline-lg text-primary sm:text-display-lg lg:text-display-xl">
-              Components that steer into the{" "}
-              <em className="font-serif font-normal tracking-tight text-flare">
-                wind.
-              </em>
-            </h1>
-            <p className="mt-6 max-w-[60ch] text-body-lg text-secondary">
-              orza is the component library of Rwaft: dark-first React
-              components and landing-page blocks that install with the shadcn
-              CLI. Once a component lands in your project, it is your code.
-            </p>
-          </div>
+        <HorizonHero drift>
+          <HorizonHeroEyebrow>The Rwaft component library</HorizonHeroEyebrow>
+          <HorizonHeroTitle>
+            Components that steer into the{" "}
+            <TideText words={["current", "tide", "wind"]} className="font-serif font-normal text-flare italic" />
+          </HorizonHeroTitle>
+          <HorizonHeroDescription>
+            Dark-first, motion-first React components and landing-page blocks. Install them with the shadcn CLI, then
+            own the code.
+          </HorizonHeroDescription>
+          <HorizonHeroActions>
+            <Button variant="flare" size="lg" asChild>
+              <Link href="/components">Browse components</Link>
+            </Button>
+            <Button variant="ghost" size="lg" asChild>
+              <Link href="/docs">
+                Read the docs
+                <ArrowRightIcon aria-hidden strokeWidth={1.5} />
+              </Link>
+            </Button>
+          </HorizonHeroActions>
+          <p className="font-mono text-eyebrow text-tertiary uppercase">
+            {componentDocs.length} components and blocks · MIT
+          </p>
+        </HorizonHero>
 
-          <div className="flex flex-col gap-4 lg:col-span-5 lg:pt-10">
-            <figure>
-              <div className="flex h-70 items-center justify-center rounded-xl bg-background shadow-hairline">
-                <Hello />
-              </div>
-              <figcaption className="mt-3 flex items-baseline justify-between gap-4">
-                <span className="text-title-md text-primary">Hello</span>
-                <span className="text-body-sm text-tertiary">
-                  Pipeline check, not a real component
-                </span>
-              </figcaption>
-            </figure>
-          </div>
-        </GridRow>
+        <DeckSection aria-labelledby="library-title">
+          <DeckHeader
+            eyebrow="01 / Library"
+            title={<span id="library-title">Six families, one grid</span>}
+            description="From a button to a whole landing page. Each family has a signature piece that only orza has."
+          />
+          <Reveal className="mt-12">
+            <BentoGrid>
+              {families.map((family, index) => {
+                const docs = familyDocs(family.slug)
+                return (
+                  <BentoCell key={family.slug} span={spans[index]} asChild>
+                    <Link href={`/components#family-${family.slug}`}>
+                      <BentoCellEyebrow className="tabular-nums">
+                        {family.number} / {String(families.length).padStart(2, "0")}
+                      </BentoCellEyebrow>
+                      <BentoCellTitle>
+                        {family.name} <span className="text-tertiary">· {family.summary}</span>
+                      </BentoCellTitle>
+                      <BentoCellDescription>
+                        {docs.length > 0 ? docs.map((doc) => doc.name).join(", ") : planned[family.slug]}
+                      </BentoCellDescription>
+                      <p className="mt-auto flex flex-wrap justify-between gap-x-4 gap-y-1 pt-4 text-body-sm text-tertiary">
+                        <span>
+                          Signature: <span className="text-secondary">{signatures[family.slug]}</span>
+                        </span>
+                        <span className="tabular-nums">{docs.length > 0 ? `${docs.length} items` : "Coming in v1.0"}</span>
+                      </p>
+                    </Link>
+                  </BentoCell>
+                )
+              })}
+            </BentoGrid>
+          </Reveal>
+        </DeckSection>
 
-        <GridRow className="grid gap-6 px-4 py-16 sm:px-12 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <Eyebrow>Install</Eyebrow>
-            <h2 className="mt-4 text-headline-sm text-primary">
-              One command per component
-            </h2>
-            <p className="mt-3 text-body-md text-secondary">
-              Add the orza registry to <code className="font-mono text-mono-md text-primary">components.json</code>,
-              then add components by name. The CLI copies the source into your
-              project and installs what it needs.
-            </p>
-          </div>
-
-          <div className="flex flex-col gap-4 lg:col-span-8">
-            <div className="flex items-center gap-2 rounded-lg bg-surface py-2 pr-2 pl-4 shadow-hairline">
-              <span aria-hidden className="font-mono text-mono-md text-tertiary">
-                $
-              </span>
-              <code className="min-w-0 flex-1 overflow-x-auto font-mono text-mono-md whitespace-nowrap text-primary">
-                {installCommand}
-              </code>
-              <CopyButton value={installCommand} label="Copy install command" />
-            </div>
-
-            <div className="relative rounded-lg bg-surface shadow-hairline">
-              <div className="flex items-center justify-between border-b border-border py-2 pr-2 pl-4">
-                <span className="font-mono text-eyebrow text-tertiary uppercase">
-                  components.json
-                </span>
-                <CopyButton value={registryConfig} label="Copy registry config" />
-              </div>
-              <pre className="overflow-x-auto p-4 font-mono text-mono-md text-primary">
-                <code>{registryConfig}</code>
-              </pre>
-            </div>
-          </div>
-        </GridRow>
-
-        <GridRow className="px-4 py-16 sm:px-12">
-          <Eyebrow>Library map</Eyebrow>
-          <h2 className="mt-4 text-headline-sm text-primary">Six families</h2>
-
-          <ol className="mt-8 grid gap-px overflow-hidden rounded-lg bg-border shadow-hairline sm:grid-cols-2 lg:grid-cols-3">
-            {families.map((family, index) => (
-              <li key={family.name} className="flex flex-col gap-3 bg-background p-6">
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-eyebrow text-tertiary uppercase tabular-nums">
-                    {String(index + 1).padStart(2, "0")} / {String(families.length).padStart(2, "0")}
-                  </span>
-                  <span className="rounded-full bg-surface-raised px-2 py-0.5 text-label-sm text-secondary">
-                    {family.release}
-                  </span>
-                </div>
-                <h3 className="text-title-md text-primary">{family.name}</h3>
-                <p className="text-body-sm text-secondary">{family.contents}</p>
-                <p className="mt-auto text-body-sm text-tertiary">
-                  Signature: <span className="text-secondary">{family.signature}</span>
-                </p>
-              </li>
+        <DeckSection aria-labelledby="signatures-title">
+          <DeckHeader
+            eyebrow="02 / Signatures"
+            title={<span id="signatures-title">Hover to play</span>}
+            description="Every tile is the real component. Copy prompt hands it to your coding agent; the other button copies its install command."
+          />
+          <div className="mt-12 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+            {tiles.map((doc) => (
+              <PreviewTile key={doc.slug} doc={doc} />
             ))}
-          </ol>
-        </GridRow>
+          </div>
+        </DeckSection>
+
+        <CTA
+          eyebrow="03 / Install"
+          title={
+            <>
+              Add it, then <em className="font-serif font-normal">own</em> it.
+            </>
+          }
+          description="Add the @orza registry to components.json once. After that, every component and block installs by name."
+          command={install}
+          actions={
+            <>
+              <Button variant="primary" size="lg" asChild>
+                <Link href="/docs#installation">Set up the registry</Link>
+              </Button>
+              <Button variant="ghost" size="lg" asChild>
+                <a href={site.github}>View on GitHub</a>
+              </Button>
+            </>
+          }
+        />
       </main>
 
-      <footer className="border-t border-border px-4 sm:px-6">
-        <div className="mx-auto flex max-w-page flex-col gap-2 border-x border-dashed border-border px-4 py-8 sm:flex-row sm:justify-between sm:px-12">
-          <p className="text-body-sm text-tertiary">
-            orza is the component library of Rwaft. MIT licensed.
-          </p>
-          <p className="font-mono text-eyebrow text-tertiary uppercase">
-            Phase 0 · Foundations
-          </p>
-        </div>
-      </footer>
+      <Footer
+        status="Registry online"
+        note={`MIT licensed. Built by ${site.author}.`}
+        columns={[
+          {
+            title: "Library",
+            links: [
+              { label: "Components", href: "/components" },
+              { label: "Blocks", href: "/components#family-deck" },
+              { label: "Docs", href: "/docs" },
+            ],
+          },
+          {
+            title: "Docs",
+            links: [
+              { label: "Installation", href: "/docs#installation" },
+              { label: "Theming", href: "/docs#theming" },
+              { label: "For agents", href: "/docs#agents" },
+            ],
+          },
+          {
+            title: "Elsewhere",
+            links: [
+              { label: "GitHub", href: site.github },
+              { label: "Rwaft", href: site.rwaft },
+            ],
+          },
+        ]}
+      />
     </>
-  );
+  )
 }

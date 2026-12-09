@@ -8,7 +8,7 @@ import { Button } from "@/registry/orza/ui/button"
 import { NumberTicker } from "@/registry/orza/ui/number-ticker"
 import { SpotlightCard } from "@/registry/orza/ui/spotlight-card"
 import { Switch } from "@/registry/orza/ui/switch"
-import { DeckHeader, DeckSection } from "@/registry/orza/blocks/deck-section"
+import { DeckHeader, DeckSection } from "@/registry/orza/components/blocks/deck-section"
 
 export type Plan = {
   name: string

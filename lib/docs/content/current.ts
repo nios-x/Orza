@@ -41,6 +41,7 @@ export const current: ComponentDoc[] = [
       "It pauses while the tab is hidden or an ancestor has data-orza-paused.",
     ],
     tags: ["text", "motion"],
+    tile: { width: 520, scale: 0.55 },
     author,
   },
   {
@@ -241,6 +242,7 @@ export const current: ComponentDoc[] = [
       "With reduced motion the light stays at the top centre and only fades.",
     ],
     tags: ["card", "cursor", "motion"],
+    tile: { width: 576, scale: 0.5 },
     author,
   },
 ]

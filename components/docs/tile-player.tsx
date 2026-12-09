@@ -14,9 +14,12 @@ export function TilePlayer({
   stage,
   stageClassName,
   className,
+  replay = true,
   children,
 }: {
   stage: ReactNode
+  /** Remount the demo on each hover so one-shot effects play again. */
+  replay?: boolean
   stageClassName?: string
   className?: string
   children: ReactNode
@@ -48,7 +51,7 @@ export function TilePlayer({
       onPointerEnter={(event) => {
         if (event.pointerType !== "mouse") return
         setPlaying(true)
-        setRun((value) => value + 1)
+        if (replay) setRun((value) => value + 1)
       }}
       onPointerLeave={(event) => {
         if (event.pointerType === "mouse") setPlaying(false)

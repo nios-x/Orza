@@ -1,7 +1,7 @@
 import type { ReactNode } from "react"
 
 import { Marquee } from "@/registry/orza/ui/marquee"
-import { DeckHeader, DeckSection } from "@/registry/orza/blocks/deck-section"
+import { DeckHeader, DeckSection } from "@/registry/orza/components/blocks/deck-section"
 
 export type Testimonial = { quote: string; name: string; role: string }
 
@@ -52,18 +52,21 @@ export function Testimonials({
   title?: ReactNode
   testimonials?: Testimonial[]
 }) {
+  // Both rails carry every quote, the second starting halfway, so each
+  // track is wider than the page. Screen readers hear the first rail only.
   const half = Math.ceil(testimonials.length / 2)
+  const rotated = [...testimonials.slice(half), ...testimonials.slice(0, half)]
   return (
     <DeckSection className="px-0 sm:px-0">
       <DeckHeader eyebrow={eyebrow} title={title} className="px-4 sm:px-12" />
       <div className="mt-12 flex flex-col gap-4">
-        <Marquee aria-label="Testimonials, first row" gap="1rem" duration={50}>
-          {testimonials.slice(0, half).map((item) => (
+        <Marquee aria-label="Testimonials" gap="1rem">
+          {testimonials.map((item) => (
             <Card key={item.name} {...item} />
           ))}
         </Marquee>
-        <Marquee aria-label="Testimonials, second row" gap="1rem" duration={50} direction="right">
-          {testimonials.slice(half).map((item) => (
+        <Marquee aria-hidden gap="1rem" direction="right">
+          {rotated.map((item) => (
             <Card key={item.name} {...item} />
           ))}
         </Marquee>

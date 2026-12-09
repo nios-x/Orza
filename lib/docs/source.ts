@@ -33,7 +33,7 @@ function getHighlighter() {
 
 /** Rewrite repo import paths to what the CLI writes into a project. */
 export function toInstalledImports(code: string) {
-  return code.replaceAll("@/registry/orza/ui/", "@/components/ui/")
+  return code.replaceAll("@/registry/orza/ui/", "@/components/ui/").replaceAll("@/registry/orza/components/", "@/components/")
 }
 
 /** A demo's source, with imports as an installed project sees them. */

@@ -11,7 +11,7 @@ import { InstallCommand } from "@/components/docs/install-command"
 import { PropsTable } from "@/components/docs/props-table"
 import { componentDocs, getComponentDoc } from "@/lib/docs/components"
 import { familyEyebrow } from "@/lib/docs/families"
-import { buildPrompt, importLine, installCommand } from "@/lib/docs/prompt"
+import { buildPrompt, importLine, installCommand, itemDirs } from "@/lib/docs/prompt"
 import { site, sourceHref } from "@/lib/docs/site"
 import { Badge } from "@/registry/orza/ui/badge"
 import { Kbd } from "@/registry/orza/ui/kbd"
@@ -62,7 +62,7 @@ export default async function ComponentPage({ params }: PageProps<"/components/[
         <p className="max-w-[65ch] text-body-lg text-secondary">{doc.description}</p>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
           <CopyPromptButton prompt={buildPrompt(doc)} name={doc.name} />
-          <a href={sourceHref(`registry/orza/ui/${doc.files[0]}`)} className={linkClass}>
+          <a href={sourceHref(`${itemDirs(doc).source}/${doc.files[0]}`)} className={linkClass}>
             Source
             <ArrowUpRightIcon aria-hidden className="size-4" strokeWidth={1.5} />
           </a>
