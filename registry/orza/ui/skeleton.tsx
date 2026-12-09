@@ -12,7 +12,7 @@ export function Skeleton({ className, ...props }: ComponentProps<"div">) {
     <div
       aria-hidden
       data-slot="skeleton"
-      className={cn("rounded-md bg-surface-raised motion-safe:animate-skeleton", className)}
+      className={cn("rounded-md bg-surface-raised motion-safe:animate-skeleton [[data-orza-paused]_&]:[animation-play-state:paused]", className)}
       {...props}
     />
   )

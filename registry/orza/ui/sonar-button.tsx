@@ -1,8 +1,9 @@
 "use client"
 
-import { motion, useReducedMotion } from "motion/react"
+import { motion } from "motion/react"
 import { useRef, useState, type KeyboardEvent, type PointerEvent } from "react"
 
+import { usePrefersReducedMotion } from "@/lib/orza-motion"
 import { cn } from "@/lib/orza-utils"
 import { Button, type ButtonProps } from "@/registry/orza/ui/button"
 
@@ -24,7 +25,7 @@ export function SonarButton({
   loading,
   ...props
 }: SonarButtonProps) {
-  const reduceMotion = useReducedMotion()
+  const reduceMotion = usePrefersReducedMotion()
   const [pings, setPings] = useState<Ping[]>([])
   const nextId = useRef(0)
 

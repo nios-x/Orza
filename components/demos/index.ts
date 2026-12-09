@@ -19,13 +19,20 @@ import CompassDefaultDemo from "./compass/default"
 import DockDefaultDemo from "./dock/default"
 import EmptyStateDefaultDemo from "./empty-state/default"
 import EmptyStateSearchDemo from "./empty-state/search"
+import FlipTextDefaultDemo from "./flip-text/default"
+import FlipTextHoverDemo from "./flip-text/hover"
 import InputDefaultDemo from "./input/default"
 import InputStatesDemo from "./input/states"
 import KbdDefaultDemo from "./kbd/default"
 import KbdInlineDemo from "./kbd/inline"
+import MarqueeCardsDemo from "./marquee/cards"
+import MarqueeDefaultDemo from "./marquee/default"
 import NavbarDefaultDemo from "./navbar/default"
+import NumberTickerDefaultDemo from "./number-ticker/default"
+import NumberTickerLiveDemo from "./number-ticker/live"
 import ProgressDefaultDemo from "./progress/default"
 import ProgressVariantsDemo from "./progress/variants"
+import RevealDefaultDemo from "./reveal/default"
 import SelectDefaultDemo from "./select/default"
 import SelectGroupsDemo from "./select/groups"
 import SelectStatesDemo from "./select/states"
@@ -33,15 +40,19 @@ import SidebarDefaultDemo from "./sidebar/default"
 import SkeletonDefaultDemo from "./skeleton/default"
 import SonarButtonDefaultDemo from "./sonar-button/default"
 import SonarButtonVariantsDemo from "./sonar-button/variants"
+import SpotlightCardDefaultDemo from "./spotlight-card/default"
 import SwitchDefaultDemo from "./switch/default"
 import SwitchStatesDemo from "./switch/states"
 import TabsDefaultDemo from "./tabs/default"
 import TabsIconsDemo from "./tabs/icons"
+import TideTextDefaultDemo from "./tide-text/default"
+import TideTextLoopDemo from "./tide-text/loop"
 import ToastDefaultDemo from "./toast/default"
 import ToastVariantsDemo from "./toast/variants"
 import TooltipDefaultDemo from "./tooltip/default"
 import TooltipShortcutDemo from "./tooltip/shortcut"
 import TooltipSidesDemo from "./tooltip/sides"
+import WakeTrailDefaultDemo from "./wake-trail/default"
 
 export const demos: Record<string, Record<string, ComponentType>> = {
   "badge": {
@@ -78,6 +89,10 @@ export const demos: Record<string, Record<string, ComponentType>> = {
     "default": EmptyStateDefaultDemo,
     "search": EmptyStateSearchDemo,
   },
+  "flip-text": {
+    "default": FlipTextDefaultDemo,
+    "hover": FlipTextHoverDemo,
+  },
   "input": {
     "default": InputDefaultDemo,
     "states": InputStatesDemo,
@@ -86,12 +101,23 @@ export const demos: Record<string, Record<string, ComponentType>> = {
     "default": KbdDefaultDemo,
     "inline": KbdInlineDemo,
   },
+  "marquee": {
+    "cards": MarqueeCardsDemo,
+    "default": MarqueeDefaultDemo,
+  },
   "navbar": {
     "default": NavbarDefaultDemo,
+  },
+  "number-ticker": {
+    "default": NumberTickerDefaultDemo,
+    "live": NumberTickerLiveDemo,
   },
   "progress": {
     "default": ProgressDefaultDemo,
     "variants": ProgressVariantsDemo,
+  },
+  "reveal": {
+    "default": RevealDefaultDemo,
   },
   "select": {
     "default": SelectDefaultDemo,
@@ -108,6 +134,9 @@ export const demos: Record<string, Record<string, ComponentType>> = {
     "default": SonarButtonDefaultDemo,
     "variants": SonarButtonVariantsDemo,
   },
+  "spotlight-card": {
+    "default": SpotlightCardDefaultDemo,
+  },
   "switch": {
     "default": SwitchDefaultDemo,
     "states": SwitchStatesDemo,
@@ -115,6 +144,10 @@ export const demos: Record<string, Record<string, ComponentType>> = {
   "tabs": {
     "default": TabsDefaultDemo,
     "icons": TabsIconsDemo,
+  },
+  "tide-text": {
+    "default": TideTextDefaultDemo,
+    "loop": TideTextLoopDemo,
   },
   "toast": {
     "default": ToastDefaultDemo,
@@ -124,6 +157,9 @@ export const demos: Record<string, Record<string, ComponentType>> = {
     "default": TooltipDefaultDemo,
     "shortcut": TooltipShortcutDemo,
     "sides": TooltipSidesDemo,
+  },
+  "wake-trail": {
+    "default": WakeTrailDefaultDemo,
   },
 }
 

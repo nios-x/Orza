@@ -19,7 +19,18 @@ export default defineConfig({
   expect: {
     toHaveScreenshot: { maxDiffPixelRatio: 0.01, animations: "disabled", caret: "hide" },
   },
-  projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
+  projects: [
+    { name: "chromium", use: { ...devices["Desktop Chrome"] }, testIgnore: /perf\.spec\.ts/ },
+    // Frame-time tests run after everything else and one file at a time, so
+    // other workers do not steal the CPU they are measuring.
+    {
+      name: "perf",
+      use: { ...devices["Desktop Chrome"] },
+      testMatch: /perf\.spec\.ts/,
+      fullyParallel: false,
+      dependencies: ["chromium"],
+    },
+  ],
   webServer: {
     command: `pnpm exec next start -p ${port}`,
     url: `http://127.0.0.1:${port}`,

@@ -66,7 +66,7 @@ export function Progress({
           indicatorVariants({ variant }),
           determinate
             ? "w-full transition-[translate] duration-200 ease-standard motion-reduce:transition-none"
-            : "w-2/5 motion-safe:animate-progress motion-reduce:w-full motion-reduce:opacity-40"
+            : "w-2/5 motion-safe:animate-progress motion-reduce:w-full motion-reduce:opacity-40 [[data-orza-paused]_&]:[animation-play-state:paused]"
         )}
         style={determinate ? { translate: `${percent - 100}% 0` } : undefined}
       />
