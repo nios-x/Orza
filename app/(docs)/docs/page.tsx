@@ -39,7 +39,7 @@ export default function DocsPage() {
         <p className="font-mono text-eyebrow text-tertiary uppercase">Docs</p>
         <h1 className="text-headline-lg text-primary">Introduction</h1>
         <p className="max-w-[65ch] text-body-lg text-secondary">
-          orza is the component library of Rwaft: dark-first React components and landing-page blocks built on
+          orza is the component library of Rwaft: monochrome, motion-first React components and landing-page blocks built on
           Tailwind CSS v4 and Motion. You install them with the shadcn CLI, and once a component is in your project, it
           is your code.
         </p>
@@ -67,9 +67,11 @@ export default function DocsPage() {
 
       <Section id="theming" title="Theming">
         <p className={prose}>
-          orza is dark by default. Add the <code className={inlineCode}>light</code> class to{" "}
-          <code className={inlineCode}>&lt;html&gt;</code>, or to any element, for the light theme. Colours, type,
-          radius, shadows and easing are CSS variables, so you can retune orza in one place.
+          orza is light by default. Add the <code className={inlineCode}>dark</code> class to{" "}
+          <code className={inlineCode}>&lt;html&gt;</code>, or to any element, for the dark theme, as shadcn does. The
+          palette is monochrome: ink and paper, with colour only for status and in effects, through four{" "}
+          <code className={inlineCode}>iris</code> tokens. Colours, type, radius, shadows and easing are CSS variables, so
+          you can retune orza in one place.
         </p>
         <p className={prose}>
           Some token names, such as <code className={inlineCode}>primary</code> and{" "}

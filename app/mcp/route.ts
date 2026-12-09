@@ -143,7 +143,7 @@ async function handle(message: JsonRpcRequest) {
         capabilities: { tools: { listChanged: false } },
         serverInfo: { name: "orza", title: "orza components", version: "1.0.0" },
         instructions:
-          "orza is a shadcn registry of dark-first, motion-first React components. Search or list to find a component, then get_component for its install command, usage, props, design rules and source.",
+          "orza is a shadcn registry of monochrome, motion-first React components. Search or list to find a component, then get_component for its install command, usage, props, design rules and source.",
       })
     }
     case "ping":

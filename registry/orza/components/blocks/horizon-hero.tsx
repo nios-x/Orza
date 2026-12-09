@@ -4,11 +4,11 @@ import { cn } from "@/lib/orza-utils"
 
 /** Angles of the light rays, fanning out from the top centre. */
 const rays = [
-  { angle: -32, width: "w-28", delay: "[animation-delay:0ms]" },
-  { angle: -14, width: "w-40", delay: "[animation-delay:120ms]" },
-  { angle: 4, width: "w-24", delay: "[animation-delay:240ms]" },
-  { angle: 18, width: "w-36", delay: "[animation-delay:360ms]" },
-  { angle: 34, width: "w-20", delay: "[animation-delay:480ms]" },
+  { angle: -32, width: "w-28", delay: "[animation-delay:0ms]", tone: "[--ray:var(--iris-1)]" },
+  { angle: -14, width: "w-40", delay: "[animation-delay:120ms]", tone: "[--ray:var(--iris-2)]" },
+  { angle: 4, width: "w-24", delay: "[animation-delay:240ms]", tone: "[--ray:var(--iris-4)]" },
+  { angle: 18, width: "w-36", delay: "[animation-delay:360ms]", tone: "[--ray:var(--iris-3)]" },
+  { angle: 34, width: "w-20", delay: "[animation-delay:480ms]", tone: "[--ray:var(--iris-2)]" },
 ]
 
 /**
@@ -33,25 +33,26 @@ export function HorizonHero({
             "[mask-image:radial-gradient(ellipse_60%_70%_at_50%_30%,black,transparent)]"
           )}
         />
-        {/* The light rays: primary light, softer on a light page where it reads as shade. */}
-        <div className="absolute inset-x-0 -top-24 h-[120%] [--ray-mix:12%] [.light_&]:[--ray-mix:5%]">
+        {/* The light rays: one iridescent tone each, stronger on the dark page. */}
+        <div className="absolute inset-x-0 -top-24 h-[120%] [--ray-mix:14%] [.dark_&]:[--ray-mix:20%]">
           {rays.map((ray) => (
             <span
               key={ray.angle}
               style={{ rotate: `${ray.angle}deg` }}
               className={cn(
                 "absolute top-0 left-1/2 h-full -translate-x-1/2 origin-top blur-xl",
-                "bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--primary)_var(--ray-mix),transparent),transparent_75%)]",
+                "bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--ray)_var(--ray-mix),transparent),transparent_75%)]",
                 "motion-safe:animate-ray-in",
                 ray.width,
-                ray.delay
+                ray.delay,
+                ray.tone
               )}
             />
           ))}
         </div>
-        {/* The horizon: one Flare line on the water. */}
-        <div className="absolute inset-x-0 bottom-0 h-px bg-[linear-gradient(to_right,transparent,var(--flare)_50%,transparent)] opacity-70" />
-        <div className="absolute bottom-0 left-1/2 h-24 w-2/3 -translate-x-1/2 translate-y-1/2 rounded-full bg-flare-muted blur-3xl" />
+        {/* The horizon: one iridescent line on the water, and its glow. */}
+        <div className="absolute inset-x-0 bottom-0 h-px bg-[linear-gradient(to_right,transparent,var(--iris-1)_25%,var(--iris-2)_50%,var(--iris-3)_75%,transparent)]" />
+        <div className="absolute bottom-0 left-1/2 h-24 w-2/3 -translate-x-1/2 translate-y-1/2 rounded-full bg-iris opacity-20 blur-3xl" />
       </div>
       <div
         className={cn(

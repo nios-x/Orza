@@ -61,7 +61,9 @@ export function TideText({
           animate={shown}
           exit={gone}
           transition={reduceMotion ? reducedFade : { duration: 0.6, ease: ease.reveal }}
-          className="col-start-1 row-start-1 whitespace-nowrap"
+          // Each word repaints the parent's background itself, so a gradient
+          // fill such as text-iris follows the word through its transform.
+          className="col-start-1 row-start-1 whitespace-nowrap [background-image:inherit] [-webkit-background-clip:inherit] [background-clip:inherit]"
         >
           {words[index]}
         </motion.span>

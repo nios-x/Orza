@@ -15,6 +15,9 @@ const lazyDemos: Record<string, Record<string, ComponentType>> = {
   "bento-grid": {
     "default": dynamic(() => import("./bento-grid/default"), { loading: () => null }),
   },
+  "bioluminescence": {
+    "default": dynamic(() => import("./bioluminescence/default"), { loading: () => null }),
+  },
   "build-log": {
     "failed": dynamic(() => import("./build-log/failed"), { loading: () => null }),
     "stream": dynamic(() => import("./build-log/stream"), { loading: () => null }),
@@ -98,8 +101,15 @@ const lazyDemos: Record<string, Record<string, ComponentType>> = {
     "default": dynamic(() => import("./progress/default"), { loading: () => null }),
     "variants": dynamic(() => import("./progress/variants"), { loading: () => null }),
   },
+  "quicksilver-button": {
+    "default": dynamic(() => import("./quicksilver-button/default"), { loading: () => null }),
+    "sizes": dynamic(() => import("./quicksilver-button/sizes"), { loading: () => null }),
+  },
   "reveal": {
     "default": dynamic(() => import("./reveal/default"), { loading: () => null }),
+  },
+  "ripple-text": {
+    "default": dynamic(() => import("./ripple-text/default"), { loading: () => null }),
   },
   "select": {
     "default": dynamic(() => import("./select/default"), { loading: () => null }),

@@ -65,10 +65,10 @@ export default function Home() {
           <HorizonHeroEyebrow>The Rwaft component library</HorizonHeroEyebrow>
           <HorizonHeroTitle>
             Components that steer into the{" "}
-            <TideText words={["current", "tide", "wind"]} className="font-serif font-normal text-flare italic" />
+            <TideText words={["current", "tide", "wind"]} className="font-serif font-normal text-iris italic pr-[0.08em]" />
           </HorizonHeroTitle>
           <HorizonHeroDescription>
-            Dark-first, motion-first React components and landing-page blocks. Install them with the shadcn CLI, then
+            Monochrome, motion-first React components and landing-page blocks. Install them with the shadcn CLI, then
             own the code.
           </HorizonHeroDescription>
           <HorizonHeroActions>

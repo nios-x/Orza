@@ -248,4 +248,68 @@ export const current: ComponentDoc[] = [
     tile: { width: 576, scale: 0.5 },
     author,
   },
+  {
+    slug: "ripple-text",
+    name: "Ripple Text",
+    family: "current",
+    description: "Text that ripples like water under the pointer, letters bending as the ring passes and their edges splitting into the iris colours.",
+    registry: "ripple-text",
+    files: ["ripple-text.tsx"],
+    exports: ["RippleText"],
+    usage: `<h2 className="font-display text-display-lg font-normal">
+  <RippleText>Make waves</RippleText>
+</h2>`,
+    demos: [{ slug: "default", title: "In a display heading", description: "Move the pointer over the words. It settles flat when the pointer leaves." }],
+    props: [
+      {
+        component: "RippleText",
+        description: "A <span>. Children must be a single line of text.",
+        props: [
+          { name: "children", type: "string", description: "The text. It stays in the DOM for screen readers and selection." },
+          { name: "strength", type: "number", default: "1", description: "How far the ripple bends the letters, 0 to 2." },
+        ],
+      },
+    ],
+    rules: [
+      "WebGL runs one fragment shader on a full-screen triangle (lib/orza-gl.ts): no textures beyond what the effect needs, device pixel ratio capped.",
+      "It renders only while on screen, with the tab visible and no data-orza-paused ancestor. With reduced motion it draws one still frame or falls back to CSS.",
+      "Colour comes from the iris tokens, read from CSS and re-read when the theme changes. No hex in the shader's callers.",
+      "The texture is drawn from the element's own font and colour on its real baseline, so the canvas matches the DOM text.",
+      "It animates only while hovered or settling, then stops drawing.",
+    ],
+    tags: ["text", "webgl", "shader", "cursor"],
+    tile: { width: 560, scale: 0.55 },
+    author,
+  },
+  {
+    slug: "bioluminescence",
+    name: "Bioluminescence",
+    family: "current",
+    description: "A shader backdrop of slow light under water in the iris colours: a pastel wash on paper, a glow on ink. The pointer pulls the light towards it.",
+    registry: "bioluminescence",
+    files: ["bioluminescence.tsx"],
+    exports: ["Bioluminescence"],
+    usage: `<section className="relative isolate">
+  <Bioluminescence />
+  <h1>…</h1>
+</section>`,
+    demos: [{ slug: "default", title: "Behind a heading", description: "It fills its relative container and sits behind the content." }],
+    props: [
+      {
+        component: "Bioluminescence",
+        description: "A <div>, aria-hidden. Also accepts its attributes.",
+        props: [{ name: "className", type: "string", description: "Size or fade it, such as a mask on one edge." }],
+      },
+    ],
+    rules: [
+      "WebGL runs one fragment shader on a full-screen triangle (lib/orza-gl.ts): no textures beyond what the effect needs, device pixel ratio capped.",
+      "It renders only while on screen, with the tab visible and no data-orza-paused ancestor. With reduced motion it draws one still frame or falls back to CSS.",
+      "Colour comes from the iris tokens, read from CSS and re-read when the theme changes. No hex in the shader's callers.",
+      "Decorative only: keep text contrast against the plain background, not the light.",
+      "Rendered at device pixel ratio 1; it is soft by design, so the extra pixels buy nothing.",
+    ],
+    tags: ["background", "webgl", "shader"],
+    tile: { width: 640, scale: 0.45 },
+    author,
+  },
 ]

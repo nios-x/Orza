@@ -20,12 +20,22 @@ export const buttonVariants = cva(
   {
     variants: {
       variant: {
-        primary: "bg-primary text-on-primary not-disabled:hover:bg-primary-hover",
+        // Ink with a lit top edge and a soft lift.
+        primary:
+          "bg-primary text-on-primary shadow-[inset_0_1px_0_color-mix(in_oklab,var(--on-primary)_18%,transparent),0_1px_2px_var(--shadow-ambient),0_6px_16px_-6px_var(--shadow-ambient)] not-disabled:hover:bg-primary-hover",
+        // A white key cap on a hairline.
         secondary:
-          "bg-surface-raised text-primary shadow-hairline not-disabled:hover:bg-surface-overlay not-disabled:hover:shadow-[0_0_0_1px_var(--border-strong)]",
+          "bg-surface-overlay text-primary shadow-[0_0_0_1px_var(--border),0_1px_2px_var(--shadow-ambient)] not-disabled:hover:bg-surface not-disabled:hover:shadow-[0_0_0_1px_var(--border-strong),0_1px_2px_var(--shadow-ambient)]",
         ghost:
           "bg-transparent text-secondary not-disabled:hover:bg-surface-raised not-disabled:hover:text-primary",
-        flare: "bg-flare text-on-flare not-disabled:hover:bg-flare-hover",
+        // The page's one signal: ink inside a 1.5px iridescent edge. On hover
+        // the edge turns (transform only) and the glow comes up.
+        flare: [
+          "isolate overflow-hidden bg-flare text-on-flare shadow-[0_1px_2px_var(--shadow-ambient)] not-disabled:hover:shadow-glow",
+          "before:absolute before:-inset-[200%] before:-z-20 before:bg-[conic-gradient(from_180deg,var(--iris-1),var(--iris-2),var(--iris-3),var(--iris-4),var(--iris-1))]",
+          "motion-safe:not-disabled:hover:before:animate-iris-spin",
+          "after:absolute after:inset-[1.5px] after:-z-10 after:rounded-[inherit] after:bg-flare after:transition-colors after:duration-150 not-disabled:hover:after:bg-flare-hover",
+        ],
       },
       size: {
         sm: "h-8 rounded-md px-3 text-label-sm",

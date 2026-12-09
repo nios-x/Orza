@@ -63,7 +63,7 @@ export function WakeTrail({
       {children}
       <div ref={layer} aria-hidden className="pointer-events-none absolute inset-0 z-10">
         {Array.from({ length }, (_, index) => (
-          <span key={index} className="absolute top-0 left-0 -mt-1.5 -ml-1.5 size-3 rounded-full bg-flare opacity-0 shadow-glow" />
+          <span key={index} className="absolute top-0 left-0 -mt-1.5 -ml-1.5 size-3 rounded-full bg-iris opacity-0 shadow-glow" />
         ))}
       </div>
     </div>

@@ -49,7 +49,7 @@ export function CTA({
   eyebrow = "05 / Start",
   title = (
     <>
-      Ship it <em className="font-serif font-normal text-flare">calmly</em>.
+      Ship it <em className="font-serif font-normal text-iris pr-[0.08em]">calmly</em>.
     </>
   ),
   description = "Add one component or a whole landing page. It lands in your repo as code you own.",
