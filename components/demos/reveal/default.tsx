@@ -8,14 +8,16 @@ const steps = [
 
 export default function RevealDefault() {
   return (
-    <RevealGroup className="grid w-full gap-3 sm:grid-cols-3">
-      {steps.map((step) => (
-        <RevealItem key={step.n} className="flex flex-col gap-2 rounded-lg bg-surface p-5 shadow-hairline">
-          <span className="font-mono text-eyebrow text-tertiary">{step.n}</span>
-          <span className="text-title-md text-primary">{step.title}</span>
-          <span className="text-body-sm text-secondary">{step.body}</span>
-        </RevealItem>
-      ))}
-    </RevealGroup>
+    <div className="@container w-full">
+      <RevealGroup className="grid gap-3 @lg:grid-cols-3">
+        {steps.map((step) => (
+          <RevealItem key={step.n} className="flex flex-col gap-2 rounded-lg bg-surface p-5 shadow-hairline">
+            <span className="font-mono text-eyebrow text-tertiary">{step.n}</span>
+            <span className="text-title-md text-primary">{step.title}</span>
+            <span className="text-body-sm text-secondary">{step.body}</span>
+          </RevealItem>
+        ))}
+      </RevealGroup>
+    </div>
   )
 }

@@ -38,6 +38,8 @@ export const effects: { slug: string; demo: string; drive: Driver }[] = [
   },
   { slug: "wake-trail", demo: "default", drive: sweep },
   { slug: "spotlight-card", demo: "default", drive: sweep },
+  // Deck: the hero's light rays rise in on load.
+  { slug: "horizon-hero", demo: "default", drive: wait },
 ]
 
 /** Starts recording frame times and every inline style property that changes. */

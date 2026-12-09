@@ -71,6 +71,7 @@ export const current: ComponentDoc[] = [
     ],
     rules: [...motionRules, "Letters rotate on the X axis from 90° with a 600px perspective; with reduced motion the text only fades in."],
     tags: ["text", "motion"],
+    tile: { width: 520, scale: 0.55 },
     author,
   },
   {
@@ -139,6 +140,7 @@ export const current: ComponentDoc[] = [
     ],
     rules: [...motionRules, "700ms, 12px up, blur 4px to 0, 60ms stagger, once per element; with reduced motion a 150ms fade only."],
     tags: ["layout", "motion"],
+    tile: { width: 640, scale: 0.45 },
     author,
   },
   {
@@ -173,6 +175,7 @@ export const current: ComponentDoc[] = [
     ],
     rules: [...motionRules, "Each digit is a wheel moved with translateY; screen readers get the formatted number.", "Always tabular numbers."],
     tags: ["text", "data", "motion"],
+    tile: { width: 576, scale: 0.5 },
     author,
   },
   {
