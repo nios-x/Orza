@@ -61,7 +61,7 @@ export default function Home() {
       <SiteHeader />
 
       <main>
-        <HorizonHero drift>
+        <HorizonHero>
           <HorizonHeroEyebrow>The Rwaft component library</HorizonHeroEyebrow>
           <HorizonHeroTitle>
             Components that steer into the{" "}

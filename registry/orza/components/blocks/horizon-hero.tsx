@@ -14,15 +14,14 @@ const rays = [
 /**
  * Deck's signature piece: a hero on the visible page grid, with slow light
  * rays falling from above and a Flare line on the horizon. The rays rise in
- * once (transform and opacity); `drift` adds an 18-second sway for pages
- * that want it. With reduced motion everything is still.
+ * once (transform and opacity) and then hold still: nothing here is live, so
+ * nothing loops. With reduced motion they are simply there.
  */
 export function HorizonHero({
-  drift = false,
   className,
   children,
   ...props
-}: ComponentProps<"section"> & { drift?: boolean }) {
+}: ComponentProps<"section">) {
   return (
     <section data-slot="horizon-hero" className="relative isolate overflow-hidden px-4 sm:px-6" {...props}>
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
@@ -35,12 +34,7 @@ export function HorizonHero({
           )}
         />
         {/* The light rays: primary light, softer on a light page where it reads as shade. */}
-        <div
-          className={cn(
-            "absolute inset-x-0 -top-24 h-[120%] [--ray-mix:12%] [.light_&]:[--ray-mix:5%]",
-            drift && "motion-safe:animate-ray-drift"
-          )}
-        >
+        <div className="absolute inset-x-0 -top-24 h-[120%] [--ray-mix:12%] [.light_&]:[--ray-mix:5%]">
           {rays.map((ray) => (
             <span
               key={ray.angle}
