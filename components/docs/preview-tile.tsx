@@ -18,7 +18,13 @@ export function PreviewTile({ doc }: { doc: ComponentDoc }) {
         inert
         className="flex h-70 items-center justify-center overflow-hidden rounded-xl bg-background p-6 shadow-hairline transition-shadow duration-150 group-hover:shadow-raised"
       >
-        <DemoView component={doc.slug} demo={doc.demos[0].slug} />
+        {doc.tile ? (
+          <div className="flex shrink-0 justify-center" style={{ width: doc.tile.width, scale: doc.tile.scale }}>
+            <DemoView component={doc.slug} demo={doc.demos[0].slug} />
+          </div>
+        ) : (
+          <DemoView component={doc.slug} demo={doc.demos[0].slug} />
+        )}
       </div>
       <div className="flex items-start justify-between gap-4 px-1">
         <div className="flex min-w-0 flex-col gap-1">

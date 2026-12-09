@@ -66,17 +66,21 @@ Add navigation and feedback, then switch the docs site over to orza's own versio
 
 **Rigging**
 
-- [ ] Navbar: sticky, 56px, backdrop blur, hairline once the page scrolls.
-- [ ] Tabs with an animated underline (Motion `layoutId`).
-- [ ] Dock with magnifying icons, Sidebar, Bento Grid.
-- [ ] Compass: the `⌘K` command palette on `cmdk`, grouped by family, opening any component.
+- [x] Navbar: sticky, 56px, backdrop blur, hairline once the page scrolls.
+- [x] Tabs with an animated underline (Motion `layoutId`).
+- [x] Dock with magnifying icons, Sidebar, Bento Grid.
+  - Note: the Dock magnifies with `scale` only (no layout shift), so it is the one exception to DESIGN.md's 1.02 hover-scale limit.
+- [x] Compass: the `⌘K` command palette on `cmdk`, grouped by family, opening any component.
 
 **Signal**
 
-- [ ] Toast, Progress, Skeleton, Empty State.
-- [ ] Beacon: a pulsing live-status dot that stops pulsing with reduced motion.
+- [x] Toast, Progress, Skeleton, Empty State.
+  - Note: highlighted rows in Compass and Select use a `primary/8` tint. `surface-raised` is darker than `surface-overlay` in the dark theme, so it read as a sunken row. DESIGN.md doesn't name a menu-highlight colour; confirm or replace.
+- [x] Beacon: a pulsing live-status dot that stops pulsing with reduced motion.
 
 **Gate:** the docs site runs on orza's own Navbar, Tabs and Compass.
+
+GATE PASSED: the site header is orza Navbar plus Compass (⌘K / Ctrl K, grouped by family), the Preview/Code tabs are orza Tabs, and the docs sidebar uses orza Sidebar parts. 243 Playwright tests, 82 Linux screenshot baselines and the Next.js + Vite smoke install of all 21 items pass.
 
 ## Phase 3 · Current, the motion family (weeks 7–8, Jan 25–Feb 7)
 
@@ -175,3 +179,7 @@ The biggest risk is time. If you fall more than a week behind, ship the 18-piece
 | Token names clash with shadcn's default theme (`primary`, `secondary`) | Stock shadcn components look wrong next to orza | Document it now; consider an `--orza-*` prefix before v1.0 |
 | orza.rwaft.live goes down | Installs fail; the directory marks the registry Degraded after 3 failed index checks in a row ([registry health](https://ui.shadcn.com/docs/registry/health)) | Uptime monitor; keep `registry.json` public on GitHub so `nios-x/orza/<item>` installs still work ([GitHub registries](https://ui.shadcn.com/docs/registry/registry-index)) |
 | Scope creep | Launch keeps slipping | New component ideas go to a v1.1 list until launch |
+
+## v1.1 ideas
+
+- Sidebar: a collapsed, icon-only mode with a toggle.
