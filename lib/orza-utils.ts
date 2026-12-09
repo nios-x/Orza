@@ -27,7 +27,7 @@ export const orzaTokens = {
     "mono-md",
     "eyebrow",
   ],
-  shadow: ["hairline", "raised", "overlay", "glow"],
+  shadow: ["hairline", "raised", "overlay", "soft", "glow"],
   ease: ["standard", "enter", "exit", "reveal"],
 } as const
 

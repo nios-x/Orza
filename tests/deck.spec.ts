@@ -57,11 +57,11 @@ test("block docs: the frame follows the page theme", async ({ page }) => {
   await page.goto("/components/pricing")
   const frame = page.frameLocator("iframe[title^='Pricing']").first()
   await expect(frame.locator("[data-preview]")).toBeVisible()
-  await expect(frame.locator("html")).not.toHaveClass(/\blight\b/)
+  await expect(frame.locator("html")).not.toHaveClass(/\bdark\b/)
   await expect(async () => {
-    await page.getByRole("button", { name: "Switch to light theme" }).click({ timeout: 1000 })
+    await page.getByRole("button", { name: "Switch to dark theme" }).click({ timeout: 1000 })
   }).toPass()
-  await expect(frame.locator("html")).toHaveClass(/\blight\b/)
+  await expect(frame.locator("html")).toHaveClass(/\bdark\b/)
 })
 
 test("gallery: a block tile pauses its frame until hovered", async ({ page }) => {

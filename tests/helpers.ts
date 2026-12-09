@@ -12,8 +12,8 @@ export const allDemos = componentDocs.flatMap((doc) => doc.demos.map((demo) => (
 
 /** Sets the stored theme before any page script runs (see lib/theme.ts). */
 export async function setTheme(page: Page, theme: Theme) {
-  if (theme === "light") {
-    await page.addInitScript(() => localStorage.setItem("orza-theme", "light"))
+  if (theme === "dark") {
+    await page.addInitScript(() => localStorage.setItem("orza-theme", "dark"))
   }
 }
 
@@ -21,7 +21,7 @@ export async function gotoDemo(page: Page, component: string, demo: string, them
   await setTheme(page, theme)
   await page.goto(`/preview/${component}/${demo}`)
   await page.locator("[data-preview]").waitFor()
-  if (theme === "light") await expect(page.locator("html")).toHaveClass(/\blight\b/)
+  if (theme === "dark") await expect(page.locator("html")).toHaveClass(/\bdark\b/)
 }
 
 /** Puts a demo into the state its docs describe, such as an open tooltip. */

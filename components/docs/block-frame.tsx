@@ -11,7 +11,7 @@ import { cn } from "@/lib/orza-utils"
  * `fit="content"` sizes the frame to the block's height (docs pages);
  * `fit="crop"` fills the container from the top (gallery tiles).
  *
- * The frame follows the page: it copies the `light` class from the parent
+ * The frame follows the page: it copies the `dark` class from the parent
  * <html>, and `data-orza-paused` from the nearest tile stage, so the block
  * switches theme and pauses its loops along with everything else.
  */
@@ -61,7 +61,7 @@ export function BlockFrame({
     const stage = frame.closest<HTMLElement>("[data-slot='tile-stage']")
 
     const sync = () => {
-      root.classList.toggle("light", document.documentElement.classList.contains("light"))
+      root.classList.toggle("dark", document.documentElement.classList.contains("dark"))
       root.toggleAttribute("data-orza-paused", stage?.hasAttribute("data-orza-paused") ?? false)
     }
     sync()
