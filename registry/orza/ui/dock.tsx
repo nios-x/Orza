@@ -1,10 +1,10 @@
 "use client"
 
-import { motion, useMotionValue, useReducedMotion, useSpring, useTransform, type MotionValue } from "motion/react"
+import { motion, useMotionValue, useSpring, useTransform, type MotionValue } from "motion/react"
 import { Slot } from "radix-ui"
 import { createContext, useContext, useRef, type ComponentProps } from "react"
 
-import { spring } from "@/lib/orza-motion"
+import { spring, usePrefersReducedMotion } from "@/lib/orza-motion"
 import { cn } from "@/lib/orza-utils"
 
 /** Distance in px from the pointer at which an icon is back to full size. */
@@ -36,7 +36,7 @@ export function Dock({
   magnification?: number
 }) {
   const pointerX = useMotionValue(Number.POSITIVE_INFINITY)
-  const reduceMotion = useReducedMotion()
+  const reduceMotion = usePrefersReducedMotion()
 
   return (
     <DockContext.Provider value={{ pointerX, magnification: reduceMotion ? 1 : magnification }}>

@@ -99,6 +99,9 @@
           "animate-beacon": "orza-beacon 1.6s cubic-bezier(0, 0, 0.2, 1) infinite",
           "animate-progress": "orza-progress 1.4s cubic-bezier(0.65, 0, 0.35, 1) infinite",
           "animate-skeleton": "orza-skeleton 2s ease-in-out infinite",
+          "animate-marquee": "orza-marquee var(--marquee-duration, 40s) linear infinite",
+          "animate-ray-in": "orza-ray-in 2.4s cubic-bezier(0.16, 1, 0.3, 1) both",
+          "animate-ray-drift": "orza-ray-drift 18s ease-in-out infinite alternate",
           "animate-swipe-out": "orza-swipe-out 160ms cubic-bezier(0.4, 0, 1, 1) forwards",
           "container-page": "1200px"
         }
@@ -204,6 +207,22 @@
         "@keyframes orza-skeleton": {
           "50%": {
             "opacity": "0.5"
+          }
+        },
+        "@keyframes orza-marquee": {
+          "to": {
+            "transform": "translateX(calc(-100% - var(--marquee-gap, 2rem)))"
+          }
+        },
+        "@keyframes orza-ray-in": {
+          "from": {
+            "opacity": "0",
+            "transform": "translateY(-12%) scaleY(0.6)"
+          }
+        },
+        "@keyframes orza-ray-drift": {
+          "to": {
+            "transform": "translateX(4%) rotate(1.5deg)"
           }
         },
         "@keyframes orza-swipe-out": {
@@ -457,6 +476,7 @@
       "registryDependencies": [
         "@orza/theme",
         "@orza/utils",
+        "@orza/motion",
         "@orza/button"
       ],
       "files": [
@@ -615,6 +635,169 @@
       "categories": [
         "rigging",
         "signature"
+      ]
+    },
+    {
+      "name": "tide-text",
+      "type": "registry:ui",
+      "title": "Tide Text",
+      "description": "A rotating word that rises out of a soft blur; the slot keeps the longest word's width.",
+      "author": "nios-x <https://github.com/nios-x>",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@orza/theme",
+        "@orza/utils",
+        "@orza/motion"
+      ],
+      "files": [
+        {
+          "path": "registry/orza/ui/tide-text.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "current"
+      ]
+    },
+    {
+      "name": "flip-text",
+      "type": "registry:ui",
+      "title": "Flip Text",
+      "description": "Letters flip up into place one after another, like a split-flap board.",
+      "author": "nios-x <https://github.com/nios-x>",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@orza/theme",
+        "@orza/utils",
+        "@orza/motion"
+      ],
+      "files": [
+        {
+          "path": "registry/orza/ui/flip-text.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "current"
+      ]
+    },
+    {
+      "name": "marquee",
+      "type": "registry:ui",
+      "title": "Marquee",
+      "description": "A rail that scrolls forever with one CSS transform, pausing on hover.",
+      "author": "nios-x <https://github.com/nios-x>",
+      "registryDependencies": [
+        "@orza/theme",
+        "@orza/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/orza/ui/marquee.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "current"
+      ]
+    },
+    {
+      "name": "reveal",
+      "type": "registry:ui",
+      "title": "Reveal",
+      "description": "Fades in and lifts 12px as it scrolls into view, once, with a 60ms stagger in groups.",
+      "author": "nios-x <https://github.com/nios-x>",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@orza/theme",
+        "@orza/utils",
+        "@orza/motion"
+      ],
+      "files": [
+        {
+          "path": "registry/orza/ui/reveal.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "current"
+      ]
+    },
+    {
+      "name": "number-ticker",
+      "type": "registry:ui",
+      "title": "Number Ticker",
+      "description": "A number that rolls into place like an odometer, one transform-only wheel per digit.",
+      "author": "nios-x <https://github.com/nios-x>",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@orza/theme",
+        "@orza/utils",
+        "@orza/motion"
+      ],
+      "files": [
+        {
+          "path": "registry/orza/ui/number-ticker.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "current"
+      ]
+    },
+    {
+      "name": "wake-trail",
+      "type": "registry:ui",
+      "title": "Wake Trail",
+      "description": "Current's signature piece: a short wake of Flare dots that fade behind the cursor.",
+      "author": "nios-x <https://github.com/nios-x>",
+      "registryDependencies": [
+        "@orza/theme",
+        "@orza/utils",
+        "@orza/motion"
+      ],
+      "files": [
+        {
+          "path": "registry/orza/ui/wake-trail.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "current",
+        "signature"
+      ]
+    },
+    {
+      "name": "spotlight-card",
+      "type": "registry:ui",
+      "title": "Spotlight Card",
+      "description": "A card with a soft light that follows the cursor, moved with transform on a float spring.",
+      "author": "nios-x <https://github.com/nios-x>",
+      "dependencies": [
+        "motion",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "@orza/theme",
+        "@orza/utils",
+        "@orza/motion"
+      ],
+      "files": [
+        {
+          "path": "registry/orza/ui/spotlight-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "current"
       ]
     },
     {

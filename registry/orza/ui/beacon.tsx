@@ -47,7 +47,7 @@ export function Beacon({
     >
       <span aria-hidden className={cn("relative inline-flex shrink-0", size === "sm" ? "size-1.5" : "size-2")}>
         {pulsing ? (
-          <span data-slot="beacon-ping" className={cn("absolute inset-0 rounded-full opacity-0 motion-safe:animate-beacon", tone)} />
+          <span data-slot="beacon-ping" className={cn("absolute inset-0 rounded-full opacity-0 motion-safe:animate-beacon [[data-orza-paused]_&]:[animation-play-state:paused]", tone)} />
         ) : null}
         <span className={cn("relative size-full rounded-full", tone, status === "live" && "shadow-glow")} />
       </span>

@@ -126,6 +126,13 @@
   --animate-progress: orza-progress 1.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
   --animate-skeleton: orza-skeleton 2s ease-in-out infinite;
 
+  /* Marquee: one copy of the rail per loop, 40s by default, linear. */
+  --animate-marquee: orza-marquee var(--marquee-duration, 40s) linear infinite;
+
+  /* Horizon Hero: light rays rise in once; drift is an opt-in slow sway. */
+  --animate-ray-in: orza-ray-in 2.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-ray-drift: orza-ray-drift 18s ease-in-out infinite alternate;
+
   /* A toast leaving after a swipe, from where the finger let go. */
   --animate-swipe-out: orza-swipe-out 160ms cubic-bezier(0.4, 0, 1, 1) forwards;
 
@@ -247,6 +254,25 @@
 @keyframes orza-skeleton {
   50% {
     opacity: 0.5;
+  }
+}
+
+@keyframes orza-marquee {
+  to {
+    transform: translateX(calc(-100% - var(--marquee-gap, 2rem)));
+  }
+}
+
+@keyframes orza-ray-in {
+  from {
+    opacity: 0;
+    transform: translateY(-12%) scaleY(0.6);
+  }
+}
+
+@keyframes orza-ray-drift {
+  to {
+    transform: translateX(4%) rotate(1.5deg);
   }
 }
 

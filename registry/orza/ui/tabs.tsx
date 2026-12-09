@@ -1,10 +1,10 @@
 "use client"
 
-import { LayoutGroup, motion, useReducedMotion } from "motion/react"
+import { LayoutGroup, motion } from "motion/react"
 import { Tabs as TabsPrimitive } from "radix-ui"
 import { createContext, useContext, useId, useState, type ComponentProps } from "react"
 
-import { spring } from "@/lib/orza-motion"
+import { spring, usePrefersReducedMotion } from "@/lib/orza-motion"
 import { cn } from "@/lib/orza-utils"
 
 const ActiveTab = createContext<string | undefined>(undefined)
@@ -55,7 +55,7 @@ export function TabsList({ className, ...props }: ComponentProps<typeof TabsPrim
 
 export function TabsTrigger({ className, children, value, ...props }: ComponentProps<typeof TabsPrimitive.Trigger>) {
   const active = useContext(ActiveTab) === value
-  const reduceMotion = useReducedMotion()
+  const reduceMotion = usePrefersReducedMotion()
 
   return (
     <TabsPrimitive.Trigger
