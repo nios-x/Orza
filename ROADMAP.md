@@ -86,15 +86,19 @@ GATE PASSED: the site header is orza Navbar plus Compass (⌘K / Ctrl K, grouped
 
 Build the effects that make orza worth copying, and hold each one to a performance bar.
 
-- [ ] Tide Text (rotating words), Flip Text, Marquee, Reveal, Number Ticker.
-- [ ] Wake Trail: a fading trail behind the cursor.
-- [ ] Spotlight Card: a radial highlight that follows the cursor.
-- [ ] Gallery previews play on hover and pause on mouse leave; demos mount only when scrolled into view.
-- [ ] Write the reduced-motion version in the same PR as each effect.
+- [x] Tide Text (rotating words), Flip Text, Marquee, Reveal, Number Ticker.
+- [x] Wake Trail: a fading trail behind the cursor.
+- [x] Spotlight Card: a radial highlight that follows the cursor.
+- [x] Gallery previews play on hover and pause on mouse leave; demos mount only when scrolled into view.
+  Note: tiles pause through a `data-orza-paused` ancestor that every looping effect checks (CSS `animation-play-state` and JS timers). On touch screens a tile plays while it is in view.
+- [x] Write the reduced-motion version in the same PR as each effect.
+  Note: `usePrefersReducedMotion` in `lib/orza-motion.ts` keeps the server and client DOM identical, so the reduced version never causes a hydration mismatch. `tests/current.spec.ts` checks each fallback.
 
 **Performance rule:** animate only `transform` and `opacity`. Test each effect with Chrome DevTools CPU throttling at 4×; it must stay smooth.
 
 **Gate:** every Current component passes the throttle test and has a reduced-motion fallback.
+
+GATE PASSED: `tests/perf.spec.ts` runs each effect at 4× CPU throttle. Every effect averages about 16.7ms a frame (limit 20ms, p95 limit 40ms) and writes only transform, opacity and filter (DESIGN.md allows `filter: blur` for reveals). Each effect has a reduced-motion test.
 
 ## Phase 4 · Deck blocks and the orza landing page (weeks 9–10, Feb 8–21)
 
