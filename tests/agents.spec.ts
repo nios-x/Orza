@@ -62,8 +62,23 @@ test("mcp: list, search and get return useful text", async ({ request }) => {
 test("mcp: unknown methods and bad JSON get JSON-RPC errors", async ({ request }) => {
   const unknown = await (await request.post("/mcp", { data: rpc(4, "resources/list") })).json()
   expect(unknown.error.code).toBe(-32601)
-  const bad = await request.post("/mcp", { data: "{not json", headers: { "content-type": "application/json" } })
+  const bad = await request.post("/mcp", { data: Buffer.from("{not json"), headers: { "content-type": "application/json" } })
   expect(bad.status()).toBe(400)
   expect((await bad.json()).error.code).toBe(-32700)
   expect((await request.get("/mcp")).status()).toBe(405)
+})
+
+test("every Copy prompt matches a registry item, and every item has a prompt", async () => {
+  const registry = (await import("../registry.json", { with: { type: "json" } })).default as {
+    items: { name: string; type: string; title: string }[]
+  }
+  const installable = registry.items.filter((item) => ["registry:ui", "registry:block", "registry:component"].includes(item.type))
+  for (const doc of componentDocs) {
+    const item = registry.items.find((entry) => entry.name === doc.registry)
+    expect(item, `${doc.slug} has no registry item`).toBeDefined()
+    expect(item?.title).toBe(doc.name)
+  }
+  for (const item of installable.filter((entry) => entry.name !== "hello")) {
+    expect(componentDocs.some((doc) => doc.registry === item.name), `${item.name} has no docs page or prompt`).toBe(true)
+  }
 })

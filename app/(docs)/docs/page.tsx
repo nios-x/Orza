@@ -92,6 +92,15 @@ export default function DocsPage() {
           </a>
           .
         </p>
+        <p className={prose}>
+          <a href="/llms.txt" className={textLink}>
+            llms.txt
+          </a>{" "}
+          lists every component with its install command. orza also runs an MCP server at{" "}
+          <code className={inlineCode}>{site.url}/mcp</code> with three tools: list, search and get a component, which
+          returns its prompt and source. Add it to Claude Code with:
+        </p>
+        <CodeBlock code={`claude mcp add --transport http orza ${site.url}/mcp`} lang="bash" />
       </Section>
 
       <Section id="next" title="Next">
