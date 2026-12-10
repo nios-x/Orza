@@ -95,7 +95,7 @@ export default function Hero() {
 | --- | --- | --- | --- |
 | 01 | **Hull** (primitives) | Button, Input, Select, Slider, Checkbox, Switch, Badge, Kbd, Tooltip, Quicksilver Button | **Sonar Button**: a ring ripples out from the click point |
 | 02 | **Rigging** (layout & navigation) | Navbar, Dock, Sidebar, Tabs, Bento Grid | **Compass**: a `⌘K` command palette |
-| 03 | **Current** (motion & text) | Tide Text, Flip Text, Marquee, Reveal, Number Ticker, Spotlight Card, and the shaders: Silk, Aurora, Bioluminescence, Ripple Text | **Wake Trail**: a fading trail behind the cursor |
+| 03 | **Current** (motion & text) | Tide Text, Flip Text, Marquee, Reveal, Number Ticker, Spotlight Card, and the shaders: Silk, Aurora, Sail, Bioluminescence, Ripple Text | **Wake Trail**: a fading trail behind the cursor |
 | 04 | **Deck** (landing-page blocks) | Hero, Features, Pricing, Testimonials, CTA, Footer | **Horizon Hero**: grid lines with slow light rays |
 | 05 | **Signal** (feedback) | Toast, Progress, Skeleton, Empty State | **Beacon**: a pulsing live-status dot |
 | 06 | **Logbook** (Rwaft-native) | Deploy Status, Build Log, Domain Card, Env Table | **Live Build Log**: a streaming terminal with auto-scroll |

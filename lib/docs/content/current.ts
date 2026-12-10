@@ -390,4 +390,41 @@ export const current: ComponentDoc[] = [
     tile: { width: 640, scale: 0.5 },
     author,
   },
+  {
+    slug: "sail",
+    name: "Sail",
+    family: "current",
+    description: "A shader backdrop of spinnaker cloth, filled by the wind, with your text printed on it. Colour, ink and wind are props.",
+    registry: "sail",
+    files: ["sail.tsx"],
+    exports: ["Sail"],
+    usage: `<section className="relative isolate overflow-hidden text-on-sail">
+  <Sail text="orza" wind={18} className="font-display font-extrabold" />
+  <p className="sr-only">orza</p>
+</section>`,
+    demos: [{ slug: "default", title: "Default", description: "Move the pointer across it: the cloth gives, and the print bends with it." }],
+    props: [
+      {
+        component: "Sail",
+        description: "A <div>, aria-hidden. Also accepts its attributes. The print uses its font, so set that with className.",
+        props: [
+          { name: "text", type: "string", description: "One line to print on the cloth, as large as fits. A new one wipes on with a gust." },
+          { name: "textRef", type: "RefObject<HTMLElement>", description: "Print in place of this element: the text fills its box and takes its font. Defaults to the whole cloth." },
+          { name: "color", type: "string", default: '"--sail"', description: "The cloth: a CSS colour or token name. Light enough for the ink to read on." },
+          { name: "ink", type: "string", default: '"--on-sail"', description: "The print: a CSS colour or token name." },
+          { name: "wind", type: "number", default: "14", description: "Wind in knots, 0 to 30: how fast the cloth moves and how deep it folds." },
+        ],
+      },
+    ],
+    rules: [
+      "WebGL runs one fragment shader on a full-screen triangle (lib/orza-gl.ts). The print is the one texture, drawn when the text or the size changes and never per frame.",
+      "It renders only while on screen, with the tab visible and no data-orza-paused ancestor. With reduced motion it draws one still frame.",
+      "Decorative only: the same words must also be in the page as text. data-printed is set on it while the print shows, so you can make that text transparent.",
+      "Unlike the other shader backdrops, text may sit straight on it: text-on-sail keeps a contrast of at least 4.5:1 on every fold of the default cloth. Check your own color and ink.",
+      "One shader backdrop per view.",
+    ],
+    tags: ["background", "webgl", "shader", "text", "cursor"],
+    tile: { width: 640, scale: 0.5 },
+    author,
+  },
 ]

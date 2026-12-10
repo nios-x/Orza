@@ -3,6 +3,7 @@
 import { BookOpenIcon, ComponentIcon, LayoutGridIcon } from "lucide-react"
 import { useRouter } from "next/navigation"
 
+import { cn } from "@/lib/orza-utils"
 import { Kbd } from "@/registry/orza/ui/kbd"
 import {
   Compass,
@@ -21,13 +22,15 @@ export type CompassEntry = { slug: string; name: string; tags: string[]; signatu
 export type CompassFamily = { slug: string; heading: string; name: string; entries: CompassEntry[] }
 
 /** The site's ⌘K palette: pages, then every component grouped by family. */
-export function SiteCompass({ families }: { families: CompassFamily[] }) {
+export function SiteCompass({ families, triggerClassName }: { families: CompassFamily[]; triggerClassName?: string }) {
   const router = useRouter()
 
   return (
     <Compass>
       {/* Icon only under sm: the shortcut hides and the label stays for screen readers. */}
-      <CompassTrigger className="max-sm:w-9 max-sm:justify-center max-sm:px-0 max-sm:[&>kbd]:hidden max-sm:[&>span]:sr-only">
+      <CompassTrigger
+        className={cn("max-sm:w-9 max-sm:justify-center max-sm:px-0 max-sm:[&>kbd]:hidden max-sm:[&>span]:sr-only", triggerClassName)}
+      >
         Search components
       </CompassTrigger>
       <CompassContent label="Search orza">

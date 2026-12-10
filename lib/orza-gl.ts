@@ -17,6 +17,8 @@ import { isPaused, usePrefersReducedMotion } from "@/lib/orza-motion"
  *   u_ink         the primary token as RGB
  *   u_dark        1 in the dark theme, else 0
  *   u_colors      the `colors` option as RGB, with u_colorCount
+ *   u_texture     the `texture` option's picture, the size of the canvas
+ *   u_textureAge  seconds since that picture last changed, to bring it in
  * and two helpers: palette(x) mixes through u_colors, grain(p) is film noise.
  *
  * It renders only while the canvas is on screen, the tab is visible and no
@@ -54,6 +56,8 @@ uniform vec3 u_ink;
 uniform float u_dark;
 uniform vec3 u_colors[${MAX_COLORS}];
 uniform float u_colorCount;
+uniform sampler2D u_texture;
+uniform float u_textureAge;
 
 // Mixes through u_colors as x goes from 0 to 1. WebGL1 cannot index uniforms
 // with a variable, hence the constant loop.
@@ -128,6 +132,13 @@ export function releaseContext(canvas: HTMLCanvasElement, gl: WebGLRenderingCont
   )
 }
 
+export type ShaderTexture = {
+  /** Names the picture. A new key draws it again and restarts u_textureAge. */
+  key: string
+  /** Draws the picture, in CSS pixels, on a clear canvas the size of the shader. Also runs after a resize. */
+  draw: (context: CanvasRenderingContext2D) => void
+}
+
 type ShaderOptions = {
   /** Your own uniforms: an object, or a function called on every frame. */
   uniforms?: Uniforms | (() => Uniforms)
@@ -135,6 +146,8 @@ type ShaderOptions = {
   colors?: readonly string[]
   /** Multiplies time. Changes ease in, so the picture never jumps. */
   speed?: number
+  /** A picture for u_texture, drawn with the 2D canvas, such as text to print on a surface. */
+  texture?: ShaderTexture
   /** Device pixel ratio cap. */
   maxPixelRatio?: number
   /** Total pixel cap, so a full-width canvas on a large screen stays cheap. */
@@ -150,7 +163,7 @@ type ShaderOptions = {
 export function useShader(
   canvasRef: RefObject<HTMLCanvasElement | null>,
   fragment: string,
-  { uniforms, colors, speed = 1, maxPixelRatio = 1.5, maxPixels = 1_800_000, hoverTarget }: ShaderOptions = {}
+  { uniforms, colors, speed = 1, texture, maxPixelRatio = 1.5, maxPixels = 1_800_000, hoverTarget }: ShaderOptions = {}
 ) {
   const [running, setRunning] = useState(false)
   // Bumped when the browser hands back a context it had taken away.
@@ -159,10 +172,10 @@ export function useShader(
   const palette = colors?.join("|") ?? ""
 
   // The latest options, read by the running loop without restarting WebGL.
-  const latest = useRef({ uniforms, palette, speed })
+  const latest = useRef({ uniforms, palette, speed, texture })
   const repaint = useRef<(() => void) | null>(null)
   useEffect(() => {
-    latest.current = { uniforms, palette, speed }
+    latest.current = { uniforms, palette, speed, texture }
     repaint.current?.()
   })
 
@@ -264,6 +277,35 @@ export function useShader(
     })
     themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] })
 
+    // The picture: drawn on a 2D canvas of the shader's size, then handed to
+    // the GPU. Only when its key or the size changes, never per frame.
+    const picture = document.createElement("canvas")
+    let pictured: string | undefined
+    let pictureAge = 0
+    const readTexture = () => {
+      const { texture } = latest.current
+      const changed = texture?.key !== pictured
+      if (!texture || (!changed && picture.width === canvas.width && picture.height === canvas.height)) return
+      if (pictured === undefined) {
+        gl.bindTexture(gl.TEXTURE_2D, gl.createTexture())
+        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true)
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR)
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR)
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE)
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
+      }
+      picture.width = canvas.width
+      picture.height = canvas.height
+      const context = picture.getContext("2d")
+      if (!context) return
+      const ratio = canvas.width / Math.max(1, canvas.clientWidth)
+      context.scale(ratio, ratio)
+      texture.draw(context)
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, picture)
+      if (changed) pictureAge = 0
+      pictured = texture.key
+    }
+
     // Size in device pixels, capped so big canvases stay cheap.
     let quality = 1
     const resize = () => {
@@ -332,6 +374,9 @@ export function useShader(
     function draw() {
       const { uniforms: own } = latest.current
       if (latest.current.palette !== painted) readPalette(reduceMotion)
+      readTexture()
+      // A still frame shows the picture already in place.
+      set("u_textureAge", reduceMotion ? 1000 : pictureAge)
       set("u_time", clock)
       set("u_pointer", pointer)
       set("u_hover", hover)
@@ -348,6 +393,7 @@ export function useShader(
       watch(elapsed)
       pace += (latest.current.speed - pace) * Math.min(1, delta * 2.5)
       clock += delta * pace
+      pictureAge += delta
       hover += ((hovering ? 1 : 0) - hover) * Math.min(1, delta * 6)
       pointer[0] += (aim[0] - pointer[0]) * Math.min(1, delta * 12)
       pointer[1] += (aim[1] - pointer[1]) * Math.min(1, delta * 12)

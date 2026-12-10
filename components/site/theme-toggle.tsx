@@ -14,7 +14,7 @@ function subscribe(onChange: () => void) {
 
 const getTheme = () => (document.documentElement.classList.contains("dark") ? "dark" : "light")
 
-export function ThemeToggle() {
+export function ThemeToggle({ className }: { className?: string }) {
   const theme = useSyncExternalStore(subscribe, getTheme, () => "light")
   const next = theme === "light" ? "dark" : "light"
 
@@ -26,7 +26,7 @@ export function ThemeToggle() {
   }
 
   return (
-    <Button variant="ghost" size="icon-sm" onClick={toggle} aria-label={`Switch to ${next} theme`}>
+    <Button variant="ghost" size="icon-sm" className={className} onClick={toggle} aria-label={`Switch to ${next} theme`}>
       {theme === "light" ? <MoonIcon strokeWidth={1.5} /> : <SunIcon strokeWidth={1.5} />}
     </Button>
   )
