@@ -121,3 +121,15 @@ test("switch: thumb does not animate with reduced motion", async ({ page }) => {
     .evaluate((el) => getComputedStyle(el).transitionProperty)
   expect(property).toBe("none")
 })
+
+test("slider: keyboard moves it, and screen readers hear the formatted value", async ({ page }) => {
+  await gotoDemo(page, "slider", "default", "light")
+  const slider = page.getByRole("slider", { name: "Memory limit" })
+  await expect(slider).toHaveAttribute("aria-valuetext", "512 MB")
+  await page.keyboard.press("Tab")
+  await expect(slider).toBeFocused()
+  await page.keyboard.press("ArrowRight")
+  await expect(slider).toHaveAttribute("aria-valuetext", "640 MB")
+  await page.keyboard.press("End")
+  await expect(slider).toHaveAttribute("aria-valuetext", "2048 MB")
+})

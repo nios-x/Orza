@@ -1,7 +1,6 @@
 import Link from "next/link"
 
-import { BlockFrame } from "@/components/docs/block-frame"
-import { LazyDemo } from "@/components/demos/lazy"
+import { DemoStage } from "@/components/docs/demo-stage"
 import { TilePlayer } from "@/components/docs/tile-player"
 import { CopyPromptButton } from "@/components/docs/copy-prompt-button"
 import { CopyButton } from "@/components/site/copy-button"
@@ -27,17 +26,7 @@ export function PreviewTile({ doc }: { doc: ComponentDoc }) {
         "stage-grid flex h-70 items-center justify-center overflow-hidden rounded-xl shadow-hairline transition-shadow duration-150 group-hover:shadow-raised",
         block ? "items-stretch" : "p-6"
       )}
-      stage={
-        block ? (
-          <BlockFrame src={`/preview/${doc.slug}/${doc.demos[0].slug}`} title={`${doc.name} preview`} fit="crop" />
-        ) : doc.tile ? (
-          <div className="flex shrink-0 justify-center" style={{ width: doc.tile.width, scale: doc.tile.scale }}>
-            <LazyDemo component={doc.slug} demo={doc.demos[0].slug} />
-          </div>
-        ) : (
-          <LazyDemo component={doc.slug} demo={doc.demos[0].slug} />
-        )
-      }
+      stage={<DemoStage doc={{ slug: doc.slug, name: doc.name, kind: doc.kind, tile: doc.tile, demo: doc.demos[0].slug }} />}
     >
       <div className="flex items-start justify-between gap-4 px-1">
         <div className="flex min-w-0 flex-col gap-1">

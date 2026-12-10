@@ -69,8 +69,9 @@ export default function DocsPage() {
         <p className={prose}>
           orza is light by default. Add the <code className={inlineCode}>dark</code> class to{" "}
           <code className={inlineCode}>&lt;html&gt;</code>, or to any element, for the dark theme, as shadcn does. The
-          palette is monochrome: ink and paper, with colour only for status and in effects, through four{" "}
-          <code className={inlineCode}>iris</code> tokens. Colours, type, radius, shadows and easing are CSS variables, so
+          palette is monochrome: ink and paper, with colour only for status, the shader backdrops (<code className={inlineCode}>silk</code> and{" "}
+          <code className={inlineCode}>aurora</code> tokens) and small live signals (
+          <code className={inlineCode}>iris</code> tokens). Colours, type, radius, shadows and easing are CSS variables, so
           you can retune orza in one place.
         </p>
         <p className={prose}>

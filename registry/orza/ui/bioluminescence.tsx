@@ -1,12 +1,12 @@
 "use client"
 
-import { useMemo, useRef, type ComponentProps } from "react"
+import { useRef, type ComponentProps } from "react"
 
-import { useShader } from "@/lib/orza-gl"
+import { useBackdropTarget, useShader } from "@/lib/orza-gl"
 import { cn } from "@/lib/orza-utils"
 
 /**
- * Light moving under water: soft blobs of the four iris colours drift on a
+ * Light moving under water: soft blobs of the aurora colours drift on a
  * slow warped field, with caustic veins where they meet. On paper it is a
  * pastel wash; on ink it glows. The pointer pulls the light gently towards
  * it. A few sines and one exp per blob: cheap enough for a full-width hero.
@@ -31,7 +31,7 @@ void main() {
   float b3 = blob(w, vec2(0.6 + 0.2 * sin(t * 1.2 + 2.0), 0.1 + 0.25 * cos(t * 0.8)) + pull * 0.8, 0.5);
   float b4 = blob(w, vec2(-0.1 + 0.4 * sin(t * 0.7 + 4.0), 0.45 + 0.1 * sin(t * 1.5)) + pull * 0.4, 0.45);
 
-  vec3 light = u_iris1 * b1 + u_iris2 * b2 + u_iris3 * b3 + u_iris4 * b4;
+  vec3 light = u_colors[0] * b1 + u_colors[1] * b2 + u_colors[2] * b3 + u_colors[1] * b4;
   float energy = b1 + b2 + b3 + b4;
 
   // Caustic veins where the field folds.
@@ -51,28 +51,26 @@ void main() {
 }
 `
 
+const waterColors = ["--aurora-3", "--aurora-4", "--aurora-2"]
+
 /**
- * Current's shader backdrop: slow light under water in the iris colours.
+ * Current's shader backdrop: slow light under water in the aurora colours.
  * Place it inside a relative container; it fills it and sits behind the
  * content. Decorative only (aria-hidden). Pauses off screen; with reduced
  * motion, or without WebGL, it is a still gradient.
  */
-export function Bioluminescence({ className, ...props }: ComponentProps<"div">) {
+export function Bioluminescence({
+  colors = waterColors,
+  className,
+  ...props
+}: ComponentProps<"div"> & {
+  /** Three colours of light: CSS colours or token names. */
+  colors?: readonly string[]
+}) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const wrapRef = useRef<HTMLDivElement>(null)
-  // The backdrop ignores the pointer, so it listens on the nearest ancestor
-  // that receives pointer events (the section it decorates).
-  const containerRef = useMemo(
-    () => ({
-      get current() {
-        let element = wrapRef.current?.parentElement ?? null
-        while (element && getComputedStyle(element).pointerEvents === "none") element = element.parentElement
-        return element
-      },
-    }),
-    []
-  )
-  const running = useShader(canvasRef, water, { maxPixelRatio: 1, hoverTarget: containerRef })
+  const hoverTarget = useBackdropTarget(wrapRef)
+  const running = useShader(canvasRef, water, { colors, maxPixelRatio: 1, hoverTarget })
 
   return (
     <div
@@ -84,7 +82,7 @@ export function Bioluminescence({ className, ...props }: ComponentProps<"div">) 
       {...props}
     >
       {/* Still light for no WebGL and reduced motion. */}
-      <div className="absolute inset-0 bg-[radial-gradient(40%_50%_at_25%_45%,color-mix(in_oklab,var(--iris-1)_22%,transparent),transparent),radial-gradient(40%_50%_at_55%_60%,color-mix(in_oklab,var(--iris-2)_20%,transparent),transparent),radial-gradient(35%_45%_at_80%_45%,color-mix(in_oklab,var(--iris-3)_18%,transparent),transparent)] transition-opacity duration-500 group-data-running/bio:opacity-0" />
+      <div className="absolute inset-0 bg-[radial-gradient(40%_50%_at_25%_45%,color-mix(in_oklab,var(--aurora-3)_22%,transparent),transparent),radial-gradient(40%_50%_at_55%_60%,color-mix(in_oklab,var(--aurora-4)_30%,transparent),transparent),radial-gradient(35%_45%_at_80%_45%,color-mix(in_oklab,var(--aurora-2)_14%,transparent),transparent)] transition-opacity duration-500 group-data-running/bio:opacity-0" />
       <canvas
         ref={canvasRef}
         className="absolute inset-0 size-full opacity-0 transition-opacity duration-700 group-data-running/bio:opacity-100"

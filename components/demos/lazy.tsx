@@ -4,6 +4,9 @@ import dynamic from "next/dynamic"
 import type { ComponentType } from "react"
 
 const lazyDemos: Record<string, Record<string, ComponentType>> = {
+  "aurora": {
+    "default": dynamic(() => import("./aurora/default"), { loading: () => null }),
+  },
   "badge": {
     "status": dynamic(() => import("./badge/status"), { loading: () => null }),
     "variants": dynamic(() => import("./badge/variants"), { loading: () => null }),
@@ -119,8 +122,16 @@ const lazyDemos: Record<string, Record<string, ComponentType>> = {
   "sidebar": {
     "default": dynamic(() => import("./sidebar/default"), { loading: () => null }),
   },
+  "silk": {
+    "default": dynamic(() => import("./silk/default"), { loading: () => null }),
+  },
   "skeleton": {
     "default": dynamic(() => import("./skeleton/default"), { loading: () => null }),
+  },
+  "slider": {
+    "default": dynamic(() => import("./slider/default"), { loading: () => null }),
+    "range": dynamic(() => import("./slider/range"), { loading: () => null }),
+    "states": dynamic(() => import("./slider/states"), { loading: () => null }),
   },
   "sonar-button": {
     "default": dynamic(() => import("./sonar-button/default"), { loading: () => null }),

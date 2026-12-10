@@ -75,15 +75,3 @@ test("gallery: a block tile pauses its frame until hovered", async ({ page }) =>
   await page.mouse.move(0, 0)
   await expect(html).toHaveAttribute("data-orza-paused", "")
 })
-
-test("homepage: built from orza blocks, one h1, every family mapped", async ({ page }) => {
-  await page.goto("/")
-  await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1)
-  await expect(page.locator("[data-slot=horizon-hero]")).toBeVisible()
-  const library = page.getByRole("region", { name: "Build with orza." })
-  await expect(library.locator('a[href^="/components#family-"]')).toHaveCount(6)
-  await expect(page.getByRole("region", { name: "Why orza?" })).toBeVisible()
-  await expect(page.locator("[data-slot=bioluminescence]")).toHaveCount(1)
-  await expect(page.getByRole("navigation", { name: "Footer" })).toBeVisible()
-  await expect(page.getByText("npx shadcn@latest add @orza/horizon-hero")).toBeVisible()
-})

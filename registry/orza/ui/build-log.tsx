@@ -174,7 +174,7 @@ const Line = memo(function Line({ number, line }: { number: number; line: string
       <span aria-hidden className="pr-4 text-right text-tertiary select-none tabular-nums">
         {number}
       </span>
-      <span className="pr-4 break-all whitespace-pre-wrap">
+      <span className="min-w-0 pr-4 [overflow-wrap:anywhere] whitespace-pre-wrap">
         {parseAnsi(line).map((segment, index) => (
           <span key={index} className={segment.className}>
             {segment.text}

@@ -3,7 +3,7 @@ import type { ComponentProps } from "react"
 import { cn } from "@/lib/orza-utils"
 
 const tones = {
-  // Live is the one iridescent status: something is happening now.
+  // Live is the one ember status: something is happening now.
   live: "bg-iris",
   success: "bg-success",
   warning: "bg-warning",

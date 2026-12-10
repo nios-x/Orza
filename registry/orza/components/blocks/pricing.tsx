@@ -52,7 +52,7 @@ const sample: Plan[] = [
  * the page's Flare action; the others stay secondary.
  */
 export function Pricing({
-  eyebrow = "03 / Pricing",
+  eyebrow,
   title = "Pay for what you ship",
   description = "Start free. Upgrade when the project does.",
   plans = sample,

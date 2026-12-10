@@ -27,7 +27,7 @@ void main() {
   vec3 col = mix(vec3(0.11, 0.11, 0.13), vec3(0.98, 0.98, 1.0), pow(metal, 1.25));
   col += smoothstep(0.9, 1.0, m) * sky * 0.35;
 
-  // Iridescent dispersion where the bands turn, stronger on hover.
+  // Colour where the bands turn, stronger on hover.
   float edge = smoothstep(0.35, 0.5, m) * (1.0 - smoothstep(0.5, 0.65, m));
   vec3 iris = mix(mix(u_iris1, u_iris2, 0.5 + 0.5 * sin(t + p.x * 3.0)), u_iris3, 0.5 + 0.5 * cos(t * 0.7 + p.y * 4.0));
   col = mix(col, iris, edge * (0.35 + 0.45 * u_hover));
@@ -45,7 +45,7 @@ const sizes = {
 /**
  * Hull's liquid-metal button: a ring of flowing chrome around an ink or
  * paper body. The chrome is a WebGL shader that runs only while the button is
- * on screen; it speeds up and turns iridescent on hover and focus. Without
+ * on screen; it speeds up and catches colour on hover and focus. Without
  * WebGL, and with reduced motion, the ring is a still metal gradient.
  */
 export function QuicksilverButton({

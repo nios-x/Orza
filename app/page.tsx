@@ -1,35 +1,73 @@
-import { ArrowRightIcon, SparklesIcon } from "lucide-react"
 import Link from "next/link"
+import type { ReactNode } from "react"
 
-import { PreviewTile } from "@/components/docs/preview-tile"
-import { CommandBox } from "@/components/site/home/command-box"
-import { LibraryMap } from "@/components/site/home/library-map"
-import { WhyOrza } from "@/components/site/home/why-orza"
+import { HeroStage } from "@/components/site/home/hero-stage"
+import { LibraryIndex } from "@/components/site/home/library-index"
+import { Checks, OwnTheCode } from "@/components/site/home/own-the-code"
+import { ShaderTuner } from "@/components/site/home/shader-tuner"
+import { Wordmark } from "@/components/site/home/wordmark"
 import { SiteHeader } from "@/components/site/site-header"
-import { componentDocs, getComponentDoc } from "@/lib/docs/components"
+import { componentDocs, docsByFamily } from "@/lib/docs/components"
+import { installCommand } from "@/lib/docs/prompt"
 import { site } from "@/lib/docs/site"
-import type { ComponentDoc } from "@/lib/docs/types"
+import { cn } from "@/lib/orza-utils"
 import { CTA } from "@/registry/orza/components/blocks/cta"
-import { DeckHeader, DeckSection } from "@/registry/orza/components/blocks/deck-section"
 import { Footer } from "@/registry/orza/components/blocks/footer"
-import {
-  HorizonHero,
-  HorizonHeroActions,
-  HorizonHeroDescription,
-  HorizonHeroTitle,
-} from "@/registry/orza/components/blocks/horizon-hero"
-import { Bioluminescence } from "@/registry/orza/ui/bioluminescence"
 import { Button } from "@/registry/orza/ui/button"
-import { QuicksilverButton } from "@/registry/orza/ui/quicksilver-button"
-import { TideText } from "@/registry/orza/ui/tide-text"
 
-// The homepage is built only from orza: the Navbar and Compass in the header,
-// then Deck blocks, shader components and orza parts all the way down.
+// The homepage is the library at work: every control, effect and block on it
+// is the component you would install.
 
-/** Effects worth hovering: the shaders first, then the signatures. */
-const tiles = ["quicksilver-button", "ripple-text", "bioluminescence", "compass", "build-log", "wake-trail"]
-  .map((slug) => getComponentDoc(slug))
-  .filter((doc): doc is ComponentDoc => Boolean(doc))
+/** What the index sends to the browser: names and one demo each, not the docs. */
+const indexFamilies = docsByFamily().map(({ family, docs }) => ({
+  slug: family.slug,
+  name: family.name,
+  summary: family.summary,
+  entries: docs.map((doc) => ({
+    slug: doc.slug,
+    name: doc.name,
+    kind: doc.kind,
+    tile: doc.tile,
+    demo: doc.demos[0].slug,
+    description: doc.description,
+    command: installCommand(doc),
+  })),
+}))
+
+/** A section on the same container as Navbar. Split puts the heading beside the content. */
+function Section({
+  id,
+  title,
+  lead,
+  split = false,
+  children,
+}: {
+  id: string
+  title: string
+  lead: string
+  split?: boolean
+  children: ReactNode
+}) {
+  return (
+    <section aria-labelledby={id} className="pt-20 sm:pt-32">
+      <div
+        className={cn(
+          "mx-auto grid max-w-page gap-10 px-4 sm:px-6",
+          split ? "lg:grid-cols-[300px_minmax(0,1fr)] lg:gap-16" : "sm:gap-14"
+        )}
+      >
+        <div className="flex flex-col gap-4">
+          <h2 id={id} className={cn("max-w-3xl text-headline-md text-balance text-primary sm:text-headline-lg", !split && "lg:text-display-lg")}>
+            {title}
+          </h2>
+          <p className="max-w-[58ch] text-body-lg text-secondary">{lead}</p>
+        </div>
+        {/* min-w-0: wide content scrolls inside its own box. */}
+        <div className="min-w-0">{children}</div>
+      </div>
+    </section>
+  )
+}
 
 export default function Home() {
   return (
@@ -37,78 +75,83 @@ export default function Home() {
       <SiteHeader />
 
       <main>
-        <HorizonHero backdrop={<Bioluminescence className="opacity-80 [.dark_&]:opacity-55" />}>
-          <Link
-            href="/components/quicksilver-button"
-            className="inline-flex items-center gap-2 rounded-full bg-surface-overlay py-1 pr-3 pl-1 text-label-sm text-secondary shadow-[0_0_0_1px_var(--border),0_1px_2px_var(--shadow-ambient)] transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-flare"
-          >
-            <span className="rounded-full bg-flare px-2 py-0.5 text-on-flare">New</span>
-            Shader components
-            <ArrowRightIcon aria-hidden className="size-3.5" strokeWidth={1.5} />
-          </Link>
-          <HorizonHeroTitle>
-            Components that steer into the{" "}
-            <TideText words={["current", "tide", "wind"]} className="font-serif font-normal text-iris italic pr-[0.08em]" />
-          </HorizonHeroTitle>
-          <HorizonHeroDescription className="font-mono text-mono-md">
-            Monochrome, motion-first React components, shader effects and landing-page blocks for Rwaft. Install with the
-            shadcn CLI; the code is yours.
-          </HorizonHeroDescription>
-          <HorizonHeroActions>
-            <QuicksilverButton href="/components" size="lg" icon={<SparklesIcon aria-hidden strokeWidth={1.5} />}>
-              Browse components
-            </QuicksilverButton>
-            <Button variant="ghost" size="lg" asChild>
-              <Link href="/docs">
-                Read the docs
-                <ArrowRightIcon aria-hidden strokeWidth={1.5} />
-              </Link>
-            </Button>
-          </HorizonHeroActions>
-          <CommandBox command="npx shadcn@latest add @orza/quicksilver-button" className="mt-2 w-full max-w-lg" />
-        </HorizonHero>
-
-        <LibraryMap />
-
-        <WhyOrza />
-
-        <DeckSection aria-labelledby="signatures-title">
-          <DeckHeader
-            eyebrow="Signatures"
-            title={<span id="signatures-title">Hover to play</span>}
-            description="Every tile is the real component, loaded when it scrolls into view. Copy prompt hands it to your coding agent."
-          />
-          <div className="mt-12 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-            {tiles.map((doc) => (
-              <PreviewTile key={doc.slug} doc={doc} />
-            ))}
-          </div>
-        </DeckSection>
-
-        <CTA
-          eyebrow="Install"
-          title={
-            <>
-              Add it, then <em className="font-serif font-normal">own</em> it.
-            </>
-          }
-          description={`${componentDocs.length} components and blocks. Add the @orza registry to components.json once, then install anything by name.`}
-          command="npx shadcn@latest add @orza/horizon-hero"
-          actions={
-            <>
+        <div className="mx-auto grid max-w-page gap-x-16 gap-y-6 px-4 pt-14 pb-12 sm:px-6 sm:pt-20 sm:pb-16 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-end">
+          <h1 className="text-headline-lg text-balance text-primary sm:text-display-lg lg:text-display-xl">
+            React components with the motion worked out
+          </h1>
+          <div className="flex flex-col gap-6 lg:pb-2">
+            <p className="max-w-[52ch] text-body-lg text-secondary">
+              {componentDocs.length} pieces for Tailwind CSS, from buttons to shader backdrops and whole page sections. Add
+              them with the shadcn CLI, and the source is yours to change.
+            </p>
+            <div className="flex flex-wrap gap-3">
               <Button size="lg" asChild>
-                <Link href="/docs#installation">Set up the registry</Link>
+                <Link href="/components">Browse components</Link>
               </Button>
-              <Button variant="ghost" size="lg" asChild>
-                <a href={site.github}>View on GitHub</a>
+              <Button size="lg" variant="secondary" asChild>
+                <Link href="/docs">Read the docs</Link>
               </Button>
-            </>
-          }
-        />
+            </div>
+          </div>
+        </div>
+
+        <HeroStage />
+
+        <Section
+          id="library-title"
+          title={`${componentDocs.length} pieces, and each installs on its own`}
+          lead="Six families, from buttons and inputs to whole landing pages and deploy screens. Every name opens its demo, props and code."
+        >
+          <LibraryIndex families={indexFamilies} initial="pricing" />
+        </Section>
+
+        <Section
+          id="tuner-title"
+          title="Tune the effect, then copy the code"
+          lead="The shaders are components with props, not video files. They stop drawing when they leave the screen and hold still for anyone who prefers reduced motion."
+        >
+          <ShaderTuner />
+        </Section>
+
+        <Section
+          id="own-title"
+          title="It lands in your repo as a file"
+          lead="There is no orza package to update or work around. You get readable TypeScript, built on Radix UI and Motion, and you change what you like."
+        >
+          <OwnTheCode />
+        </Section>
+
+        <Section
+          id="checks-title"
+          split
+          title="Tested on every change"
+          lead="CI runs these on every pull request. The tests are in the repo, so you can check."
+        >
+          <Checks />
+        </Section>
+
+        <div className="pt-20 sm:pt-32">
+          <CTA
+            title="Start with one component"
+            description="Add the @orza registry to components.json once, then install anything by name."
+            command="npx shadcn@latest add @orza/silk"
+            actions={
+              <>
+                <Button size="lg" asChild>
+                  <Link href="/docs#installation">Set up the registry</Link>
+                </Button>
+                <Button size="lg" variant="secondary" asChild>
+                  <a href={site.github}>View on GitHub</a>
+                </Button>
+              </>
+            }
+          />
+        </div>
       </main>
 
       <Footer
-        status="Registry online"
+        tagline="Italian: to turn a boat toward the wind."
+        status={null}
         note={`MIT licensed. Built by ${site.author}.`}
         columns={[
           {
@@ -116,7 +159,6 @@ export default function Home() {
             links: [
               { label: "Components", href: "/components" },
               { label: "Blocks", href: "/components#family-deck" },
-              { label: "Docs", href: "/docs" },
               { label: "Changelog", href: `${site.github}/blob/main/CHANGELOG.md` },
             ],
           },
@@ -137,6 +179,7 @@ export default function Home() {
           },
         ]}
       />
+      <Wordmark />
     </>
   )
 }

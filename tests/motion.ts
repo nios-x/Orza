@@ -44,6 +44,8 @@ export const effects: { slug: string; demo: string; drive: Driver }[] = [
   { slug: "quicksilver-button", demo: "default", drive: sweep },
   { slug: "ripple-text", demo: "default", drive: sweep },
   { slug: "bioluminescence", demo: "default", drive: wait },
+  { slug: "silk", demo: "default", drive: sweep },
+  { slug: "aurora", demo: "default", drive: wait },
 ]
 
 /** Starts recording frame times and every inline style property that changes. */

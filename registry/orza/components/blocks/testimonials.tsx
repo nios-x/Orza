@@ -44,7 +44,7 @@ function Card({ quote, name, role }: Testimonial) {
  * placeholders: use real ones from real people.
  */
 export function Testimonials({
-  eyebrow = "04 / Testimonials",
+  eyebrow,
   title = "Teams that stopped thinking about deploys",
   testimonials = sample,
 }: {
@@ -58,7 +58,7 @@ export function Testimonials({
   const rotated = [...testimonials.slice(half), ...testimonials.slice(0, half)]
   return (
     <DeckSection className="px-0 sm:px-0">
-      <DeckHeader eyebrow={eyebrow} title={title} className="px-4 sm:px-12" />
+      <DeckHeader eyebrow={eyebrow} title={title} className="px-4 sm:px-6" />
       <div className="mt-12 flex flex-col gap-4">
         <Marquee aria-label="Testimonials" gap="1rem">
           {testimonials.map((item) => (
