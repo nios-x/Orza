@@ -1,73 +1,30 @@
+import { ArrowRightIcon } from "lucide-react"
 import Link from "next/link"
-import type { ReactNode } from "react"
 
-import { HeroStage } from "@/components/site/home/hero-stage"
-import { LibraryIndex } from "@/components/site/home/library-index"
-import { Checks, OwnTheCode } from "@/components/site/home/own-the-code"
+import { CommandHero } from "@/components/site/home/command-hero"
+import { NameIndex } from "@/components/site/home/name-index"
+import { Setup } from "@/components/site/home/setup"
 import { ShaderTuner } from "@/components/site/home/shader-tuner"
 import { Wordmark } from "@/components/site/home/wordmark"
 import { SiteHeader } from "@/components/site/site-header"
-import { componentDocs, docsByFamily } from "@/lib/docs/components"
-import { installCommand } from "@/lib/docs/prompt"
+import { componentDocs } from "@/lib/docs/components"
 import { site } from "@/lib/docs/site"
-import { cn } from "@/lib/orza-utils"
-import { CTA } from "@/registry/orza/components/blocks/cta"
 import { Footer } from "@/registry/orza/components/blocks/footer"
-import { Button } from "@/registry/orza/ui/button"
 
-// The homepage is the library at work: every control, effect and block on it
-// is the component you would install.
+// The homepage is the install command. The hero runs it through every
+// component, the index lists them, the tuner opens up the shaders, and the
+// setup is the one step the command needs first.
 
-/** What the index sends to the browser: names and one demo each, not the docs. */
-const indexFamilies = docsByFamily().map(({ family, docs }) => ({
-  slug: family.slug,
-  name: family.name,
-  summary: family.summary,
-  entries: docs.map((doc) => ({
-    slug: doc.slug,
-    name: doc.name,
-    kind: doc.kind,
-    tile: doc.tile,
-    demo: doc.demos[0].slug,
-    description: doc.description,
-    command: installCommand(doc),
-  })),
+/** What the hero sends to the browser: names and one demo each, not the docs. */
+const heroEntries = componentDocs.map((doc) => ({
+  slug: doc.slug,
+  name: doc.name,
+  registry: doc.registry,
+  family: doc.family,
+  kind: doc.kind,
+  tile: doc.tile,
+  demo: doc.demos[0].slug,
 }))
-
-/** A section on the same container as Navbar. Split puts the heading beside the content. */
-function Section({
-  id,
-  title,
-  lead,
-  split = false,
-  children,
-}: {
-  id: string
-  title: string
-  lead: string
-  split?: boolean
-  children: ReactNode
-}) {
-  return (
-    <section aria-labelledby={id} className="pt-20 sm:pt-32">
-      <div
-        className={cn(
-          "mx-auto grid max-w-page gap-10 px-4 sm:px-6",
-          split ? "lg:grid-cols-[300px_minmax(0,1fr)] lg:gap-16" : "sm:gap-14"
-        )}
-      >
-        <div className="flex flex-col gap-4">
-          <h2 id={id} className={cn("max-w-3xl text-headline-md text-balance text-primary sm:text-headline-lg", !split && "lg:text-display-lg")}>
-            {title}
-          </h2>
-          <p className="max-w-[58ch] text-body-lg text-secondary">{lead}</p>
-        </div>
-        {/* min-w-0: wide content scrolls inside its own box. */}
-        <div className="min-w-0">{children}</div>
-      </div>
-    </section>
-  )
-}
 
 export default function Home() {
   return (
@@ -75,78 +32,35 @@ export default function Home() {
       <SiteHeader />
 
       <main>
-        <div className="mx-auto grid max-w-page gap-x-16 gap-y-6 px-4 pt-14 pb-12 sm:px-6 sm:pt-20 sm:pb-16 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-end">
-          <h1 className="text-headline-lg text-balance text-primary sm:text-display-lg lg:text-display-xl">
-            React components with the motion worked out
-          </h1>
-          <div className="flex flex-col gap-6 lg:pb-2">
-            <p className="max-w-[52ch] text-body-lg text-secondary">
-              {componentDocs.length} pieces for Tailwind CSS, from buttons to shader backdrops and whole page sections. Add
-              them with the shadcn CLI, and the source is yours to change.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Button size="lg" asChild>
-                <Link href="/components">Browse components</Link>
-              </Button>
-              <Button size="lg" variant="secondary" asChild>
-                <Link href="/docs">Read the docs</Link>
-              </Button>
-            </div>
+        <CommandHero
+          entries={heroEntries}
+          title="React components with the motion worked out"
+          lead={`${componentDocs.length} pieces for Tailwind CSS, from buttons to shader backdrops. One command puts the source in your repo.`}
+        />
+
+        <section aria-labelledby="index-title" className="mx-auto max-w-page px-4 pt-20 sm:px-6 sm:pt-32">
+          <div className="mb-10 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-3 sm:mb-14">
+            <h2 id="index-title" className="text-headline-md text-primary sm:text-headline-lg">
+              All {componentDocs.length}, by name
+            </h2>
+            <Link
+              href="/components"
+              className="inline-flex items-center gap-1.5 rounded-sm text-label-md text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-flare"
+            >
+              See them all running
+              <ArrowRightIcon aria-hidden className="size-4" strokeWidth={1.5} />
+            </Link>
           </div>
+          <NameIndex />
+        </section>
+
+        <div className="pt-24 sm:pt-32">
+          <ShaderTuner id="tuner-title" title="Tune the shader, then copy the code" />
         </div>
 
-        <HeroStage />
-
-        <Section
-          id="library-title"
-          title={`${componentDocs.length} pieces, and each installs on its own`}
-          lead="Six families, from buttons and inputs to whole landing pages and deploy screens. Every name opens its demo, props and code."
-        >
-          <LibraryIndex families={indexFamilies} initial="pricing" />
-        </Section>
-
-        <Section
-          id="tuner-title"
-          title="Tune the effect, then copy the code"
-          lead="The shaders are components with props, not video files. They stop drawing when they leave the screen and hold still for anyone who prefers reduced motion."
-        >
-          <ShaderTuner />
-        </Section>
-
-        <Section
-          id="own-title"
-          title="It lands in your repo as a file"
-          lead="There is no orza package to update or work around. You get readable TypeScript, built on Radix UI and Motion, and you change what you like."
-        >
-          <OwnTheCode />
-        </Section>
-
-        <Section
-          id="checks-title"
-          split
-          title="Tested on every change"
-          lead="CI runs these on every pull request. The tests are in the repo, so you can check."
-        >
-          <Checks />
-        </Section>
-
-        <div className="pt-20 sm:pt-32">
-          <CTA
-            title="Start with one component"
-            description="Add the @orza registry to components.json once, then install anything by name."
-            command="npx shadcn@latest add @orza/silk"
-            actions={
-              <>
-                <Button size="lg" asChild>
-                  <Link href="/docs#installation">Set up the registry</Link>
-                </Button>
-                <Button size="lg" variant="secondary" asChild>
-                  <a href={site.github}>View on GitHub</a>
-                </Button>
-              </>
-            }
-          />
-        </div>
+        <section aria-labelledby="setup-title" className="mx-auto max-w-page px-4 pt-24 pb-24 sm:px-6 sm:pt-32 sm:pb-32">
+          <Setup />
+        </section>
       </main>
 
       <Footer

@@ -11,7 +11,8 @@ All notable changes to orza. Versions follow [semantic versioning](https://semve
 
 ### Changed
 
-- A new homepage. The hero is the library at work: press Deploy and the form, build log, status, progress bar, toast and the silk behind them all respond. Below it, an index of every component with a live preview, and a tuner that writes the Aurora code you see.
+- A new homepage, built around the install command. Its last word is a wheel of all 44 components: click a name, use the arrow keys or type one, and it comes up live on the shader above. Below it, an index with a copy button for every command, a tuner that writes the Aurora or Silk code you see, and the one-time registry setup.
+- Shader components mix in a new `colors` palette over about a second, as they already did with `speed`. With reduced motion it changes at once.
 - Headings are set in Geist, not Michroma. The type tokens carry the weight and tracking, so `font-display` no longer needs `font-normal`.
 - The `iris` tokens are now an ember, orange to pale gold, in place of blue, violet and pink. New `silk` and `aurora` tokens hold the shader palettes.
 - Deck blocks lose the dashed guides, crosshairs and numbered eyebrows, and line up with Navbar. `eyebrow` is optional. Footer takes `status={null}`.

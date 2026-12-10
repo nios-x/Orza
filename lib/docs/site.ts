@@ -10,3 +10,10 @@ export const site = {
 export function sourceHref(path: string) {
   return `${site.github}/blob/main/${path}`
 }
+
+/** What a project's components.json needs before `add @orza/...` works. */
+export const registryConfig = `{
+  "registries": {
+    "@orza": "${site.url}/r/{name}.json"
+  }
+}`
