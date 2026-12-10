@@ -42,7 +42,7 @@ test("bioluminescence: decorative, and runs behind its content", async ({ page }
   await expect(page.getByText("Light under water")).toBeVisible()
 })
 
-for (const slug of ["silk", "aurora"]) {
+for (const slug of ["silk", "aurora", "sail"]) {
   test(`${slug}: decorative, draws, and comes back after the context is lost`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "no-preference" })
     await gotoDemo(page, slug, "default", "light")

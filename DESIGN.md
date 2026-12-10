@@ -1,7 +1,7 @@
 ---
 version: alpha
 name: Orza
-description: "Orza is the component library of the Rwaft platform, served at orza.rwaft.live. Light-first and monochrome: ink on paper, one shader backdrop of molten silk for colour, and motion that has a purpose. Draws on Vercel Geist, 21st.dev and Framer."
+description: "Orza is the component library of the Rwaft platform, served at orza.rwaft.live. Light-first and monochrome: ink on paper, one shader backdrop for colour, and motion that has a purpose. Draws on Vercel Geist, 21st.dev and Framer."
 colors:
   background: "#FFFFFF"
   surface: "#FAFAFA"
@@ -29,6 +29,8 @@ colors:
   aurora-2: "#0B7A24"
   aurora-3: "#00A6FF"
   aurora-4: "#C8F6FF"
+  sail: "#FF5417"
+  on-sail: "#0E0A08"
   info: "#0063D1"
   success: "#007339"
   warning: "#A35200"
@@ -303,11 +305,11 @@ components:
 
 ## Overview
 
-Orza is the UI kit of **Rwaft** and lives at `orza.rwaft.live`. It is light-first, monochrome and calm by default: ink on paper, with a full dark theme. Colour appears as status, as one **shader backdrop** per view (Silk or Aurora), and as a small **ember** on live signals that picks up the silk's orange and gold.
+Orza is the UI kit of **Rwaft** and lives at `orza.rwaft.live`. It is light-first, monochrome and calm by default: ink on paper, with a full dark theme. Colour appears as status, as one **shader backdrop** per view (Sail, Silk or Aurora), and as a small **ember** on live signals that picks up the silk's orange and gold.
 
 Every component is copy-paste React + Tailwind CSS v4 + Motion, shipped through a shadcn-compatible registry. You own the code once it lands in your repo.
 
-**The feel in one line:** white paper, one install command set large, and a sheet of molten silk that changes with it.
+**The feel in one line:** one install command printed on a sail, and real, working controls laid out under it.
 
 ### What we borrowed, and from whom
 
@@ -344,7 +346,7 @@ The palette is neutral ink and paper, plus status colours, an ember for live sig
 
 **Rule of one:** one flare action and one shader backdrop per view. If there are more, demote the extra actions to primary or secondary, and drop the extra backdrop.
 
-**On a backdrop:** text and controls sit on a sheet of the page (see Layout) or an opaque surface (`surface-overlay` with `shadow-overlay`), never straight on the shader. Its light and dark areas move, so no text colour is safe on it.
+**On a backdrop:** text and controls sit on an opaque surface (`surface-overlay` with `shadow-overlay`), never straight on the shader. Its light and dark areas move, so no text colour is safe on it. **Sail is the exception:** its shadows stop early on purpose, so `on-sail` ink keeps 4.5:1 on every fold.
 
 ## Typography
 
@@ -372,12 +374,19 @@ The palette is neutral ink and paper, plus status colours, an ember for live sig
 - **Container** max width 1200px with 24px sides inside it (16px under 640px). Navbar, sections, blocks and the footer all use it, so their edges line up down the page.
 - **12-column grid** with 24px gutters. Alignment shows the grid; don't draw it with dashed guides or crosshairs. Horizon Hero is the exception: its faint grid is the piece.
 - **Full-bleed bands:** a shader backdrop runs to both edges of the window with square corners, and its content sits in the container.
-- **Sheets:** what goes with a backdrop comes in on a sheet of `background`: square, no shadow or hairline, flush with the page below and with one side of the window, its inner edge on a column of the page. It reads as the page cut around the shader, not a card floating on it.
-- **The command** is the homepage's headline: `npx shadcn@latest add @orza/` in Geist Mono across the whole container, sized so the longest name just fits, with the name as a wheel you can click, arrow through or type into. What is in the slot is on the stage above it, and the silk is dyed for its family.
 - **Bento grids** for feature sections: cells span 4, 6 or 8 columns and share a 1px gap that shows the border colour, so the grid reads as one cut sheet.
 - **Component gallery:** 3 columns on desktop, 2 on tablet, 1 on mobile. Each item is a `preview-tile` with the component name, author and tags underneath.
 - **Breakpoints:** sm 640px, md 768px, lg 1024px, xl 1280px.
 - **Navbar** is 56px tall, sticky, with a backdrop blur of 12px over `background` at 70% opacity and a hairline underneath once the page scrolls.
+
+### The homepage
+
+The homepage has its own cloth. It re-sets orza's tokens on `.home` (app/globals.css), so the components on it follow, and everything else keeps ink on paper.
+
+- **The sail is the first screen.** The install command is the headline, and its last word, the component, is printed on the cloth as large as fits. Nothing sits on a card: nav, copy and buttons are ink on the sail.
+- **Panels, edge to edge.** Below it, real components at work in flat panels with square corners and no gaps, borders or shadows between them: pitch, sail, dacron, fog and ensign yellow. Each panel ends with its name and a Copy button. Wire them together: Deploy runs the log, the slider sets the wind.
+- **Type:** Archivo for lettering, wide (125%) and 800 for the print, 700 for headings. Geist stays for everything inside a component. Archivo is for this page only.
+- **Colours:** pitch `#0E0A08`, dacron `#F2F4F1`, fog `#D5DDD9`, ensign `#FFC21F`. In the dark theme dacron and pitch swap; the coloured panels stay as they are and always carry ink.
 
 ## Elevation & Depth
 
@@ -456,7 +465,7 @@ Components are organised into six families. Each family has one **signature piec
 | --- | --- | --- | --- |
 | 01 | **Hull** (primitives) | Button, Input, Select, Checkbox, Switch, Slider, Badge, Kbd, Tooltip, Quicksilver Button (liquid-chrome shader) | **Sonar Button**: a ring ripples out from the click point |
 | 02 | **Rigging** (layout & navigation) | Navbar, Dock, Sidebar, Tabs, Bento Grid | **Compass**: the `⌘K` command palette |
-| 03 | **Current** (motion & text) | Tide Text, Flip Text, Marquee, Reveal, Number Ticker, Ripple Text, Silk, Aurora and Bioluminescence (WebGL shaders) | **Wake Trail**: a fading trail behind the cursor |
+| 03 | **Current** (motion & text) | Tide Text, Flip Text, Marquee, Reveal, Number Ticker, Ripple Text, Silk, Aurora, Sail and Bioluminescence (WebGL shaders) | **Wake Trail**: a fading trail behind the cursor |
 | 04 | **Deck** (landing-page blocks) | Hero, Features, Pricing, Testimonials, CTA, Footer | **Horizon Hero**: grid lines plus slow light rays |
 | 05 | **Signal** (feedback) | Toast, Progress, Skeleton, Empty State | **Beacon**: a pulsing live-status dot |
 | 06 | **Logbook** (Rwaft-native) | Deploy Status, Build Log, Domain Card, Env Table | **Live Build Log**: a streaming terminal with auto-scroll |
@@ -498,7 +507,7 @@ npx shadcn@latest add @orza/sonar-button
 
 - Don't use pure black `#000` or pure white `#FFF` for large areas.
 - Don't put gradients on text or behind it. Colour is for shader backdrops and small live signals.
-- Don't set text or controls straight on a shader.
+- Don't set text or controls straight on a shader, except ink on Sail.
 - Don't make buttons into pills, and don't give full-width sections rounded corners.
 - Don't loop an animation forever unless it shows something live, such as Beacon, a marquee or a build in progress.
 - Don't put white text on a Flare fill.

@@ -1,45 +1,48 @@
-import fs from "node:fs"
-import path from "node:path"
-
-import { CodeBlock } from "@/components/docs/code-block"
-import { CommandBox } from "@/components/site/home/command-box"
+import { CopyText } from "@/components/site/home/copy-text"
 import { registryConfig, site } from "@/lib/docs/site"
-import { toInstalledImports } from "@/lib/docs/source"
 
-/** A short component, shown whole: the file exactly as the CLI writes it. */
-const shown = "progress"
-
-/** What the command needs before the first run, and what it leaves in your project. */
-export function Setup() {
-  const source = toInstalledImports(fs.readFileSync(path.join(process.cwd(), "registry/orza/ui", `${shown}.tsx`), "utf8")).trimEnd()
-
+function Snippet({ title, code, copyLabel }: { title: string; code: string; copyLabel: string }) {
   return (
-    <div className="grid gap-x-6 gap-y-14 lg:grid-cols-12">
-      <div className="flex min-w-0 flex-col gap-14 lg:col-span-5 lg:pr-4">
-        <div className="flex flex-col gap-4">
-          <h2 id="setup-title" className="text-headline-md text-balance text-primary sm:text-headline-lg">
-            Tell shadcn about orza once
-          </h2>
-          <p className="max-w-[52ch] text-body-lg text-secondary">
-            Add the registry to your components.json. After that, any name on this page installs with the same command.
-          </p>
-          <CodeBlock code={registryConfig} lang="json" title="components.json" className="mt-2" />
-        </div>
-        <div className="flex flex-col gap-4">
-          <h3 className="text-title-md text-primary">Your agent can do it too</h3>
-          <p className="max-w-[52ch] text-body-md text-secondary">
-            The MCP server lists, searches and hands over any component, with its props and the design rules.
-          </p>
-          <CommandBox command={`claude mcp add --transport http orza ${site.url}/mcp`} label="Copy MCP command" />
-        </div>
+    <div>
+      <div className="flex items-center justify-between border-b border-border-strong">
+        <h3 className="text-[15px] font-semibold">{title}</h3>
+        <CopyText value={code} label={copyLabel} />
       </div>
-      <div className="flex min-w-0 flex-col gap-4 lg:col-span-7">
-        <CodeBlock code={source} title={`components/ui/${shown}.tsx`} className="[&_.code]:max-h-136" />
-        <p className="max-w-[60ch] text-body-md text-secondary">
-          Progress, as <code className="font-mono text-mono-md text-primary">add @orza/{shown}</code> writes it. It is TypeScript in your repo,
-          with no orza package behind it, so change what you like.
+      <pre
+        tabIndex={0}
+        aria-label={title}
+        className="overflow-x-auto pt-5 font-mono text-[clamp(13px,1.1vw,16px)] leading-[1.7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-flare"
+      >
+        {code}
+      </pre>
+    </div>
+  )
+}
+
+/** The one step the command needs first, and the way in for agents. */
+export function Setup() {
+  return (
+    <section
+      id="setup"
+      aria-labelledby="setup-title"
+      className="dark grid gap-x-16 gap-y-12 bg-background px-(--gutter) pt-[clamp(64px,7.5vw,108px)] pb-16 text-primary lg:grid-cols-2"
+    >
+      <div className="flex flex-col gap-5.5">
+        <h2 id="setup-title" className="max-w-[11em] font-sail text-[clamp(38px,4.9vw,70px)] leading-none font-bold tracking-[-0.04em] text-balance">
+          Tell shadcn about orza once
+        </h2>
+        <p className="max-w-[44ch] text-[18px] leading-7 text-pretty text-secondary">
+          Add the registry to your components.json. After that, any name on this page installs with the same command.
         </p>
       </div>
-    </div>
+      <div className="flex min-w-0 flex-col gap-9">
+        <Snippet title="components.json" code={registryConfig} copyLabel="Copy components.json" />
+        <Snippet
+          title="Or let your agent do it"
+          code={`claude mcp add --transport http orza ${site.url}/mcp`}
+          copyLabel="Copy MCP command"
+        />
+      </div>
+    </section>
   )
 }

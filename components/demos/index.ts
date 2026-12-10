@@ -51,6 +51,7 @@ import QuicksilverButtonDefaultDemo from "./quicksilver-button/default"
 import QuicksilverButtonSizesDemo from "./quicksilver-button/sizes"
 import RevealDefaultDemo from "./reveal/default"
 import RippleTextDefaultDemo from "./ripple-text/default"
+import SailDefaultDemo from "./sail/default"
 import SelectDefaultDemo from "./select/default"
 import SelectGroupsDemo from "./select/groups"
 import SelectStatesDemo from "./select/states"
@@ -187,6 +188,9 @@ export const demos: Record<string, Record<string, ComponentType>> = {
   },
   "ripple-text": {
     "default": RippleTextDefaultDemo,
+  },
+  "sail": {
+    "default": SailDefaultDemo,
   },
   "select": {
     "default": SelectDefaultDemo,

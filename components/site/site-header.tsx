@@ -27,7 +27,7 @@ const links = [
 const blocksHref = "/components#family-deck"
 
 /** Only what the palette needs, so the client bundle skips the docs content. */
-function compassFamilies(): CompassFamily[] {
+export function compassFamilies(): CompassFamily[] {
   return docsByFamily().map(({ family, docs }) => ({
     slug: family.slug,
     name: family.name,

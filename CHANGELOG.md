@@ -7,11 +7,13 @@ All notable changes to orza. Versions follow [semantic versioning](https://semve
 ### New components
 
 - **Silk** and **Aurora**: full-bleed WebGL backdrops, from recipes made in the 21st.dev Shader Builder. Colours, scale, intensity, speed and grain are props, and changes to speed ease in, so a backdrop can follow state.
+- **Sail**: a WebGL backdrop of spinnaker cloth with your text printed on it. The print bends with the folds, a new one wipes on with a gust, the pointer pushes the cloth, and `wind` is in knots. Its ink stays readable on every fold, so text can sit straight on it.
 - **Slider**: one value or a range, with a label row and a `format` function for units.
 
 ### Changed
 
-- A new homepage, built around the install command. Its last word is a wheel of all 44 components: click a name, use the arrow keys or type one, and it comes up live on the shader above. Below it, an index with a copy button for every command, a tuner that writes the Aurora or Silk code you see, and the one-time registry setup.
+- A new homepage. The install command is printed on a sail, and choosing a component changes the word on the cloth. Below it, real components at work, wired together: Deploy runs the build log, the slider sets the wind in the sail, and an open Compass finds any name. Then every component by name, and the one-time registry setup.
+- `useShader` takes a `texture`: a picture drawn with the 2D canvas, for shaders that print text or an image.
 - Shader components mix in a new `colors` palette over about a second, as they already did with `speed`. With reduced motion it changes at once.
 - Headings are set in Geist, not Michroma. The type tokens carry the weight and tracking, so `font-display` no longer needs `font-normal`.
 - The `iris` tokens are now an ember, orange to pale gold, in place of blue, violet and pink. New `silk` and `aurora` tokens hold the shader palettes.

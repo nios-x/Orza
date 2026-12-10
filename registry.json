@@ -30,6 +30,8 @@
           "color-iris-2": "var(--iris-2)",
           "color-iris-3": "var(--iris-3)",
           "color-iris-4": "var(--iris-4)",
+          "color-sail": "var(--sail)",
+          "color-on-sail": "var(--on-sail)",
           "color-info": "var(--info)",
           "color-success": "var(--success)",
           "color-warning": "var(--warning)",
@@ -146,6 +148,8 @@
           "--aurora-2": "#0b7a24",
           "--aurora-3": "#00a6ff",
           "--aurora-4": "#c8f6ff",
+          "--sail": "#ff5417",
+          "--on-sail": "#0e0a08",
           "--shadow-ambient": "rgb(9 9 11 / 0.08)",
           "--shadow-deep": "rgb(9 9 11 / 0.14)",
           "--duration-hover": "150ms",
@@ -963,6 +967,27 @@
       "files": [
         {
           "path": "registry/orza/ui/aurora.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "current"
+      ]
+    },
+    {
+      "name": "sail",
+      "type": "registry:ui",
+      "title": "Sail",
+      "description": "A shader backdrop of spinnaker cloth, filled by the wind, with your text printed on it. Colour, ink and wind are props.",
+      "author": "nios-x <https://github.com/nios-x>",
+      "registryDependencies": [
+        "@orza/theme",
+        "@orza/utils",
+        "@orza/gl"
+      ],
+      "files": [
+        {
+          "path": "registry/orza/ui/sail.tsx",
           "type": "registry:ui"
         }
       ],

@@ -114,6 +114,9 @@ const lazyDemos: Record<string, Record<string, ComponentType>> = {
   "ripple-text": {
     "default": dynamic(() => import("./ripple-text/default"), { loading: () => null }),
   },
+  "sail": {
+    "default": dynamic(() => import("./sail/default"), { loading: () => null }),
+  },
   "select": {
     "default": dynamic(() => import("./select/default"), { loading: () => null }),
     "groups": dynamic(() => import("./select/groups"), { loading: () => null }),

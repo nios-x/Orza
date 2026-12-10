@@ -45,6 +45,8 @@
   --color-iris-2: var(--iris-2);
   --color-iris-3: var(--iris-3);
   --color-iris-4: var(--iris-4);
+  --color-sail: var(--sail);
+  --color-on-sail: var(--on-sail);
   --color-info: var(--info);
   --color-success: var(--success);
   --color-warning: var(--warning);
@@ -194,6 +196,10 @@
   --aurora-2: #0b7a24;
   --aurora-3: #00a6ff;
   --aurora-4: #c8f6ff;
+  /* Spinnaker nylon and the ink printed on it. Sail keeps every fold light
+     enough for this ink to read on. */
+  --sail: #ff5417;
+  --on-sail: #0e0a08;
 
   --shadow-ambient: rgb(9 9 11 / 0.08);
   --shadow-deep: rgb(9 9 11 / 0.14);
@@ -370,8 +376,13 @@
   }
 }
 
-/* Site-only: the grey stage with a faint 24px grid that previews sit on. */
+/* Site-only: the grey stage with a faint 24px grid that previews sit on, and
+   the homepage's sail lettering (the font is loaded by app/page.tsx). */
 @layer components {
+  .font-sail {
+    font-family: var(--font-archivo), "Archivo", system-ui, sans-serif;
+  }
+
   .stage-grid {
     background-color: var(--surface);
     background-image:
@@ -381,6 +392,76 @@
     background-size: 100% 100%, 24px 24px, 24px 24px;
     background-position: center;
   }
+}
+
+/* Site-only: the homepage in its own cloth. It re-sets orza's tokens, so the
+   components on it follow. Dacron and pitch swap in the dark theme, and on any
+   part marked `dark`; `on-cloth` is for the coloured panels, which are the
+   same in both themes and always carry ink. */
+.home {
+  --gutter: clamp(20px, 3.34vw, 48px);
+}
+
+.home,
+.home .on-cloth {
+  --pitch: #0e0a08;
+  --fog: #d5ddd9;
+  --ensign: #ffc21f;
+  --rust: #b83600;
+
+  --background: #f2f4f1;
+  --surface: #fafafa;
+  --surface-raised: #f4f4f5;
+  --surface-overlay: #ffffff;
+  --border: #dfe3df;
+  --border-strong: #c9cfca;
+  --primary: var(--pitch);
+  --primary-hover: #2b211c;
+  --on-primary: #f2f4f1;
+  --secondary: #55504b;
+  --tertiary: #635d57;
+  --flare: var(--pitch);
+  --flare-hover: #2b211c;
+  --flare-muted: rgb(14 10 8 / 0.1);
+  --on-flare: #f2f4f1;
+  --success: #007339;
+  --highlight: rgb(255 255 255 / 0.9);
+  --shadow-ambient: rgb(14 10 8 / 0.12);
+  --shadow-deep: rgb(14 10 8 / 0.3);
+  color-scheme: light;
+}
+
+.home .on-cloth {
+  --secondary: var(--pitch);
+  --tertiary: var(--pitch);
+  --border-strong: rgb(14 10 8 / 0.3);
+}
+
+.dark .home,
+.home .dark {
+  --rust: var(--sail);
+
+  --background: #0e0a08;
+  --surface: #141110;
+  --surface-raised: #1f1a17;
+  --surface-overlay: #1b1614;
+  --border: #342b26;
+  --border-strong: #4a3e37;
+  --primary: #f2f4f1;
+  --primary-hover: #ffffff;
+  --on-primary: #0e0a08;
+  --secondary: #c9c1bb;
+  --tertiary: #a39a94;
+  --flare: #f2f4f1;
+  --flare-hover: #ffffff;
+  --flare-muted: rgb(242 244 241 / 0.12);
+  --on-flare: #0e0a08;
+  --success: #2bd67b;
+  --warning: #ffb224;
+  --info: #3b9eff;
+  --danger: #ff4d5e;
+  --highlight: rgb(255 255 255 / 0.06);
+  color-scheme: dark;
 }
 
 /* Site-only: syntax colours for docs code blocks (lib/docs/source.ts). */
