@@ -17,7 +17,7 @@ export default function HorizonHeroDefault() {
       <HorizonHeroEyebrow>Deploy platform</HorizonHeroEyebrow>
       <HorizonHeroTitle>
         Ship it{" "}
-        <TideText words={["calmly", "daily", "anywhere"]} className="font-serif font-normal text-iris italic pr-[0.08em]" />
+        <TideText words={["calmly", "daily", "anywhere"]} className="text-tertiary" />
       </HorizonHeroTitle>
       <HorizonHeroDescription>
         Push a branch and get a preview URL. Merge it and it is live. Roll back in one click.

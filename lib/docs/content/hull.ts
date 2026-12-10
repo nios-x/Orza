@@ -310,6 +310,47 @@ export const hull: ComponentDoc[] = [
     author,
   },
   {
+    slug: "slider",
+    name: "Slider",
+    family: "hull",
+    description: "A value on a track, with an optional label row that shows it. Pass two values for a range.",
+    registry: "slider",
+    files: ["slider.tsx"],
+    exports: ["Slider"],
+    usage: `<Slider label="Memory limit" defaultValue={[512]} min={128} max={2048} step={128} format={(value) => \`\${value} MB\`} />
+<Slider aria-label="Volume" defaultValue={[40]} />`,
+    demos: [
+      { slug: "default", title: "With a label", description: "The value sits at the end of the label row in tabular mono. format turns the number into text.", interact: { action: "focus", selector: "[role=slider]" } },
+      { slug: "range", title: "Range", description: "Two values make two thumbs. minStepsBetweenThumbs keeps them apart." },
+      { slug: "states", title: "States", description: "Without a label row, and disabled." },
+    ],
+    props: [
+      {
+        component: "Slider",
+        description: "Also accepts every Radix Slider.Root prop.",
+        props: [
+          { name: "label", type: "ReactNode", description: "Visible label above the track. Without one, pass aria-label." },
+          { name: "format", type: "(value: number) => string", default: "String", description: "The text people see and screen readers hear. A function, so the file that passes it needs \"use client\"." },
+          { name: "value / defaultValue", type: "number[]", default: "[0]", description: "One number per thumb." },
+          { name: "min / max / step", type: "number", default: "0 / 100 / 1", description: "The range and the size of one step." },
+        ],
+      },
+    ],
+    keyboard: [
+      { keys: "← ↓ / → ↑", action: "One step down or up." },
+      { keys: "Page Down / Page Up", action: "Ten steps down or up." },
+      { keys: "Home / End", action: "The lowest or highest value." },
+    ],
+    rules: [
+      "The track is 4px, the thumb 16px with a 24px target, and the filled part is primary. No gradient on the track.",
+      "Label it, or pass aria-label. With units, use format so screen readers hear \"512 MB\" and not \"512\".",
+      "Use it for values people tune by eye. For an exact number, use an Input.",
+    ],
+    tags: ["form", "range"],
+    primitive: { name: "Radix Slider", href: radixHref("slider") },
+    author,
+  },
+  {
     slug: "sonar-button",
     name: "Sonar Button",
     family: "hull",
@@ -355,7 +396,7 @@ export const hull: ComponentDoc[] = [
   Start building
 </QuicksilverButton>`,
     demos: [
-      { slug: "default", title: "Ink and paper", description: "Hover or focus one: the chrome flows faster and its edges turn iridescent." },
+      { slug: "default", title: "Ink and paper", description: "Hover or focus one: the chrome flows faster and its edges catch colour." },
       { slug: "sizes", title: "Sizes", description: "Small, medium and large, and disabled at 40%." },
     ],
     props: [

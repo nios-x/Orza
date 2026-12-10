@@ -20,7 +20,7 @@ export const current: ComponentDoc[] = [
   Ship it <TideText words={["calmly", "daily", "anywhere"]} />
 </h1>`,
     demos: [
-      { slug: "default", title: "In a headline", description: "The one serif-italic Flare word in a hero. It plays through once and settles on the last word." },
+      { slug: "default", title: "In a headline", description: "The one turning word in a headline. It plays through once and settles on the last word." },
       { slug: "loop", title: "Looping", description: "loop keeps it turning. Keep endless loops for things that are live." },
     ],
     props: [
@@ -37,7 +37,7 @@ export const current: ComponentDoc[] = [
     rules: [
       ...motionRules,
       "Words enter rising 0.5em out of a 6px blur over 600ms on the reveal curve; with reduced motion they cross-fade in 150ms.",
-      "In a headline, at most one serif-italic word, and Flare only for the hero's one highlighted word.",
+      "In a headline, turn one word at most, and set it in text-tertiary or text-primary. No gradient fills on text.",
       "It pauses while the tab is hidden or an ancestor has data-orza-paused.",
     ],
     tags: ["text", "motion"],
@@ -256,7 +256,7 @@ export const current: ComponentDoc[] = [
     registry: "ripple-text",
     files: ["ripple-text.tsx"],
     exports: ["RippleText"],
-    usage: `<h2 className="font-display text-display-lg font-normal">
+    usage: `<h2 className="font-display text-display-lg">
   <RippleText>Make waves</RippleText>
 </h2>`,
     demos: [{ slug: "default", title: "In a display heading", description: "Move the pointer over the words. It settles flat when the pointer leaves." }],
@@ -285,7 +285,7 @@ export const current: ComponentDoc[] = [
     slug: "bioluminescence",
     name: "Bioluminescence",
     family: "current",
-    description: "A shader backdrop of slow light under water in the iris colours: a pastel wash on paper, a glow on ink. The pointer pulls the light towards it.",
+    description: "A shader backdrop of slow light under water in the aurora colours: a wash on paper, a glow on ink. The pointer pulls the light towards it.",
     registry: "bioluminescence",
     files: ["bioluminescence.tsx"],
     exports: ["Bioluminescence"],
@@ -298,18 +298,96 @@ export const current: ComponentDoc[] = [
       {
         component: "Bioluminescence",
         description: "A <div>, aria-hidden. Also accepts its attributes.",
-        props: [{ name: "className", type: "string", description: "Size or fade it, such as a mask on one edge." }],
+        props: [
+          { name: "colors", type: "string[]", default: "aurora tokens", description: "Three colours of light: CSS colours or token names." },
+          { name: "className", type: "string", description: "Size or fade it, such as a mask on one edge." },
+        ],
       },
     ],
     rules: [
       "WebGL runs one fragment shader on a full-screen triangle (lib/orza-gl.ts): no textures beyond what the effect needs, device pixel ratio capped.",
       "It renders only while on screen, with the tab visible and no data-orza-paused ancestor. With reduced motion it draws one still frame or falls back to CSS.",
-      "Colour comes from the iris tokens, read from CSS and re-read when the theme changes. No hex in the shader's callers.",
+      "Colour comes from the aurora tokens, read from CSS and re-read when the theme changes. No hex in the shader's callers.",
       "Decorative only: keep text contrast against the plain background, not the light.",
       "Rendered at device pixel ratio 1; it is soft by design, so the extra pixels buy nothing.",
     ],
     tags: ["background", "webgl", "shader"],
     tile: { width: 640, scale: 0.45 },
+    author,
+  },
+  {
+    slug: "silk",
+    name: "Silk",
+    family: "current",
+    description: "A shader backdrop of folded, lacquered silk that twists around the pointer. Colours, scale, folds and speed are props.",
+    registry: "silk",
+    files: ["silk.tsx"],
+    exports: ["Silk"],
+    usage: `<section className="relative isolate overflow-hidden">
+  <Silk speed={building ? 2.4 : 1} />
+  <div className="rounded-lg bg-surface-overlay p-6 shadow-overlay">…</div>
+</section>`,
+    demos: [{ slug: "default", title: "Default", description: "Move the pointer across it: the cloth twists around the cursor and settles when it leaves." }],
+    props: [
+      {
+        component: "Silk",
+        description: "A <div>, aria-hidden. Also accepts its attributes.",
+        props: [
+          { name: "colors", type: "string[]", default: "silk tokens", description: "Two to six colours, shadow to highlight: CSS colours or token names." },
+          { name: "scale", type: "number", default: "1.5", description: "Zoom. Higher shows more, smaller folds." },
+          { name: "intensity", type: "number", default: "0.55", description: "How deep the folds are, 0 to 1." },
+          { name: "speed", type: "number", default: "1", description: "Multiplies time. Changes ease in; 0 holds it still." },
+          { name: "grain", type: "number", default: "0.042", description: "Film grain, 0 to 1." },
+          { name: "twist", type: "number", default: "0.65", description: "How far the pointer twists the cloth, 0 to 1." },
+        ],
+      },
+    ],
+    rules: [
+      "WebGL runs one fragment shader on a full-screen triangle (lib/orza-gl.ts): no textures, with the pixel ratio and the total pixel count capped.",
+      "It renders only while on screen, with the tab visible and no data-orza-paused ancestor. With reduced motion it draws one still frame.",
+      "Decorative only. Put text and controls on an opaque surface (bg-surface-overlay), never straight on the shader: its light and dark areas move.",
+      "One shader backdrop per view. It is the colour on the page, so keep everything around it monochrome.",
+      "Changes to speed ease in, so it can follow state, such as a build in progress. The recipe is from the 21st.dev Shader Builder.",
+    ],
+    tags: ["background", "webgl", "shader", "cursor"],
+    tile: { width: 640, scale: 0.5 },
+    author,
+  },
+  {
+    slug: "aurora",
+    name: "Aurora",
+    family: "current",
+    description: "A shader backdrop of northern lights with film grain. Colours, scale, folds and speed are props.",
+    registry: "aurora",
+    files: ["aurora.tsx"],
+    exports: ["Aurora"],
+    usage: `<section className="relative isolate overflow-hidden">
+  <Aurora scale={1.6} />
+  <div className="rounded-lg bg-surface-overlay p-6 shadow-overlay">…</div>
+</section>`,
+    demos: [{ slug: "default", title: "Default", description: "Curtains of light drift across and fade out towards the bottom." }],
+    props: [
+      {
+        component: "Aurora",
+        description: "A <div>, aria-hidden. Also accepts its attributes.",
+        props: [
+          { name: "colors", type: "string[]", default: "aurora tokens", description: "Two to six colours, night to light: CSS colours or token names." },
+          { name: "scale", type: "number", default: "1.3", description: "Zoom. Higher shows more, narrower curtains." },
+          { name: "intensity", type: "number", default: "0.5", description: "How much the curtains fold, 0 to 1." },
+          { name: "speed", type: "number", default: "1", description: "Multiplies time. Changes ease in; 0 holds it still." },
+          { name: "grain", type: "number", default: "0.16", description: "Film grain, 0 to 1." },
+        ],
+      },
+    ],
+    rules: [
+      "WebGL runs one fragment shader on a full-screen triangle (lib/orza-gl.ts): no textures, with the pixel ratio and the total pixel count capped.",
+      "It renders only while on screen, with the tab visible and no data-orza-paused ancestor. With reduced motion it draws one still frame.",
+      "Decorative only. Put text and controls on an opaque surface (bg-surface-overlay), never straight on the shader: its light and dark areas move.",
+      "One shader backdrop per view. It is the colour on the page, so keep everything around it monochrome.",
+      "Three noise octaves and no blur pass: the light is soft already, so more would cost frames and show nothing. The recipe is from the 21st.dev Shader Builder.",
+    ],
+    tags: ["background", "webgl", "shader"],
+    tile: { width: 640, scale: 0.5 },
     author,
   },
 ]

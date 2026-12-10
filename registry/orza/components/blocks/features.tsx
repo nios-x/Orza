@@ -20,7 +20,7 @@ export type Feature = {
 const sample: Feature[] = [
   {
     icon: GitBranchIcon,
-    eyebrow: "01 / Preview",
+    eyebrow: "Preview",
     title: "A URL for every branch",
     description: "Every push gets its own deployment, so reviews happen on the real thing.",
     span: 8,
@@ -43,7 +43,7 @@ const sample: Feature[] = [
   },
   {
     icon: UndoIcon,
-    eyebrow: "02 / Rollback",
+    eyebrow: "Rollback",
     title: "Undo in one click",
     description: "Every deployment stays warm, so going back takes a second.",
     span: 4,
@@ -56,7 +56,7 @@ const sample: Feature[] = [
   },
   {
     icon: GaugeIcon,
-    eyebrow: "03 / Speed",
+    eyebrow: "Speed",
     title: "Builds in seconds",
     description: "Cached installs and incremental builds keep the loop short.",
     span: 4,
@@ -69,7 +69,7 @@ const sample: Feature[] = [
   },
   {
     icon: ScrollTextIcon,
-    eyebrow: "04 / Logs",
+    eyebrow: "Logs",
     title: "Logs that say what broke",
     description: "Build output streams live and points at the failing step.",
     span: 8,
@@ -85,12 +85,12 @@ const sample: Feature[] = [
 ]
 
 /**
- * Features as a bento grid: an eyebrow and heading, then cells that span
+ * Features as a bento grid: a heading, then cells that span
  * 4 or 8 columns, each with a small live visual made from orza parts.
  * Replace the sample content with your own.
  */
 export function Features({
-  eyebrow = "02 / Features",
+  eyebrow,
   title = "Everything between push and production",
   description = "Preview URLs, instant rollbacks and logs that read like sentences.",
   features = sample,

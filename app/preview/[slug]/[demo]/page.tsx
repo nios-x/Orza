@@ -7,6 +7,9 @@ import { componentDocs, getComponentDoc } from "@/lib/docs/components"
 // that show Deck blocks at desktop width.
 export const metadata: Metadata = { robots: { index: false } }
 
+// Opened by tests and frames, never navigated to, so it needs no instant shell.
+export const instant = false
+
 export function generateStaticParams() {
   return componentDocs.flatMap((doc) => doc.demos.map((demo) => ({ slug: doc.slug, demo: demo.slug })))
 }

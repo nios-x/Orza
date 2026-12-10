@@ -28,7 +28,7 @@ export const buttonVariants = cva(
           "bg-surface-overlay text-primary shadow-[0_0_0_1px_var(--border),0_1px_2px_var(--shadow-ambient)] not-disabled:hover:bg-surface not-disabled:hover:shadow-[0_0_0_1px_var(--border-strong),0_1px_2px_var(--shadow-ambient)]",
         ghost:
           "bg-transparent text-secondary not-disabled:hover:bg-surface-raised not-disabled:hover:text-primary",
-        // The page's one signal: ink inside a 1.5px iridescent edge. On hover
+        // The page's one signal: ink inside a 1.5px ember edge. On hover
         // the edge turns (transform only) and the glow comes up.
         flare: [
           "isolate overflow-hidden bg-flare text-on-flare shadow-[0_1px_2px_var(--shadow-ambient)] not-disabled:hover:shadow-glow",

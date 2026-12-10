@@ -13,13 +13,6 @@ test("quicksilver-button: the chrome shader runs and the button still works", as
   await expect(button).toBeFocused()
 })
 
-test("quicksilver-button: with href it is a real link", async ({ page }) => {
-  await page.goto("/")
-  const link = page.getByRole("link", { name: "Browse components" })
-  await expect(link).toHaveAttribute("href", "/components")
-  await expect(link).toHaveAttribute("data-slot", "quicksilver-button")
-})
-
 test("ripple-text: the canvas draws it, the text stays readable", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" })
   await gotoDemo(page, "ripple-text", "default", "light")
@@ -48,3 +41,34 @@ test("bioluminescence: decorative, and runs behind its content", async ({ page }
   await expect(backdrop).toHaveAttribute("data-running", "")
   await expect(page.getByText("Light under water")).toBeVisible()
 })
+
+for (const slug of ["silk", "aurora"]) {
+  test(`${slug}: decorative, draws, and comes back after the context is lost`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" })
+    await gotoDemo(page, slug, "default", "light")
+    const backdrop = page.locator(`[data-slot=${slug}]`)
+    await expect(backdrop).toHaveAttribute("aria-hidden", "true")
+    await expect(backdrop).toHaveAttribute("data-running", "")
+
+    const canvas = backdrop.locator("canvas")
+    await canvas.evaluate((element: HTMLCanvasElement) => {
+      const extension = element.getContext("webgl")!.getExtension("WEBGL_lose_context")!
+      ;(window as unknown as { __lost: WEBGL_lose_context }).__lost = extension
+      extension.loseContext()
+    })
+    await expect(backdrop).not.toHaveAttribute("data-running", "")
+    await page.evaluate(() => (window as unknown as { __lost: WEBGL_lose_context }).__lost.restoreContext())
+    await expect(backdrop).toHaveAttribute("data-running", "")
+  })
+
+  test(`${slug}: holds one still frame with reduced motion`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" })
+    await gotoDemo(page, slug, "default", "light")
+    const stage = page.locator("[data-preview]")
+    await expect(page.locator(`[data-slot=${slug}]`)).toHaveAttribute("data-running", "")
+    await page.waitForTimeout(1000)
+    const first = await stage.screenshot()
+    await page.waitForTimeout(600)
+    expect((await stage.screenshot()).equals(first)).toBe(true)
+  })
+}

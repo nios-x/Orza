@@ -27,7 +27,7 @@ Copy them. Paste them. Own them.
 - **Motion with a purpose.** Hover glows, cursor trails and morphing text, each tuned with spring physics and each with a built-in reduced-motion fallback.
 - **Ready for AI agents.** Every component has a **Copy prompt** button, and the repo ships a [`DESIGN.md`](./DESIGN.md), so Claude Code, Cursor or any other agent can build screens that match the system.
 - **Made for Rwaft.** The Logbook family (deploy status, build logs, domain cards) is the same UI that runs the Rwaft dashboard.
-- **Calm by default.** Ink on paper, hairline borders, and iridescence kept for effects: shader components, one accent word, one glowing action.
+- **Calm by default.** Ink on paper and hairline borders. Colour comes from one shader backdrop at a time, such as [Silk](https://orza.rwaft.live/components/silk) or [Aurora](https://orza.rwaft.live/components/aurora).
 
 ## Quick start
 
@@ -93,9 +93,9 @@ export default function Hero() {
 
 | # | Family | What's inside | Signature piece |
 | --- | --- | --- | --- |
-| 01 | **Hull** (primitives) | Button, Input, Select, Checkbox, Switch, Badge, Kbd, Tooltip | **Sonar Button**: a ring ripples out from the click point |
+| 01 | **Hull** (primitives) | Button, Input, Select, Slider, Checkbox, Switch, Badge, Kbd, Tooltip, Quicksilver Button | **Sonar Button**: a ring ripples out from the click point |
 | 02 | **Rigging** (layout & navigation) | Navbar, Dock, Sidebar, Tabs, Bento Grid | **Compass**: a `⌘K` command palette |
-| 03 | **Current** (motion & text) | Tide Text, Flip Text, Marquee, Reveal, Number Ticker | **Wake Trail**: a fading trail behind the cursor |
+| 03 | **Current** (motion & text) | Tide Text, Flip Text, Marquee, Reveal, Number Ticker, Spotlight Card, and the shaders: Silk, Aurora, Bioluminescence, Ripple Text | **Wake Trail**: a fading trail behind the cursor |
 | 04 | **Deck** (landing-page blocks) | Hero, Features, Pricing, Testimonials, CTA, Footer | **Horizon Hero**: grid lines with slow light rays |
 | 05 | **Signal** (feedback) | Toast, Progress, Skeleton, Empty State | **Beacon**: a pulsing live-status dot |
 | 06 | **Logbook** (Rwaft-native) | Deploy Status, Build Log, Domain Card, Env Table | **Live Build Log**: a streaming terminal with auto-scroll |
@@ -110,13 +110,13 @@ orza reads its colours, type scale, radius, shadows and easing curves from CSS v
 npx shadcn@latest add @orza/theme
 ```
 
-The theme is **dark by default**. Add the `light` class to `<html>`, or to any element, for the light theme:
+The theme is **light by default**. Add the `dark` class to `<html>`, or to any element, for the dark theme, as shadcn does:
 
 ```html
-<html class="light">
+<html class="dark">
 ```
 
-The raw values live in `:root` (dark) and `.light`, and `@theme inline` maps them to utilities such as `bg-surface`, `text-secondary`, `text-label-md`, `shadow-raised` and `ease-enter`. The source of truth is [`app/globals.css`](./app/globals.css); `pnpm registry:build` copies it into the theme item.
+The raw values live in `:root` (light) and `.dark`, and `@theme inline` maps them to utilities such as `bg-surface`, `text-secondary`, `text-label-md`, `shadow-raised` and `ease-enter`. The source of truth is [`app/globals.css`](./app/globals.css); `pnpm registry:build` copies it into the theme item.
 
 ### Token names
 
@@ -124,21 +124,21 @@ Some orza names are the same as shadcn's default theme, but they mean different 
 
 | Name | orza | shadcn |
 | --- | --- | --- |
-| `primary` | Off-white text and the primary button fill | Button fill, paired with `primary-foreground` |
+| `primary` | Text ink and the primary button fill | Button fill, paired with `primary-foreground` |
 | `secondary` | Muted grey text | Secondary button fill |
-| `background`, `border` | orza's near-black stage and hairline | Your existing values |
+| `background`, `border` | orza's page and hairline | Your existing values |
 
 What this means in a project that already ran `shadcn init`:
 
 - **orza's values win** for `--background`, `--primary`, `--secondary` and `--border` in `:root`, so stock shadcn components that use them change colour. Check stock secondary buttons, because orza's `secondary` is a text colour.
 - **Your `@theme` entries win** where both define one: `--radius-sm` to `--radius-xl` and `--font-sans`. orza components then use your radius scale instead of orza's (10px buttons, 14px cards, 20px tiles). To get orza's exact radii, set them in your `@theme inline` block: `--radius-sm: 6px; --radius-md: 10px; --radius-lg: 14px; --radius-xl: 20px;`.
-- **A `.dark` class** from shadcn overrides orza's dark values for the shared names. orza is already dark, so you don't need it.
+- **The `.dark` class** is the same one shadcn uses, so one toggle switches both. orza's dark values win for the shared names.
 
 A namespaced `--orza-*` prefix is under consideration before v1.0.
 
-**Want a different accent?** Change `--flare` and `--on-flare` (and their `.light` versions). Keep each pair at a contrast of at least 4.5:1.
+**Want a different accent?** Change `--flare` and `--on-flare` (and their `.dark` versions). Keep each pair at a contrast of at least 4.5:1. The shader backdrops take a `colors` prop, or change the `--silk-*` and `--aurora-*` tokens to recolour them everywhere.
 
-**Fonts:** Geist Sans and Geist Mono come from the `geist` npm package (`--font-geist-sans`, `--font-geist-mono`). Instrument Serif is on Google Fonts (`--font-instrument-serif`).
+**Fonts:** Geist Sans and Geist Mono come from the `geist` npm package (`--font-geist-sans`, `--font-geist-mono`). Headings use `--font-display`, which is Geist Sans unless you point it at another face.
 
 **Class merging:** orza components import `cn` from `lib/orza-utils.ts`, which the CLI adds for you. It registers orza's token names, because a stock `cn` or `tailwind-merge` reads `text-label-md` as a colour and drops it next to `text-secondary`.
 

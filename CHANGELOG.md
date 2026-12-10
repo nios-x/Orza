@@ -2,6 +2,32 @@
 
 All notable changes to orza. Versions follow [semantic versioning](https://semver.org).
 
+## Unreleased
+
+### New components
+
+- **Silk** and **Aurora**: full-bleed WebGL backdrops, from recipes made in the 21st.dev Shader Builder. Colours, scale, intensity, speed and grain are props, and changes to speed ease in, so a backdrop can follow state.
+- **Slider**: one value or a range, with a label row and a `format` function for units.
+
+### Changed
+
+- A new homepage. The hero is the library at work: press Deploy and the form, build log, status, progress bar, toast and the silk behind them all respond. Below it, an index of every component with a live preview, and a tuner that writes the Aurora code you see.
+- Headings are set in Geist, not Michroma. The type tokens carry the weight and tracking, so `font-display` no longer needs `font-normal`.
+- The `iris` tokens are now an ember, orange to pale gold, in place of blue, violet and pink. New `silk` and `aurora` tokens hold the shader palettes.
+- Deck blocks lose the dashed guides, crosshairs and numbered eyebrows, and line up with Navbar. `eyebrow` is optional. Footer takes `status={null}`.
+
+### Removed
+
+- The `text-iris` utility. orza no longer puts gradients on text.
+
+### Fixes
+
+- Shader components drew nothing under React Strict Mode, so every one of them fell back to CSS in `next dev`. A context is now released a tick after unmount and reclaimed if React mounts the canvas again.
+- Shaders start again after the browser takes their WebGL context away and gives it back.
+- Shaders lower their resolution when frames run long, so a slow GPU gets a softer picture and not a stutter.
+- Shaders read any CSS colour, including `oklch()`.
+- Live Build Log wraps long lines between words.
+
 ## 1.0.0 (2026-12-09)
 
 ### Logbook: Rwaft-native components

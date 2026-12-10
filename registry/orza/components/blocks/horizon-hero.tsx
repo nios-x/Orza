@@ -27,7 +27,7 @@ export function HorizonHero({
   backdrop?: ReactNode
 }) {
   return (
-    <section data-slot="horizon-hero" className="relative isolate overflow-hidden px-4 sm:px-6" {...props}>
+    <section data-slot="horizon-hero" className="relative isolate overflow-hidden" {...props}>
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         {/* The grid: 64px squares, fading out from the centre. */}
         <div
@@ -38,7 +38,7 @@ export function HorizonHero({
           )}
         />
         {backdrop}
-        {/* The light rays: one iridescent tone each, stronger on the dark page. */}
+        {/* The light rays: one ember tone each, stronger on the dark page. */}
         {backdrop ? null : (
           <div className="absolute inset-x-0 -top-24 h-[120%] [--ray-mix:14%] [.dark_&]:[--ray-mix:20%]">
             {rays.map((ray) => (
@@ -57,13 +57,13 @@ export function HorizonHero({
             ))}
           </div>
         )}
-        {/* The horizon: one iridescent line on the water, and its glow. */}
+        {/* The horizon: one ember line on the water, and its glow. */}
         <div className="absolute inset-x-0 bottom-0 h-px bg-[linear-gradient(to_right,transparent,var(--iris-1)_25%,var(--iris-2)_50%,var(--iris-3)_75%,transparent)]" />
         <div className="absolute bottom-0 left-1/2 h-24 w-2/3 -translate-x-1/2 translate-y-1/2 rounded-full bg-iris opacity-20 blur-3xl" />
       </div>
       <div
         className={cn(
-          "relative mx-auto flex max-w-page flex-col items-center gap-6 border-x border-dashed border-border px-4 pt-24 pb-20 text-center sm:px-12 sm:pt-32 sm:pb-28",
+          "relative mx-auto flex max-w-page flex-col items-center gap-6 px-4 pt-24 pb-20 text-center sm:px-6 sm:pt-32 sm:pb-28",
           className
         )}
       >
@@ -81,7 +81,7 @@ export function HorizonHeroEyebrow({ className, ...props }: ComponentProps<"p">)
 export function HorizonHeroTitle({ className, ...props }: ComponentProps<"h1">) {
   return (
     <h1
-      className={cn("max-w-4xl font-display text-headline-lg font-normal text-primary sm:text-display-lg lg:text-display-xl", className)}
+      className={cn("max-w-4xl font-display text-headline-lg text-primary sm:text-display-lg lg:text-display-xl", className)}
       {...props}
     />
   )

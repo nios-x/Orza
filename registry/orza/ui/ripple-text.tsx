@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type ComponentProps } from "react"
 
+import { claimContext, releaseContext } from "@/lib/orza-gl"
 import { usePrefersReducedMotion } from "@/lib/orza-motion"
 import { cn } from "@/lib/orza-utils"
 
@@ -41,7 +42,7 @@ void main() {
   float wave = sin(dist * 34.0 - u_time * 7.0) * exp(-dist * 5.5);
   vec2 offset = normalize(d + 1e-5) / aspect * wave * 0.018 * u_strength;
 
-  // Split the channels where the wave is, for an iridescent fringe.
+  // Split the channels where the wave is, for a coloured fringe.
   float split = 0.009 * u_strength * exp(-dist * 4.0) * abs(wave);
   float a = texture2D(u_text, uv + offset).a;
   float a1 = texture2D(u_text, uv + offset * 1.0 + vec2(split, 0.0)).a;
@@ -88,8 +89,8 @@ export function RippleText({
     const baseline = baselineRef.current
     const canvas = canvasRef.current
     if (!wrap || !text || !baseline || !canvas) return () => {}
-    const gl = canvas.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: false })
-    if (!gl) return () => {}
+    const gl = claimContext(canvas)
+    if (!gl || gl.isContextLost()) return () => {}
 
     const compile = (type: number, source: string) => {
       const shader = gl.createShader(type)!
@@ -239,7 +240,7 @@ export function RippleText({
       gl.deleteTexture(texture)
       gl.deleteBuffer(buffer)
       gl.deleteProgram(program)
-      gl.getExtension("WEBGL_lose_context")?.loseContext()
+      releaseContext(canvas, gl)
       setRunning(false)
     }
   }, [children, strength])
