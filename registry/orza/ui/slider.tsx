@@ -4,6 +4,7 @@ import { Slider as SliderPrimitive } from "radix-ui"
 import { useId, useState, type ComponentProps, type ReactNode } from "react"
 
 import { cn } from "@/lib/orza-utils"
+import { Quicksilver } from "@/registry/orza/ui/quicksilver"
 
 /**
  * A value on a track. Drag it, or use the arrow keys (Page Up and Page Down
@@ -44,8 +45,10 @@ export function Slider({
       )}
       {...props}
     >
-      <SliderPrimitive.Track data-slot="slider-track" className="relative h-1 w-full grow overflow-hidden rounded-full bg-border-strong">
-        <SliderPrimitive.Range data-slot="slider-range" className="absolute h-full bg-primary" />
+      <SliderPrimitive.Track data-slot="slider-track" className="relative h-1.5 w-full grow overflow-hidden rounded-full bg-border-strong">
+        <SliderPrimitive.Range data-slot="slider-range" className="absolute h-full">
+          <Quicksilver heat={0.8} size={56} hover="[data-slot=slider]" className="rounded-none" />
+        </SliderPrimitive.Range>
       </SliderPrimitive.Track>
       {value.map((current, index) => (
         <SliderPrimitive.Thumb
@@ -55,8 +58,9 @@ export function Slider({
           aria-labelledby={label ? id : undefined}
           aria-valuetext={format(current)}
           className={cn(
-            "block size-4 rounded-full bg-surface-overlay shadow-[0_0_0_1.5px_var(--primary),0_1px_3px_var(--shadow-deep)]",
-            "transition-[scale] duration-150 ease-standard motion-safe:not-data-disabled:hover:scale-110 motion-safe:not-data-disabled:active:scale-95",
+            "block size-4.5 rounded-full bg-surface-overlay shadow-[inset_0_0_0_2px_var(--primary),0_1px_3px_var(--shadow-deep)]",
+            "transition-[scale,box-shadow] duration-150 ease-standard motion-safe:not-data-disabled:active:scale-95",
+            "not-data-disabled:hover:shadow-[inset_0_0_0_2px_var(--primary),0_0_0_5px_var(--sail-muted)]",
             "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-flare",
             // A 24px target around the 16px thumb.
             "after:absolute after:-inset-1 after:rounded-full"

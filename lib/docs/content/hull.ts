@@ -18,7 +18,7 @@ export const hull: ComponentDoc[] = [
 <Button variant="flare" size="lg">Start building</Button>
 <Button loading>Deploying</Button>`,
     demos: [
-      { slug: "variants", title: "Variants", description: "Primary is the off-white fill, Secondary the raised surface, Ghost has no fill until hover, and Flare is the one hero action per page." },
+      { slug: "variants", title: "Variants", description: "Keys with a bottom edge that the press takes away. Primary is ink and its edge turns orange on hover, Secondary is a white key, Ghost has no fill until hover, and Flare is ink in an edge of liquid metal, the one hero action per page." },
       { slug: "sizes", title: "Sizes", description: "32, 36 and 44px tall. Icon buttons are square at the same heights." },
       { slug: "icons", title: "With icons", description: "Icons are 16px Lucide at stroke 1.5. Icon-only buttons need an aria-label." },
       { slug: "loading", title: "Loading", description: "The label is swapped for a 14px spinner, the width stays fixed and aria-busy is set." },
@@ -110,7 +110,7 @@ export const hull: ComponentDoc[] = [
     slug: "badge",
     name: "Badge",
     family: "hull",
-    description: "A small pill for labels and status. Flare for the one highlight; status colours for state only.",
+    description: "A small pill for labels and status. Flare is ink in an edge of liquid metal, for the one thing that is new, featured or live; status colours are for state only.",
     registry: "badge",
     files: ["badge.tsx"],
     exports: ["Badge"],
@@ -303,7 +303,7 @@ export const hull: ComponentDoc[] = [
     ],
     rules: [
       "Give the trigger a visible label or an aria-label.",
-      "The selected option shows a Flare check; keep other Flare elements on the screen to a minimum.",
+      "The option you are on is solid ink, and the selected one has an orange check.",
     ],
     tags: ["form", "overlay"],
     primitive: { name: "Radix Select", href: radixHref("select") },
@@ -368,7 +368,7 @@ export const hull: ComponentDoc[] = [
         component: "SonarButton",
         description: "Takes every Button prop except asChild.",
         props: [
-          { name: "variant", type: '"primary" | "secondary" | "ghost" | "flare"', default: '"primary"', description: "Button variant. The ring takes the text colour." },
+          { name: "variant", type: '"primary" | "secondary" | "ghost" | "flare"', default: '"primary"', description: "Button variant. The rings from a press are orange." },
           { name: "size", type: '"sm" | "md" | "lg" | "icon-sm" | "icon" | "icon-lg"', default: '"md"', description: "Button size." },
           { name: "loading", type: "boolean", default: "false", description: "Button loading state. No ring while loading or disabled." },
         ],
@@ -388,7 +388,7 @@ export const hull: ComponentDoc[] = [
     slug: "quicksilver-button",
     name: "Quicksilver Button",
     family: "hull",
-    description: "A ring of flowing liquid chrome around an ink or paper button. On hover the metal speeds up and splits into the iris colours.",
+    description: "A ring of flowing liquid chrome around an ink or paper button, with a strip of orange where the metal turns. On hover it speeds up and the strip widens.",
     registry: "quicksilver-button",
     files: ["quicksilver-button.tsx"],
     exports: ["QuicksilverButton"],
@@ -396,7 +396,7 @@ export const hull: ComponentDoc[] = [
   Start building
 </QuicksilverButton>`,
     demos: [
-      { slug: "default", title: "Ink and paper", description: "Hover or focus one: the chrome flows faster and its edges catch colour." },
+      { slug: "default", title: "Ink and paper", description: "Hover or focus one: the chrome flows faster and catches more orange." },
       { slug: "sizes", title: "Sizes", description: "Small, medium and large, and disabled at 40%." },
     ],
     props: [
@@ -414,9 +414,9 @@ export const hull: ComponentDoc[] = [
     rules: [
       "WebGL runs one fragment shader on a full-screen triangle (lib/orza-gl.ts): no textures beyond what the effect needs, device pixel ratio capped.",
       "It renders only while on screen, with the tab visible and no data-orza-paused ancestor. With reduced motion it draws one still frame or falls back to CSS.",
-      "Colour comes from the iris tokens, read from CSS and re-read when the theme changes. No hex in the shader's callers.",
+      "The ring is Quicksilver; for an edge of metal on anything else, use that directly.",
       "Use it for one hero action at most; everywhere else use Button.",
-      "Without WebGL the ring is a still conic metal gradient made from the grey tokens.",
+      "Without WebGL the ring is plain orange.",
     ],
     tags: ["button", "webgl", "shader"],
     author,

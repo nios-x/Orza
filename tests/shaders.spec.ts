@@ -4,13 +4,52 @@ import { gotoDemo } from "./helpers"
 
 // Shader components: WebGL runs, text stays real, reduced motion holds still.
 
-test("quicksilver-button: the chrome shader runs and the button still works", async ({ page }) => {
+test("quicksilver-button: the metal runs and the button still works", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" })
   await gotoDemo(page, "quicksilver-button", "default", "light")
   const button = page.getByRole("button", { name: "Start building" })
-  await expect(button).toHaveAttribute("data-running", "")
+  await expect(button.locator("[data-slot=quicksilver]")).toHaveAttribute("data-running", "")
   await button.focus()
   await expect(button).toBeFocused()
+})
+
+test("quicksilver: many surfaces share one WebGL context", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" })
+  await page.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext
+    const counter = window as unknown as { __webgl: number }
+    counter.__webgl = 0
+    HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string, ...rest: unknown[]) {
+      if (type === "webgl") counter.__webgl++
+      return original.call(this, type as "2d", ...(rest as []))
+    } as typeof original
+  })
+  await gotoDemo(page, "beacon", "solid", "light")
+  await expect(page.locator("[data-slot=quicksilver][data-running]")).toHaveCount(6)
+  expect(await page.evaluate(() => (window as unknown as { __webgl: number }).__webgl)).toBe(1)
+})
+
+test("quicksilver: holds one still frame with reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  await gotoDemo(page, "quicksilver", "default", "light")
+  await expect(page.locator("[data-slot=quicksilver][data-running]")).toHaveCount(2)
+  const stage = page.locator("[data-preview]")
+  const first = await stage.screenshot()
+  await page.waitForTimeout(700)
+  expect((await stage.screenshot()).equals(first)).toBe(true)
+})
+
+test("quicksilver: plain colour without WebGL", async ({ page }) => {
+  await page.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext
+    HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string, ...rest: unknown[]) {
+      return type === "webgl" ? null : original.call(this, type as "2d", ...(rest as []))
+    } as typeof original
+  })
+  await gotoDemo(page, "quicksilver", "default", "light")
+  const edge = page.locator("[data-slot=quicksilver]").first()
+  await expect(edge).not.toHaveAttribute("data-running")
+  await expect(edge).toHaveCSS("background-color", "rgb(255, 84, 23)")
 })
 
 test("ripple-text: the canvas draws it, the text stays readable", async ({ page }) => {
@@ -19,6 +58,7 @@ test("ripple-text: the canvas draws it, the text stays readable", async ({ page 
   const ripple = page.locator("[data-slot=ripple-text]")
   await expect(ripple).toHaveAttribute("data-running", "")
   await expect(page.getByRole("heading", { name: "Make waves" })).toBeVisible()
+  // The canvas prints orange where a ring is passing, and only then.
   await ripple.hover()
   await page.mouse.move(400, 260, { steps: 8 })
   await expect(page.getByText("Make waves")).toHaveCount(1)

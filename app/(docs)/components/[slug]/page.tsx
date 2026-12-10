@@ -55,7 +55,7 @@ export default async function ComponentPage({ params }: PageProps<"/components/[
     <article className="flex max-w-3xl flex-col gap-14">
       <header className="flex flex-col gap-4">
         <div className="flex items-center gap-3">
-          <p className="font-mono text-eyebrow text-tertiary uppercase">{familyEyebrow(doc.family)}</p>
+          <p className="text-label-md text-sail-text">{familyEyebrow(doc.family)}</p>
           {doc.signature ? <Badge variant="flare">Signature</Badge> : null}
         </div>
         <h1 className="text-headline-lg text-primary">{doc.name}</h1>

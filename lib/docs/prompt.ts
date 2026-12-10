@@ -5,8 +5,8 @@ import type { ComponentDoc } from "./types"
 /** Rules every orza component prompt carries, condensed from DESIGN.md. */
 const designRules = [
   "Use orza tokens only (bg-background, bg-surface, text-primary, text-secondary, text-tertiary, bg-flare, shadow-hairline, rounded-md, text-label-md and so on). No hex values and no Tailwind palette colours.",
-  "The palette is monochrome. Flare (bg-flare / text-flare) is the signal ink for the single most important action. Colour comes only from status tokens, the ember iris tokens (bg-iris, shadow-glow) on small live signals, and one shader backdrop per view. Never put a gradient on text.",
-  "Structure comes from 1px hairlines (shadow-hairline) and the grid, not heavy fills or drop shadows.",
+  "Ink and paper do the work, and orange (sail) is heat: it shows in small, exact places where something is on, live, chosen or under the pointer. Its usual form is <Quicksilver ring={2} />, a thin edge of liquid metal on a positioned element: heat 0.1 to 0.3 at rest, 0.85 when live. Keep the body ink or paper; never fill a card or a section with orange or metal. No gradients and no glows in CSS. Use text-sail-text for orange text and icons, and text-sail-inverse for orange on an ink fill (bg-primary). Status colours mark state only.",
+  "Structure comes from 1px hairlines (shadow-hairline), alignment and a few solid fills, not drop shadows.",
   "UI copy is sentence case, short and direct. Buttons start with a verb and use two words at most. No exclamation marks and no emoji.",
   "Keep the 2px focus ring (focus-visible:outline-flare, the ink colour). Never remove focus styles.",
   "Respect prefers-reduced-motion: no transforms, only opacity fades of 150ms or less.",

@@ -15,12 +15,12 @@ export function Checkbox({ className, ...props }: ComponentProps<typeof Checkbox
     <CheckboxPrimitive.Root
       data-slot="checkbox"
       className={cn(
-        "peer group/checkbox inline-flex size-4 shrink-0 items-center justify-center rounded-xs",
-        "bg-surface ring-1 ring-border-strong",
+        "peer group/checkbox inline-flex size-4.5 shrink-0 items-center justify-center rounded-xs",
+        "bg-surface-overlay ring-1 ring-border-strong",
         "transition-[background-color,box-shadow,color] duration-200 ease-standard",
         "not-disabled:hover:ring-tertiary",
-        "data-[state=checked]:bg-primary data-[state=checked]:text-on-primary data-[state=checked]:ring-primary",
-        "data-[state=indeterminate]:bg-primary data-[state=indeterminate]:text-on-primary data-[state=indeterminate]:ring-primary",
+        "data-[state=checked]:bg-sail data-[state=checked]:text-on-sail data-[state=checked]:ring-sail",
+        "data-[state=indeterminate]:bg-sail data-[state=indeterminate]:text-on-sail data-[state=indeterminate]:ring-sail",
         "aria-invalid:ring-danger",
         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-flare",
         "disabled:cursor-not-allowed disabled:opacity-40",
@@ -32,8 +32,8 @@ export function Checkbox({ className, ...props }: ComponentProps<typeof Checkbox
         data-slot="checkbox-indicator"
         className="flex items-center justify-center motion-safe:data-[state=checked]:animate-fade-in motion-safe:data-[state=indeterminate]:animate-fade-in"
       >
-        <CheckIcon aria-hidden className="size-3 group-data-[state=indeterminate]/checkbox:hidden" strokeWidth={2.5} />
-        <MinusIcon aria-hidden className="hidden size-3 group-data-[state=indeterminate]/checkbox:block" strokeWidth={2.5} />
+        <CheckIcon aria-hidden className="size-3.5 group-data-[state=indeterminate]/checkbox:hidden" strokeWidth={3} />
+        <MinusIcon aria-hidden className="hidden size-3.5 group-data-[state=indeterminate]/checkbox:block" strokeWidth={3} />
       </CheckboxPrimitive.Indicator>
     </CheckboxPrimitive.Root>
   )

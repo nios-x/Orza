@@ -1,6 +1,7 @@
 import type { ReactNode } from "react"
 
 import { Beacon } from "@/registry/orza/ui/beacon"
+import { Quicksilver } from "@/registry/orza/ui/quicksilver"
 
 export type FooterColumn = { title: string; links: { label: string; href: string }[] }
 
@@ -31,7 +32,7 @@ const sample: FooterColumn[] = [
 ]
 
 const linkClass =
-  "rounded-sm text-body-sm text-secondary transition-colors duration-150 ease-standard hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-flare"
+  "rounded-sm text-body-sm text-secondary decoration-sail decoration-2 underline-offset-4 transition-colors duration-150 ease-standard hover:text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-flare"
 
 /**
  * The page footer: brand and status on the left, link columns on the right,
@@ -52,10 +53,13 @@ export function Footer({
   note?: ReactNode
 }) {
   return (
-    <footer data-slot="footer" className="border-t border-border">
+    <footer data-slot="footer">
+      <div aria-hidden className="relative h-0.5">
+        <Quicksilver heat={0.3} size={90} flow={0.6} className="rounded-none" />
+      </div>
       <div className="mx-auto grid max-w-page gap-12 px-4 py-16 sm:px-6 md:grid-cols-12">
         <div className="flex flex-col gap-4 md:col-span-5">
-          <p className="text-title-md text-primary">{brand}</p>
+          <p className="text-headline-sm text-primary">{brand}</p>
           <p className="max-w-xs text-body-sm text-secondary">{tagline}</p>
           {status ? (
             <Beacon status="success" className="mt-2">

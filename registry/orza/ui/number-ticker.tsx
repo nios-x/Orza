@@ -3,7 +3,7 @@
 import { motion, useInView } from "motion/react"
 import { useRef, type ComponentProps } from "react"
 
-import { spring, usePrefersReducedMotion } from "@/lib/orza-motion"
+import { ease, spring, usePrefersReducedMotion } from "@/lib/orza-motion"
 import { cn } from "@/lib/orza-utils"
 
 const DIGITS = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
@@ -25,6 +25,16 @@ function Wheel({ digit, delay, instant }: { digit: number; delay: number; instan
           </span>
         ))}
       </motion.span>
+      {/* An orange mark under each digit that changed, gone once it has settled. */}
+      {instant ? null : (
+        <motion.span
+          key={digit}
+          className="absolute inset-x-[0.04em] bottom-0 h-[0.08em] origin-left bg-sail"
+          initial={{ scaleX: 1, opacity: 1 }}
+          animate={{ scaleX: 0, opacity: 1 }}
+          transition={{ duration: 0.7, delay: delay + 0.35, ease: ease.reveal }}
+        />
+      )}
     </span>
   )
 }
@@ -32,7 +42,8 @@ function Wheel({ digit, delay, instant }: { digit: number; delay: number; instan
 /**
  * A number that rolls into place like an odometer when it scrolls into
  * view, and rolls again whenever `value` changes. Each digit is a wheel
- * moved with transform only; the formatted number is what screen readers
+ * moved with transform only, and the ones that turned are marked in orange
+ * until they settle; the formatted number is what screen readers
  * get. With reduced motion it shows the value straight away.
  */
 export function NumberTicker({

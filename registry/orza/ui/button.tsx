@@ -5,6 +5,7 @@ import { Slot } from "radix-ui"
 import type { ComponentProps, MouseEvent } from "react"
 
 import { cn } from "@/lib/orza-utils"
+import { Quicksilver } from "@/registry/orza/ui/quicksilver"
 
 export const buttonVariants = cva(
   [
@@ -20,22 +21,17 @@ export const buttonVariants = cva(
   {
     variants: {
       variant: {
-        // Ink with a lit top edge and a soft lift.
+        // Keys: each has a bottom edge that the press takes away.
+        // Ink, whose edge turns orange under the pointer.
         primary:
-          "bg-primary text-on-primary shadow-[inset_0_1px_0_color-mix(in_oklab,var(--on-primary)_18%,transparent),0_1px_2px_var(--shadow-ambient),0_6px_16px_-6px_var(--shadow-ambient)] not-disabled:hover:bg-primary-hover",
-        // A white key cap on a hairline.
+          "bg-primary text-on-primary shadow-[inset_0_-2px_0_color-mix(in_oklab,var(--on-primary)_22%,transparent),0_1px_2px_var(--shadow-ambient)] not-disabled:hover:shadow-[inset_0_-3px_0_var(--sail),0_1px_2px_var(--shadow-ambient)] not-disabled:active:shadow-none",
         secondary:
-          "bg-surface-overlay text-primary shadow-[0_0_0_1px_var(--border),0_1px_2px_var(--shadow-ambient)] not-disabled:hover:bg-surface not-disabled:hover:shadow-[0_0_0_1px_var(--border-strong),0_1px_2px_var(--shadow-ambient)]",
+          "bg-surface-overlay text-primary shadow-[inset_0_0_0_1px_var(--border-strong),inset_0_-3px_0_var(--border-strong)] not-disabled:hover:shadow-[inset_0_0_0_1px_var(--primary),inset_0_-3px_0_var(--primary)] not-disabled:active:shadow-[inset_0_0_0_1px_var(--primary)]",
         ghost:
-          "bg-transparent text-secondary not-disabled:hover:bg-surface-raised not-disabled:hover:text-primary",
-        // The page's one signal: ink inside a 1.5px ember edge. On hover
-        // the edge turns (transform only) and the glow comes up.
-        flare: [
-          "isolate overflow-hidden bg-flare text-on-flare shadow-[0_1px_2px_var(--shadow-ambient)] not-disabled:hover:shadow-glow",
-          "before:absolute before:-inset-[200%] before:-z-20 before:bg-[conic-gradient(from_180deg,var(--iris-1),var(--iris-2),var(--iris-3),var(--iris-4),var(--iris-1))]",
-          "motion-safe:not-disabled:hover:before:animate-iris-spin",
-          "after:absolute after:inset-[1.5px] after:-z-10 after:rounded-[inherit] after:bg-flare after:transition-colors after:duration-150 not-disabled:hover:after:bg-flare-hover",
-        ],
+          "bg-transparent text-secondary not-disabled:hover:bg-sail-muted not-disabled:hover:text-primary",
+        // The page's one signal: ink inside an edge of liquid metal, which the
+        // pointer heats.
+        flare: "bg-primary text-on-primary shadow-[0_1px_2px_var(--shadow-ambient),0_8px_20px_-10px_var(--shadow-deep)]",
       },
       size: {
         sm: "h-8 rounded-md px-3 text-label-sm",
@@ -93,6 +89,7 @@ export function Button({
       {...(asChild ? {} : { type: "button" })}
       {...props}
     >
+      {variant === "flare" ? <Quicksilver ring={2.5} heat={0.4} /> : null}
       {loading ? <Spinner /> : null}
       <Slot.Slottable>
         {loading && !asChild ? (

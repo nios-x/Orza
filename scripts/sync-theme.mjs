@@ -118,7 +118,7 @@ const keyframes = Object.fromEntries(
     ])
 )
 
-// @utility text-iris { ... } → { "@utility text-iris": { "background-image": "..." } }
+// @utility seam { ... } → { "@utility seam": { "height": "6px", ... } }
 const utilities = Object.fromEntries(
   [...blocks].filter(([prelude]) => prelude.startsWith("@utility ")).map(([prelude, body]) => [prelude, Object.fromEntries(declarations(body))])
 )

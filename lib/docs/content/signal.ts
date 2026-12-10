@@ -85,7 +85,7 @@ toast.danger("Build failed at step 3", {
 <Progress label="Installing dependencies" />`,
     demos: [
       { slug: "default", title: "Default", description: "A label above the bar and the percentage in tabular mono." },
-      { slug: "variants", title: "Variants", description: "Indeterminate, flare for a live build, success and danger, and the 2px size." },
+      { slug: "variants", title: "Variants", description: "Indeterminate, flare for a live build, success and danger, and the 3px size." },
     ],
     props: [
       {
@@ -94,7 +94,7 @@ toast.danger("Build failed at step 3", {
         props: [
           { name: "value", type: "number | null", description: "Leave out while the amount is unknown." },
           { name: "max", type: "number", default: "100", description: "The value that means done." },
-          { name: "variant", type: '"default" | "flare" | "success" | "danger"', default: '"default"', description: "Indicator colour." },
+          { name: "variant", type: '"default" | "flare" | "success" | "danger"', default: '"default"', description: "Default and flare are liquid metal; flare is thicker, hotter and faster." },
           { name: "size", type: '"sm" | "md"', default: '"md"', description: "2px or 4px tall." },
           { name: "label", type: "ReactNode", description: "Visible label, also used as the accessible name. Without it, pass aria-label." },
           { name: "showValue", type: "boolean", default: "false", description: "Shows the percentage at the end of the label row." },
@@ -179,33 +179,35 @@ toast.danger("Build failed at step 3", {
     slug: "beacon",
     name: "Beacon",
     family: "signal",
-    description: "Signal's signature piece: a live-status dot that sends out a fading ring while something is happening.",
+    description: "Signal's signature piece: a status mark with a shape of its own for every state, like the marks at sea. Live is a bead of molten metal that sends out rings.",
     registry: "beacon",
     files: ["beacon.tsx"],
     exports: ["Beacon"],
     usage: `<Beacon status="live">Building</Beacon>
-<Beacon status="success">Ready</Beacon>
+<Beacon status="success" solid>Ready</Beacon>
 <Beacon status="live" label="Live" />`,
     demos: [
-      { slug: "default", title: "Statuses", description: "Only live pulses by default. The others are steady dots." },
-      { slug: "inline", title: "Without a label", description: "Pass label for screen readers when the dot stands alone." },
+      { slug: "default", title: "Statuses", description: "Each has its own shape, so they read without colour. Only live sends out rings by default." },
+      { slug: "solid", title: "Solid", description: "On an ink pill with a metal edge in the status colour, for the one that matters most on the screen." },
+      { slug: "inline", title: "Without a label", description: "Pass label for screen readers when the mark stands alone." },
     ],
     props: [
       {
         component: "Beacon",
         description: "A <span>. Children become the visible label.",
         props: [
-          { name: "status", type: '"live" | "success" | "warning" | "danger" | "info" | "idle"', default: '"live"', description: "Dot colour. Live is Flare." },
-          { name: "pulse", type: "boolean", description: "Sends out the ring. Defaults to true for live only." },
+          { name: "status", type: '"live" | "success" | "warning" | "danger" | "info" | "idle"', default: '"live"', description: "Shape and colour: a molten bead, a disc with a tick, a triangle, a diamond, a disc with an i, an empty ring." },
+          { name: "pulse", type: "boolean", description: "Sends out rings. Defaults to true for live only." },
           { name: "label", type: "string", description: "Screen-reader text when there are no children." },
-          { name: "size", type: '"sm" | "md"', default: '"md"', description: "6px or 8px dot." },
+          { name: "solid", type: "boolean", default: "false", description: "An ink pill with a metal edge in the status colour, for the one that matters most." },
+          { name: "size", type: '"sm" | "md" | "lg"', default: '"md"', description: "A 10, 14 or 20px mark." },
         ],
       },
     ],
     rules: [
       "Only pulse for something live, such as a build in progress; loops are not decoration.",
-      "The ring animates transform and opacity only, and is not drawn with reduced motion.",
-      "Live is Flare; status colours mark state only.",
+      "The rings animate transform and opacity only, and are not drawn with reduced motion.",
+      "Orange is for live only; the status colours mark state. Shape says the same thing as colour, so never swap the shapes.",
     ],
     tags: ["feedback", "status", "motion"],
     signature: true,

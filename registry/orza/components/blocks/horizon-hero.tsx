@@ -1,21 +1,13 @@
 import type { ComponentProps, ReactNode } from "react"
 
 import { cn } from "@/lib/orza-utils"
-
-/** Angles of the light rays, fanning out from the top centre. */
-const rays = [
-  { angle: -32, width: "w-28", delay: "[animation-delay:0ms]", tone: "[--ray:var(--iris-1)]" },
-  { angle: -14, width: "w-40", delay: "[animation-delay:120ms]", tone: "[--ray:var(--iris-2)]" },
-  { angle: 4, width: "w-24", delay: "[animation-delay:240ms]", tone: "[--ray:var(--iris-4)]" },
-  { angle: 18, width: "w-36", delay: "[animation-delay:360ms]", tone: "[--ray:var(--iris-3)]" },
-  { angle: 34, width: "w-20", delay: "[animation-delay:480ms]", tone: "[--ray:var(--iris-2)]" },
-]
+import { Quicksilver } from "@/registry/orza/ui/quicksilver"
 
 /**
- * Deck's signature piece: a hero on the visible page grid, with slow light
- * rays falling from above and a Flare line on the horizon. The rays rise in
- * once (transform and opacity) and then hold still: nothing here is live, so
- * nothing loops. With reduced motion they are simply there.
+ * Deck's signature piece: a hero over the sea at sunrise. A sun of molten metal
+ * comes up over the bottom edge and a small boat sails in across it, once
+ * (transform only). After that only the metal moves, slowly. With reduced
+ * motion all of it holds still.
  */
 export function HorizonHero({
   backdrop,
@@ -23,47 +15,33 @@ export function HorizonHero({
   children,
   ...props
 }: ComponentProps<"section"> & {
-  /** Replaces the light rays, such as a Bioluminescence shader. */
+  /** Replaces the sun and the boat, such as a Bioluminescence shader. */
   backdrop?: ReactNode
 }) {
   return (
-    <section data-slot="horizon-hero" className="relative isolate overflow-hidden" {...props}>
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        {/* The grid: 64px squares, fading out from the centre. */}
-        <div
-          className={cn(
-            "absolute inset-0 opacity-60",
-            "bg-[linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] bg-[size:64px_64px] bg-[position:center_top]",
-            "[mask-image:radial-gradient(ellipse_60%_70%_at_50%_30%,black,transparent)]"
-          )}
-        />
-        {backdrop}
-        {/* The light rays: one ember tone each, stronger on the dark page. */}
-        {backdrop ? null : (
-          <div className="absolute inset-x-0 -top-24 h-[120%] [--ray-mix:14%] [.dark_&]:[--ray-mix:20%]">
-            {rays.map((ray) => (
-              <span
-                key={ray.angle}
-                style={{ rotate: `${ray.angle}deg` }}
-                className={cn(
-                  "absolute top-0 left-1/2 h-full -translate-x-1/2 origin-top blur-xl",
-                  "bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--ray)_var(--ray-mix),transparent),transparent_75%)]",
-                  "motion-safe:animate-ray-in",
-                  ray.width,
-                  ray.delay,
-                  ray.tone
-                )}
-              />
-            ))}
+    <section data-slot="horizon-hero" className="relative isolate overflow-hidden border-b border-primary" {...props}>
+      {backdrop ?? (
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-44 overflow-hidden sm:h-60">
+          <div className="absolute top-0 left-1/2 aspect-square w-[36rem] max-w-[92vw] -translate-x-1/2 sm:w-[44rem]">
+            <div data-slot="horizon-sun" className="relative size-full rounded-full motion-safe:animate-rise">
+              <Quicksilver heat={0.65} flow={0.5} size={300} />
+            </div>
           </div>
-        )}
-        {/* The horizon: one ember line on the water, and its glow. */}
-        <div className="absolute inset-x-0 bottom-0 h-px bg-[linear-gradient(to_right,transparent,var(--iris-1)_25%,var(--iris-2)_50%,var(--iris-3)_75%,transparent)]" />
-        <div className="absolute bottom-0 left-1/2 h-24 w-2/3 -translate-x-1/2 translate-y-1/2 rounded-full bg-iris opacity-20 blur-3xl" />
-      </div>
+          <div className="absolute inset-x-0 bottom-0 flex justify-center">
+            <svg
+              data-slot="horizon-boat"
+              viewBox="0 0 24 20"
+              className="h-16 translate-x-24 fill-primary motion-safe:animate-sail-in sm:h-20 sm:translate-x-40"
+            >
+              <path d="M13 0c4.6 4.2 7.6 9.4 8.5 15.5H13ZM10.75 5v10.5H3c1.4-4.3 4-7.8 7.75-10.5ZM2 17h20.5L20 20H4.5Z" />
+            </svg>
+          </div>
+        </div>
+      )}
       <div
         className={cn(
-          "relative mx-auto flex max-w-page flex-col items-center gap-6 px-4 pt-24 pb-20 text-center sm:px-6 sm:pt-32 sm:pb-28",
+          "relative mx-auto flex max-w-page flex-col items-center gap-6 px-4 pt-20 text-center sm:px-6 sm:pt-28",
+          backdrop ? "pb-20 sm:pb-28" : "pb-56 sm:pb-76",
           className
         )}
       >
@@ -74,7 +52,7 @@ export function HorizonHero({
 }
 
 export function HorizonHeroEyebrow({ className, ...props }: ComponentProps<"p">) {
-  return <p className={cn("font-mono text-eyebrow text-tertiary uppercase", className)} {...props} />
+  return <p className={cn("text-label-md text-sail-text", className)} {...props} />
 }
 
 /** The page's one display-xl headline. */

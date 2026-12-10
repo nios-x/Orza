@@ -17,10 +17,10 @@ export function PropsTable({ component, description, props }: { component: strin
           <table className="w-full min-w-xl border-collapse text-left">
             <thead>
               <tr className="border-b border-border">
-                <th scope="col" className="px-4 py-2.5 font-mono text-eyebrow text-tertiary uppercase">Prop</th>
-                <th scope="col" className="px-4 py-2.5 font-mono text-eyebrow text-tertiary uppercase">Type</th>
-                <th scope="col" className="px-4 py-2.5 font-mono text-eyebrow text-tertiary uppercase">Default</th>
-                <th scope="col" className="px-4 py-2.5 font-mono text-eyebrow text-tertiary uppercase">Description</th>
+                <th scope="col" className="px-4 py-2.5 text-label-sm text-tertiary">Prop</th>
+                <th scope="col" className="px-4 py-2.5 text-label-sm text-tertiary">Type</th>
+                <th scope="col" className="px-4 py-2.5 text-label-sm text-tertiary">Default</th>
+                <th scope="col" className="px-4 py-2.5 text-label-sm text-tertiary">Description</th>
               </tr>
             </thead>
             <tbody>

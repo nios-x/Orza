@@ -268,7 +268,8 @@ export const rigging: ComponentDoc[] = [
         props: [
           { name: "span", type: "4 | 6 | 8 | 12", default: "4", description: "Columns spanned from md up." },
           { name: "rows", type: "1 | 2", default: "1", description: "Rows spanned from md up." },
-          { name: "asChild", type: "boolean", default: "false", description: "Makes the whole cell your link; it lifts to the surface on hover." },
+          { name: "tone", type: '"plain" | "ink" | "metal"', default: '"plain"', description: "Make the cell ink, plain or in an edge of liquid metal. One per grid." },
+          { name: "asChild", type: "boolean", default: "false", description: "Makes the whole cell your link; its edge turns to liquid metal on hover." },
         ],
       },
     ],

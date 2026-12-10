@@ -12,7 +12,7 @@ import { Button } from "@/registry/orza/ui/button"
 import { Sail } from "@/registry/orza/ui/sail"
 
 /** The names along the foot of the sail, and the tour: one lap, then it rests on the first. */
-const picks = ["sail", "dock", "toast", "compass", "sonar-button", "pricing", "aurora", "build-log"]
+const picks = ["sail", "dock", "toast", "compass", "sonar-button", "pricing", "quicksilver", "build-log"]
 const TOUR_MS = 3400
 
 const footLink =
@@ -93,7 +93,7 @@ export function SailHero({ header, title, lead }: { header: ReactNode; title: st
           <p className="max-w-[52ch] text-[17px] leading-6.5 font-medium text-pretty">{lead}</p>
         </div>
         <div className="flex flex-wrap items-center gap-x-7 gap-y-3">
-          <Button size="lg" className="h-15 min-w-46 px-7.5 text-[17px] font-semibold" onClick={() => copy(command)}>
+          <Button variant="flare" size="lg" className="h-15 min-w-46 px-7.5 text-[17px] font-semibold" onClick={() => copy(command)}>
             {copied ? "Copied" : "Copy command"}
           </Button>
           <span role="status" className="sr-only">

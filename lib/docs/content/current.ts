@@ -9,6 +9,49 @@ const motionRules = [
 
 export const current: ComponentDoc[] = [
   {
+    slug: "quicksilver",
+    name: "Quicksilver",
+    family: "current",
+    description: "Liquid metal for any component: a thin edge or a fill of flowing chrome that turns orange with heat. One WebGL context draws every one on the page.",
+    registry: "quicksilver",
+    files: ["quicksilver.tsx"],
+    exports: ["Quicksilver"],
+    usage: `<div className="relative rounded-lg bg-surface-overlay p-5">
+  …
+  <Quicksilver ring={2} heat={deploying ? 0.85 : 0.2} />
+</div>`,
+    demos: [
+      { slug: "default", title: "An edge and a fill", description: "With ring it is an edge that follows the element's own corners; without it, it fills the element." },
+      { slug: "heat", title: "Heat", description: "From cool chrome to molten. Tie it to state: live, on, chosen." },
+    ],
+    props: [
+      {
+        component: "Quicksilver",
+        description: "A <span>, aria-hidden. Its parent must be positioned, such as relative.",
+        props: [
+          { name: "ring", type: "number", description: "Edge width in pixels. Leave it out to fill the element." },
+          { name: "heat", type: "number", default: "0.2", description: "0 is chrome, 1 is molten. Changes ease in." },
+          { name: "flow", type: "number", default: "1", description: "Multiplies how fast it flows." },
+          { name: "size", type: "number", default: "48", description: "Width of the bands, in pixels. Smaller for small parts." },
+          { name: "color", type: "string", default: '"--sail"', description: "What it turns when hot: a CSS colour or token name, such as --danger." },
+          { name: "hover", type: '"parent" | string', default: '"parent"', description: "Whose pointer heats it: the parent, or the closest ancestor matching a selector." },
+          { name: "onHover", type: "boolean", default: "false", description: "Show it only while that element is hovered or holds keyboard focus." },
+        ],
+      },
+    ],
+    rules: [
+      "It is an accent: a 1.5 to 3px edge, or a fill on something small, such as a switch or a progress bar. The body it edges stays ink or paper. Never fill a card or a section with it.",
+      "Heat means something is live, on, chosen or under the pointer. Keep it near 0.1 to 0.3 at rest and go up to 0.85 for live.",
+      "Every surface shares one WebGL context and copies its picture into its own 2D canvas, so a page can hold many. They draw at 30 frames a second, only while on screen.",
+      "With reduced motion it is one still frame; without WebGL, plain colour.",
+      "Decorative only: say the same thing in text or with aria.",
+    ],
+    tags: ["webgl", "shader", "border", "cursor"],
+    signature: true,
+    tile: { width: 500, scale: 0.5 },
+    author,
+  },
+  {
     slug: "tide-text",
     name: "Tide Text",
     family: "current",
@@ -48,7 +91,7 @@ export const current: ComponentDoc[] = [
     slug: "flip-text",
     name: "Flip Text",
     family: "current",
-    description: "Letters flip up into place one after another, like a split-flap board, when the text scrolls into view.",
+    description: "Letters flip up into place one after another, like a split-flap board. Each lands orange, then dries to ink.",
     registry: "flip-text",
     files: ["flip-text.tsx"],
     exports: ["FlipText"],
@@ -69,7 +112,7 @@ export const current: ComponentDoc[] = [
         ],
       },
     ],
-    rules: [...motionRules, "Letters rotate on the X axis from 90° with a 600px perspective; with reduced motion the text only fades in."],
+    rules: [...motionRules, "Letters rotate on the X axis from 90° with a 600px perspective. The orange is a copy on top that fades, so no colour is animated. With reduced motion the text only fades in."],
     tags: ["text", "motion"],
     tile: { width: 520, scale: 0.55 },
     author,
@@ -88,7 +131,7 @@ export const current: ComponentDoc[] = [
   <Logo3 />
 </Marquee>`,
     demos: [
-      { slug: "default", title: "Logo rail", description: "Edges fade out. The second copy that makes the loop seamless is hidden from screen readers." },
+      { slug: "default", title: "Logo rail", description: "mark puts an orange pennant between the names. The second copy that makes the loop seamless is hidden from screen readers." },
       { slug: "cards", title: "Testimonials", description: "Rightward, 60 seconds per loop, 16px apart." },
     ],
     props: [
@@ -100,7 +143,8 @@ export const current: ComponentDoc[] = [
           { name: "duration", type: "number", default: "40", description: "Seconds per loop." },
           { name: "gap", type: "string", default: '"2rem"', description: "Any CSS length between items." },
           { name: "pauseOnHover", type: "boolean", default: "true", description: "Pause while hovered or while focus is inside." },
-          { name: "fade", type: "boolean", default: "true", description: "Fade the rail out at both edges." },
+          { name: "fade", type: "boolean", default: "true", description: "Fade the rail out at both edges. Turn it off for filled cards." },
+          { name: "mark", type: "boolean", default: "false", description: "Put an orange pennant after every item." },
         ],
       },
     ],
@@ -134,7 +178,10 @@ export const current: ComponentDoc[] = [
       {
         component: "Reveal",
         description: "A motion.div. Also accepts its props.",
-        props: [{ name: "delay", type: "number", default: "0", description: "Seconds to wait once in view." }],
+        props: [
+          { name: "delay", type: "number", default: "0", description: "Seconds to wait once in view." },
+          { name: "sheet", type: "boolean", default: "false", description: "Uncover it from under a solid orange sheet that pulls away to the right. Also on RevealItem." },
+        ],
       },
       { component: "RevealGroup", description: "Staggers its RevealItem children by 60ms.", props: [] },
     ],
@@ -182,7 +229,7 @@ export const current: ComponentDoc[] = [
     slug: "wake-trail",
     name: "Wake Trail",
     family: "current",
-    description: "Current's signature piece: a short wake of Flare dots that fade behind the cursor.",
+    description: "Current's signature piece: a drop of mercury that runs after the cursor, stretches into a tail as it speeds up and pools where it stops.",
     registry: "wake-trail",
     files: ["wake-trail.tsx"],
     exports: ["WakeTrail"],
@@ -195,15 +242,15 @@ export const current: ComponentDoc[] = [
         component: "WakeTrail",
         description: "A <div> that holds the trail area.",
         props: [
-          { name: "length", type: "number", default: "18", description: "Dots alive at once." },
-          { name: "fade", type: "number", default: "600", description: "Milliseconds a dot takes to fade." },
+          { name: "length", type: "number", default: "10", description: "How long the tail is, 2 to 16." },
+          { name: "size", type: "number", default: "13", description: "Radius of the drop, in pixels. The tail tapers from it." },
         ],
       },
     ],
     rules: [
       ...motionRules,
       "Opt-in on one area, never applied to the whole page.",
-      "Dots animate with the Web Animations API, so React does not re-render while the pointer moves.",
+      "A small WebGL shader draws it over the content, so React does not re-render while the pointer moves.",
       "With reduced motion there is no trail.",
     ],
     tags: ["cursor", "motion"],
@@ -214,7 +261,7 @@ export const current: ComponentDoc[] = [
     slug: "spotlight-card",
     name: "Spotlight Card",
     family: "current",
-    description: "A card with a soft light that follows the cursor on a float spring. For gallery tiles and pricing cards.",
+    description: "A card whose edge turns to liquid metal under the pointer, molten at the part nearest the cursor. For gallery tiles and pricing cards.",
     registry: "spotlight-card",
     files: ["spotlight-card.tsx"],
     exports: ["SpotlightCard"],
@@ -226,7 +273,7 @@ export const current: ComponentDoc[] = [
       {
         slug: "default",
         title: "Pricing cards",
-        description: "The light fades in on hover and on focus inside the card, and lifts the card to raised elevation.",
+        description: "Move along the edge: the metal heats where you are. It also shows on focus inside the card.",
         interact: { action: "hover", selector: "[data-slot=spotlight-card]" },
       },
     ],
@@ -234,15 +281,18 @@ export const current: ComponentDoc[] = [
       {
         component: "SpotlightCard",
         description: "A <div>. Also accepts its attributes.",
-        props: [{ name: "asChild", type: "boolean", default: "false", description: "Makes your link the card, with the Flare focus ring." }],
+        props: [
+          { name: "lit", type: "boolean", default: "false", description: "Keeps the edge on, for the one card that matters." },
+          { name: "asChild", type: "boolean", default: "false", description: "Makes your link the card, with the Flare focus ring." },
+        ],
       },
     ],
-    keyboard: [{ keys: "Tab", action: "Focus inside the card shows the light." }],
+    keyboard: [{ keys: "Tab", action: "Focus inside the card shows the metal edge." }],
     rules: [
       ...motionRules,
-      "The light is a 400px circle of primary at 7%, fading out by 40%, on its own layer moved with transform.",
+      "The edge is Quicksilver with ring={2}. Light one card at a time: lit is for the featured plan, not for every card.",
       "Use it on gallery tiles and pricing cards, never on forms.",
-      "With reduced motion the light stays at the top centre and only fades.",
+      "With reduced motion the metal holds still and only fades.",
     ],
     tags: ["card", "cursor", "motion"],
     tile: { width: 576, scale: 0.5 },
@@ -252,30 +302,30 @@ export const current: ComponentDoc[] = [
     slug: "ripple-text",
     name: "Ripple Text",
     family: "current",
-    description: "Text that ripples like water under the pointer, letters bending as the ring passes and their edges splitting into the iris colours.",
+    description: "Text as water: a ring of liquid metal runs out through the letters, bending them as it passes, and leaves them flat and inked again.",
     registry: "ripple-text",
     files: ["ripple-text.tsx"],
     exports: ["RippleText"],
     usage: `<h2 className="font-display text-display-lg">
   <RippleText>Make waves</RippleText>
 </h2>`,
-    demos: [{ slug: "default", title: "In a display heading", description: "Move the pointer over the words. It settles flat when the pointer leaves." }],
+    demos: [{ slug: "default", title: "In a display heading", description: "One drop falls when it comes into view. Move the pointer over the words for more; press for a bigger one." }],
     props: [
       {
         component: "RippleText",
         description: "A <span>. Children must be a single line of text.",
         props: [
           { name: "children", type: "string", description: "The text. It stays in the DOM for screen readers and selection." },
-          { name: "strength", type: "number", default: "1", description: "How far the ripple bends the letters, 0 to 2." },
+          { name: "strength", type: "number", default: "1", description: "How far the rings push the letters, 0 to 2." },
         ],
       },
     ],
     rules: [
       "WebGL runs one fragment shader on a full-screen triangle (lib/orza-gl.ts): no textures beyond what the effect needs, device pixel ratio capped.",
       "It renders only while on screen, with the tab visible and no data-orza-paused ancestor. With reduced motion it draws one still frame or falls back to CSS.",
-      "Colour comes from the iris tokens, read from CSS and re-read when the theme changes. No hex in the shader's callers.",
+      "The ring is chrome with an orange core, the sail token, read from CSS and re-read when the theme changes. No hex in the shader's callers.",
       "The texture is drawn from the element's own font and colour on its real baseline, so the canvas matches the DOM text.",
-      "It animates only while hovered or settling, then stops drawing.",
+      "It draws only while a ring is still going out, at most six at once, then stops.",
     ],
     tags: ["text", "webgl", "shader", "cursor"],
     tile: { width: 560, scale: 0.55 },
@@ -285,21 +335,23 @@ export const current: ComponentDoc[] = [
     slug: "bioluminescence",
     name: "Bioluminescence",
     family: "current",
-    description: "A shader backdrop of slow light under water in the aurora colours: a wash on paper, a glow on ink. The pointer pulls the light towards it.",
+    description: "A shader backdrop of fine threads of light, like the lines on a sea chart, that drift with the swell and bend and burn orange where the pointer stirs them.",
     registry: "bioluminescence",
     files: ["bioluminescence.tsx"],
     exports: ["Bioluminescence"],
-    usage: `<section className="relative isolate">
-  <Bioluminescence />
-  <h1>…</h1>
+    usage: `<section className="relative isolate overflow-hidden">
+  <Bioluminescence gap={20} />
+  <h1 className="w-fit bg-background p-6">…</h1>
 </section>`,
-    demos: [{ slug: "default", title: "Behind a heading", description: "It fills its relative container and sits behind the content." }],
+    demos: [{ slug: "default", title: "Beside a heading", description: "Move the pointer through it. The heading sits on a piece of the page cut out of the corner." }],
     props: [
       {
         component: "Bioluminescence",
         description: "A <div>, aria-hidden. Also accepts its attributes.",
         props: [
-          { name: "colors", type: "string[]", default: "aurora tokens", description: "Three colours of light: CSS colours or token names." },
+          { name: "colors", type: "string[]", default: "border-strong, primary, sail", description: "Three colours: a thread at rest, its glint, and where it burns. CSS colours or token names." },
+          { name: "gap", type: "number", default: "16", description: "Roughly how many pixels lie between two threads." },
+          { name: "speed", type: "number", default: "1", description: "Multiplies time. Changes ease in; 0 holds it still." },
           { name: "className", type: "string", description: "Size or fade it, such as a mask on one edge." },
         ],
       },
@@ -307,9 +359,8 @@ export const current: ComponentDoc[] = [
     rules: [
       "WebGL runs one fragment shader on a full-screen triangle (lib/orza-gl.ts): no textures beyond what the effect needs, device pixel ratio capped.",
       "It renders only while on screen, with the tab visible and no data-orza-paused ancestor. With reduced motion it draws one still frame or falls back to CSS.",
-      "Colour comes from the aurora tokens, read from CSS and re-read when the theme changes. No hex in the shader's callers.",
-      "Decorative only: keep text contrast against the plain background, not the light.",
-      "Rendered at device pixel ratio 1; it is soft by design, so the extra pixels buy nothing.",
+      "Each thread joins points of the same height, so they never cross. Colours are tokens, re-read when the theme changes.",
+      "Decorative only: put text on a solid piece of background, never straight on the threads.",
     ],
     tags: ["background", "webgl", "shader"],
     tile: { width: 640, scale: 0.45 },

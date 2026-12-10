@@ -47,7 +47,7 @@ export function DeckHeader({
       data-slot="deck-header"
       className={cn("flex flex-col gap-4", align === "center" && "items-center text-center", className)}
     >
-      {eyebrow ? <p className="font-mono text-eyebrow text-tertiary uppercase">{eyebrow}</p> : null}
+      {eyebrow ? <p className="text-label-md text-sail-text">{eyebrow}</p> : null}
       <h2 className="max-w-3xl font-display text-headline-md text-primary sm:text-headline-lg">{title}</h2>
       {description ? <p className="max-w-[60ch] text-body-lg text-secondary">{description}</p> : null}
     </div>

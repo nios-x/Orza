@@ -5,14 +5,17 @@ import { gotoDemo } from "./helpers"
 // Deck blocks, definition of done checks 2-4: states, keyboard and reduced
 // motion. Screenshots and axe run for every block in visual and a11y specs.
 
-test("horizon-hero: rays rise in, and stand still with reduced motion", async ({ page }) => {
+test("horizon-hero: the sun rises and the boat comes in, and both stand still with reduced motion", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" })
   await gotoDemo(page, "horizon-hero", "default", "dark")
-  const ray = page.locator("[data-slot=horizon-hero] [style*=rotate]").first()
-  await expect(ray).toHaveCSS("animation-name", "orza-ray-in")
+  const sun = page.locator("[data-slot=horizon-sun]")
+  const boat = page.locator("[data-slot=horizon-boat]")
+  await expect(sun).toHaveCSS("animation-name", "orza-rise")
+  await expect(boat).toHaveCSS("animation-name", "orza-sail-in")
 
   await page.emulateMedia({ reducedMotion: "reduce" })
-  await expect(ray).toHaveCSS("animation-name", "none")
+  await expect(sun).toHaveCSS("animation-name", "none")
+  await expect(boat).toHaveCSS("animation-name", "none")
   await expect(page.getByRole("heading", { level: 1, name: /Ship it/ })).toBeVisible()
 })
 
@@ -28,6 +31,8 @@ test("pricing: the billing switch rolls every price", async ({ page }) => {
   await expect(yearly).toHaveAttribute("aria-checked", "false")
   await expect(pro.locator("[data-slot=number-ticker] .sr-only")).toHaveText("$20")
   // One Flare action: only the featured plan's button.
+  // One plan is featured: lit, with the page's one flare action.
+  await expect(page.locator("[data-preview] [data-featured]")).toHaveCount(1)
   await expect(page.locator("[data-preview] [data-slot=button][data-variant=flare]")).toHaveCount(1)
 })
 

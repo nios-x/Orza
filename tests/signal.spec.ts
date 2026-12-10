@@ -88,6 +88,26 @@ test("beacon: live pulses, others hold, reduced motion stops the ring", async ({
   await expect(live).toHaveCSS("opacity", "0")
 })
 
+test("beacon: every status has a shape of its own", async ({ page }) => {
+  await gotoDemo(page, "beacon", "default", "light")
+  const shapes = await page.locator("[data-slot=beacon] svg").evaluateAll((marks) => marks.map((mark) => mark.innerHTML))
+  expect(shapes).toHaveLength(5)
+  expect(new Set(shapes).size).toBe(5)
+  // Live has no drawing: it is a bead of metal.
+  await expect(page.locator("[data-slot=beacon][data-status=live] [data-slot=beacon-bead] [data-slot=quicksilver]")).toHaveCount(1)
+})
+
+test("toast: shows the time left, except with reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" })
+  await gotoDemo(page, "toast", "default", "light")
+  await page.getByRole("button", { name: "Deploy" }).click()
+  const fuse = page.locator("[data-slot=toast-fuse]")
+  await expect(fuse).toHaveCSS("animation-name", "orza-fuse")
+  await expect(fuse).toHaveCSS("animation-duration", "5s")
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  await expect(fuse).toBeHidden()
+})
+
 test("beacon: label is read when there is no visible text", async ({ page }) => {
   await gotoDemo(page, "beacon", "inline", "dark")
   await expect(page.locator("[data-slot=beacon]")).toHaveText("Live")

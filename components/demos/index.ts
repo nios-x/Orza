@@ -6,6 +6,7 @@ import BadgeStatusDemo from "./badge/status"
 import BadgeVariantsDemo from "./badge/variants"
 import BeaconDefaultDemo from "./beacon/default"
 import BeaconInlineDemo from "./beacon/inline"
+import BeaconSolidDemo from "./beacon/solid"
 import BentoGridDefaultDemo from "./bento-grid/default"
 import BioluminescenceDefaultDemo from "./bioluminescence/default"
 import BuildLogFailedDemo from "./build-log/failed"
@@ -47,6 +48,8 @@ import NumberTickerLiveDemo from "./number-ticker/live"
 import PricingDefaultDemo from "./pricing/default"
 import ProgressDefaultDemo from "./progress/default"
 import ProgressVariantsDemo from "./progress/variants"
+import QuicksilverDefaultDemo from "./quicksilver/default"
+import QuicksilverHeatDemo from "./quicksilver/heat"
 import QuicksilverButtonDefaultDemo from "./quicksilver-button/default"
 import QuicksilverButtonSizesDemo from "./quicksilver-button/sizes"
 import RevealDefaultDemo from "./reveal/default"
@@ -89,6 +92,7 @@ export const demos: Record<string, Record<string, ComponentType>> = {
   "beacon": {
     "default": BeaconDefaultDemo,
     "inline": BeaconInlineDemo,
+    "solid": BeaconSolidDemo,
   },
   "bento-grid": {
     "default": BentoGridDefaultDemo,
@@ -178,6 +182,10 @@ export const demos: Record<string, Record<string, ComponentType>> = {
   "progress": {
     "default": ProgressDefaultDemo,
     "variants": ProgressVariantsDemo,
+  },
+  "quicksilver": {
+    "default": QuicksilverDefaultDemo,
+    "heat": QuicksilverHeatDemo,
   },
   "quicksilver-button": {
     "default": QuicksilverButtonDefaultDemo,

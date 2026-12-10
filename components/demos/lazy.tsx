@@ -14,6 +14,7 @@ const lazyDemos: Record<string, Record<string, ComponentType>> = {
   "beacon": {
     "default": dynamic(() => import("./beacon/default"), { loading: () => null }),
     "inline": dynamic(() => import("./beacon/inline"), { loading: () => null }),
+    "solid": dynamic(() => import("./beacon/solid"), { loading: () => null }),
   },
   "bento-grid": {
     "default": dynamic(() => import("./bento-grid/default"), { loading: () => null }),
@@ -103,6 +104,10 @@ const lazyDemos: Record<string, Record<string, ComponentType>> = {
   "progress": {
     "default": dynamic(() => import("./progress/default"), { loading: () => null }),
     "variants": dynamic(() => import("./progress/variants"), { loading: () => null }),
+  },
+  "quicksilver": {
+    "default": dynamic(() => import("./quicksilver/default"), { loading: () => null }),
+    "heat": dynamic(() => import("./quicksilver/heat"), { loading: () => null }),
   },
   "quicksilver-button": {
     "default": dynamic(() => import("./quicksilver-button/default"), { loading: () => null }),

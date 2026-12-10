@@ -2,6 +2,7 @@ import { Slot } from "radix-ui"
 import type { ComponentProps } from "react"
 
 import { cn } from "@/lib/orza-utils"
+import { Quicksilver } from "@/registry/orza/ui/quicksilver"
 
 /**
  * A 12-column feature grid. Cells share a 1px gap that shows the border
@@ -25,32 +26,51 @@ const spans = {
   12: "md:col-span-12",
 } as const
 
+const tones = {
+  plain: "bg-background",
+  /** The dark theme, whatever the page is in. */
+  ink: "dark bg-background text-primary",
+  /** Ink, in an edge of liquid metal. One per grid. */
+  metal: "dark bg-background text-primary",
+} as const
+
 /**
- * One cell. Spans 4, 6, 8 or 12 of the 12 columns from md up. Pass
- * `asChild` with a link to make the whole cell clickable.
+ * One cell. Spans 4, 6, 8 or 12 of the 12 columns from md up. Give one a
+ * `tone` to make it the grid's centre. Pass `asChild` with a link to make the
+ * whole cell clickable: its edge turns to liquid metal under the pointer.
  */
 export function BentoCell({
   span = 4,
   rows = 1,
+  tone = "plain",
   asChild,
   className,
+  children,
   ...props
-}: ComponentProps<"div"> & { span?: keyof typeof spans; rows?: 1 | 2; asChild?: boolean }) {
+}: ComponentProps<"div"> & {
+  span?: keyof typeof spans
+  rows?: 1 | 2
+  tone?: keyof typeof tones
+  asChild?: boolean
+}) {
   const Comp = asChild ? Slot.Root : "div"
   return (
     <Comp
       data-slot="bento-cell"
       className={cn(
-        "relative flex min-w-0 flex-col gap-3 bg-background p-6",
+        "relative flex min-w-0 flex-col gap-3 p-6",
+        tones[tone],
         spans[span],
         rows === 2 && "md:row-span-2",
-        // Link cells: lift to the surface on hover, and draw the ring above neighbours.
-        "[a&]:transition-colors [a&]:duration-150 [a&]:ease-standard [a&]:hover:bg-surface",
+        // Draw the focus ring above neighbours.
         "focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-flare",
         className
       )}
       {...props}
-    />
+    >
+      <Slot.Slottable>{children}</Slot.Slottable>
+      {tone === "metal" ? <Quicksilver ring={2} heat={0.35} /> : asChild ? <Quicksilver ring={2} heat={0.06} onHover /> : null}
+    </Comp>
   )
 }
 
@@ -69,7 +89,7 @@ export function BentoCellEyebrow({ className, ...props }: ComponentProps<"p">) {
   return (
     <p
       data-slot="bento-cell-eyebrow"
-      className={cn("font-mono text-eyebrow text-tertiary uppercase", className)}
+      className={cn("text-label-sm text-sail-text", className)}
       {...props}
     />
   )
