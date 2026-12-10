@@ -30,7 +30,6 @@ export default function DocsPage() {
   return (
     <article className="flex max-w-3xl flex-col gap-14">
       <header className="flex flex-col gap-4">
-        <p className="font-mono text-eyebrow text-tertiary uppercase">Docs</p>
         <h1 className="text-headline-lg text-primary">Introduction</h1>
         <p className="max-w-[65ch] text-body-lg text-secondary">
           orza is the component library of Rwaft: monochrome, motion-first React components and landing-page blocks built on
@@ -63,10 +62,10 @@ export default function DocsPage() {
         <p className={prose}>
           orza is light by default. Add the <code className={inlineCode}>dark</code> class to{" "}
           <code className={inlineCode}>&lt;html&gt;</code>, or to any element, for the dark theme, as shadcn does. The
-          palette is monochrome: ink and paper, with colour only for status, the shader backdrops (<code className={inlineCode}>silk</code> and{" "}
-          <code className={inlineCode}>aurora</code> tokens) and small live signals (
-          <code className={inlineCode}>iris</code> tokens). Colours, type, radius, shadows and easing are CSS variables, so
-          you can retune orza in one place.
+          palette is ink, paper and one orange, which is heat: it shows where something is on, live or under the pointer. To use your own colour,
+          change <code className={inlineCode}>--sail</code>, <code className={inlineCode}>--on-sail</code> (what sits on it),{" "}
+          <code className={inlineCode}>--sail-text</code> and <code className={inlineCode}>--sail-muted</code>. Type, radius, shadows
+          and easing are CSS variables too, so you can retune orza in one place.
         </p>
         <p className={prose}>
           Some token names, such as <code className={inlineCode}>primary</code> and{" "}

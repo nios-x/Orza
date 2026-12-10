@@ -42,7 +42,7 @@ export function TooltipContent({
           "origin-(--radix-tooltip-content-transform-origin)",
           "motion-safe:data-[state=delayed-open]:animate-enter motion-safe:data-[state=instant-open]:animate-enter motion-safe:data-[state=closed]:animate-exit",
           "motion-reduce:data-[state=delayed-open]:animate-fade-in motion-reduce:data-[state=instant-open]:animate-fade-in motion-reduce:data-[state=closed]:animate-fade-out",
-          "[&_[data-slot=kbd]]:bg-on-primary/10 [&_[data-slot=kbd]]:text-on-primary [&_[data-slot=kbd]]:shadow-none",
+          "[&_[data-slot=kbd]]:bg-on-primary/12 [&_[data-slot=kbd]]:text-sail-inverse [&_[data-slot=kbd]]:shadow-none",
           className
         )}
         {...props}

@@ -14,7 +14,7 @@ export function Input({ className, type = "text", ...props }: ComponentProps<"in
       className={cn(
         "flex h-9 w-full min-w-0 rounded-md bg-surface px-3 text-body-md text-primary",
         "ring-1 ring-border transition-[background-color,box-shadow] duration-150 ease-standard",
-        "placeholder:text-tertiary selection:bg-flare-muted",
+        "caret-sail-text placeholder:text-tertiary selection:bg-sail selection:text-on-sail",
         "not-disabled:hover:ring-border-strong",
         "focus-visible:bg-surface-raised focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-flare",
         "disabled:cursor-not-allowed disabled:opacity-40",

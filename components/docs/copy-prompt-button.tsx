@@ -10,6 +10,7 @@ export function CopyPromptButton({
   prompt,
   variant = "secondary",
   size = "sm",
+  iconOnly = false,
   className,
   name,
 }: {
@@ -17,6 +18,8 @@ export function CopyPromptButton({
   name: string
   variant?: ButtonProps["variant"]
   size?: ButtonProps["size"]
+  /** Just the icon, where space is short. */
+  iconOnly?: boolean
   className?: string
 }) {
   const [copied, setCopied] = useState(false)
@@ -41,10 +44,11 @@ export function CopyPromptButton({
       size={size}
       onClick={copy}
       className={className}
+      title={iconOnly ? "Copy prompt" : undefined}
       aria-label={`Copy prompt for ${name}`}
     >
       {copied ? <CheckIcon strokeWidth={1.5} className="text-success" /> : <SparklesIcon strokeWidth={1.5} />}
-      {copied ? "Copied" : "Copy prompt"}
+      {iconOnly ? null : copied ? "Copied" : "Copy prompt"}
       <span role="status" className="sr-only">
         {copied ? "Prompt copied to clipboard" : ""}
       </span>

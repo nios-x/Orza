@@ -16,6 +16,7 @@ import {
 import { cn } from "@/lib/orza-utils"
 import { Beacon } from "@/registry/orza/ui/beacon"
 import { Button } from "@/registry/orza/ui/button"
+import { Quicksilver } from "@/registry/orza/ui/quicksilver"
 
 export type LogStatus = "connecting" | "streaming" | "done" | "error"
 
@@ -23,23 +24,23 @@ export type LogStatus = "connecting" | "streaming" | "done" | "error"
 
 export type AnsiSegment = { text: string; className?: string }
 
-/** ANSI colours mapped to orza tokens: logs follow the theme, no hex. */
+/** ANSI colours mapped to orza tokens, no hex. Cyan, which tools use for commands and paths, is orange. */
 const ansiColours: Record<number, string> = {
   30: "text-tertiary",
   31: "text-danger",
   32: "text-success",
   33: "text-warning",
   34: "text-info",
-  35: "text-flare",
-  36: "text-info",
+  35: "text-sail-text",
+  36: "text-sail-text",
   37: "text-primary",
   90: "text-tertiary",
   91: "text-danger",
   92: "text-success",
   93: "text-warning",
   94: "text-info",
-  95: "text-flare",
-  96: "text-info",
+  95: "text-sail-text",
+  96: "text-sail-text",
   97: "text-primary",
 }
 
@@ -168,14 +169,30 @@ const statuses: Record<LogStatus, { beacon: ComponentProps<typeof Beacon>["statu
   error: { beacon: "danger", label: "Failed" },
 }
 
+/** A line with red in it is a failure, one with yellow a warning: the whole row says so. */
+function lineTone(segments: AnsiSegment[]) {
+  if (segments.some((segment) => segment.className?.includes("text-danger"))) return "danger"
+  if (segments.some((segment) => segment.className?.includes("text-warning"))) return "warning"
+  return undefined
+}
+
 const Line = memo(function Line({ number, line }: { number: number; line: string }) {
+  const segments = parseAnsi(line)
+  const tone = lineTone(segments)
   return (
-    <div data-slot="build-log-line" className="grid grid-cols-[3.5rem_1fr] hover:bg-surface-raised/60">
-      <span aria-hidden className="pr-4 text-right text-tertiary select-none tabular-nums">
+    <div
+      data-slot="build-log-line"
+      data-tone={tone}
+      className="group/line grid grid-cols-[3.25rem_1fr] hover:bg-surface-raised data-[tone=danger]:bg-danger/12"
+    >
+      <span
+        aria-hidden
+        className="mr-3 pr-2.5 text-right text-tertiary tabular-nums select-none group-hover/line:text-sail-text group-data-[tone=danger]/line:text-danger group-data-[tone=warning]/line:text-warning"
+      >
         {number}
       </span>
       <span className="min-w-0 pr-4 [overflow-wrap:anywhere] whitespace-pre-wrap">
-        {parseAnsi(line).map((segment, index) => (
+        {segments.map((segment, index) => (
           <span key={index} className={segment.className}>
             {segment.text}
           </span>
@@ -184,6 +201,14 @@ const Line = memo(function Line({ number, line }: { number: number; line: string
     </div>
   )
 })
+
+/** The edge of the panel: molten while lines arrive, then it cools, or stays hot in red. */
+const edges: Record<LogStatus, { heat: number; flow: number; color?: string }> = {
+  connecting: { heat: 0.2, flow: 0.6 },
+  streaming: { heat: 0.85, flow: 2 },
+  done: { heat: 0.1, flow: 0.5 },
+  error: { heat: 0.7, flow: 0.5, color: "--danger" },
+}
 
 /**
  * Logbook's signature piece: a terminal that streams a build. It colours
@@ -248,17 +273,20 @@ export function BuildLog({
       data-slot="build-log"
       data-status={status}
       aria-labelledby={titleId}
-      className={cn("relative flex flex-col overflow-hidden rounded-lg bg-surface shadow-hairline", className)}
+      // Always ink, as a terminal is, whatever the page around it.
+      className={cn("dark relative flex flex-col overflow-hidden rounded-lg bg-surface text-primary shadow-hairline", className)}
       {...props}
     >
-      <header className="flex items-center gap-3 border-b border-border py-2 pr-2 pl-4">
-        <h3 id={titleId} className="text-label-md text-primary">
+      <header className="flex h-13 shrink-0 items-center gap-3 border-b border-border pr-2.5 pl-4">
+        <h3 id={titleId} className="min-w-0 truncate text-title-md text-primary">
           {title}
         </h3>
         <span role="status">
-          <Beacon status={beacon}>{label}</Beacon>
+          <Beacon status={beacon} solid>
+            {label}
+          </Beacon>
         </span>
-        <span className="ml-auto font-mono text-eyebrow text-tertiary uppercase tabular-nums">{lines.length} lines</span>
+        <span className="ml-auto shrink-0 font-mono text-mono-md text-tertiary tabular-nums">{lines.length} lines</span>
         {actions}
         <Button
           variant="ghost"
@@ -289,25 +317,33 @@ export function BuildLog({
         ) : (
           lines.map((line, index) => <Line key={index} number={index + 1} line={line} />)
         )}
+        {/* The prompt: a solid orange block where the next line will land. */}
+        {status === "streaming" ? (
+          <div aria-hidden className="grid grid-cols-[3.25rem_1fr]">
+            <span className="mr-3 pr-2.5 text-right text-sail-text tabular-nums">{lines.length + 1}</span>
+            <span className="my-0.5 h-4 w-[1ch] bg-sail motion-safe:animate-cursor [[data-orza-paused]_&]:[animation-play-state:paused]" />
+          </div>
+        ) : null}
       </div>
 
       {!following ? (
         <Button
-          variant="secondary"
+          variant="flare"
           size="sm"
           onClick={jumpDown}
-          className="absolute right-3 bottom-3 shadow-raised"
+          className="absolute right-3 bottom-3"
         >
           <ArrowDownIcon aria-hidden strokeWidth={1.5} />
           Jump down
           {unseen > 0 ? (
-            <span className="text-tertiary tabular-nums">
+            <span className="tabular-nums">
               {unseen}
               <span className="sr-only"> new lines</span>
             </span>
           ) : null}
         </Button>
       ) : null}
+      <Quicksilver ring={2} {...edges[status]} />
     </section>
   )
 }

@@ -99,7 +99,8 @@ test("sonar button: a press sends a ring; Enter pings from the centre", async ({
   await gotoDemo(page, "sonar-button", "default", "dark")
   const button = page.getByRole("button", { name: "Deploy now" })
   await button.click({ position: { x: 10, y: 10 } })
-  await expect(button.locator("span.rounded-full")).toHaveCount(1)
+  // Two rings, the second chasing the first.
+  await expect(button.locator("span.rounded-full")).toHaveCount(2)
   await page.keyboard.press("Enter")
   await expect(button.locator("span.rounded-full")).not.toHaveCount(0)
 })

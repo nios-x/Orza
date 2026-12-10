@@ -1,6 +1,14 @@
-import type { CSSProperties, ComponentProps, ReactNode } from "react"
+import { Children, Fragment, type ComponentProps, type CSSProperties, type ReactNode } from "react"
 
 import { cn } from "@/lib/orza-utils"
+
+function Pennant() {
+  return (
+    <svg aria-hidden viewBox="0 0 12 14" fill="currentColor" className="h-3.5 w-3 shrink-0 text-sail">
+      <path d="M0 0 12 7 0 14Z" />
+    </svg>
+  )
+}
 
 /**
  * A rail that scrolls forever: logos, testimonials, status. Two copies of
@@ -16,6 +24,7 @@ export function Marquee({
   gap = "2rem",
   pauseOnHover = true,
   fade = true,
+  mark = false,
   className,
   style,
   ...props
@@ -29,7 +38,17 @@ export function Marquee({
   pauseOnHover?: boolean
   /** Fade the rail out at both edges. */
   fade?: boolean
+  /** Put an orange pennant after every item. */
+  mark?: boolean
 }) {
+  const items = mark
+    ? Children.toArray(children).map((child, index) => (
+        <Fragment key={index}>
+          {child}
+          <Pennant />
+        </Fragment>
+      ))
+    : children
   const track = cn(
     "flex min-w-full shrink-0 items-center justify-around gap-(--marquee-gap)",
     "motion-safe:animate-marquee [[data-orza-paused]_&]:[animation-play-state:paused]",
@@ -50,10 +69,10 @@ export function Marquee({
       {...props}
     >
       <div data-slot="marquee-track" className={track}>
-        {children}
+        {items}
       </div>
       <div data-slot="marquee-track" aria-hidden inert className={cn(track, "motion-reduce:hidden")}>
-        {children}
+        {items}
       </div>
     </div>
   )

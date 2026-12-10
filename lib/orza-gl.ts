@@ -13,7 +13,7 @@ import { isPaused, usePrefersReducedMotion } from "@/lib/orza-motion"
  *   u_resolution  canvas size in device pixels
  *   u_pointer     pointer position, 0–1 across the canvas, y up, eased
  *   u_hover       0–1, eased towards 1 while the pointer is over the element
- *   u_iris1..4    orza's iris tokens as RGB, re-read when the theme changes
+ *   u_sail        orza's orange, the sail token, as RGB
  *   u_ink         the primary token as RGB
  *   u_dark        1 in the dark theme, else 0
  *   u_colors      the `colors` option as RGB, with u_colorCount
@@ -27,7 +27,8 @@ import { isPaused, usePrefersReducedMotion } from "@/lib/orza-motion"
  * and draws it again when a prop, the size or the theme changes.
  */
 
-export type Uniforms = Record<string, number | readonly number[]>
+/** Numbers, vectors of two to four, or a Float32Array for an array of vec4 (name it "u_thing[0]"). */
+export type Uniforms = Record<string, number | readonly number[] | Float32Array>
 
 const MAX_COLORS = 6
 
@@ -48,10 +49,7 @@ uniform float u_time;
 uniform vec2 u_resolution;
 uniform vec2 u_pointer;
 uniform float u_hover;
-uniform vec3 u_iris1;
-uniform vec3 u_iris2;
-uniform vec3 u_iris3;
-uniform vec3 u_iris4;
+uniform vec3 u_sail;
 uniform vec3 u_ink;
 uniform float u_dark;
 uniform vec3 u_colors[${MAX_COLORS}];
@@ -80,11 +78,11 @@ float grain(vec2 p) {
 `
 
 /**
- * A CSS colour as 0–1 RGB. Takes any CSS colour, a token name (`--iris-1`) or
- * `var(--iris-1)`. It paints one pixel and reads it back, so every colour
+ * A CSS colour as 0–1 RGB. Takes any CSS colour, a token name (`--sail`) or
+ * `var(--sail)`. It paints one pixel and reads it back, so every colour
  * format the browser knows works, oklch() included.
  */
-function readColour(element: Element, value: string, probe: CanvasRenderingContext2D) {
+export function readColour(element: Element, value: string, probe: CanvasRenderingContext2D) {
   const token = value.match(/^(?:var\()?\s*(--[\w-]+)/)?.[1]
   const colour = token ? getComputedStyle(element).getPropertyValue(token).trim() : value
   probe.fillStyle = "#000000"
@@ -94,7 +92,7 @@ function readColour(element: Element, value: string, probe: CanvasRenderingConte
   return [r / 255, g / 255, b / 255]
 }
 
-function compile(gl: WebGLRenderingContext, type: number, source: string) {
+export function compile(gl: WebGLRenderingContext, type: number, source: string) {
   const shader = gl.createShader(type)
   if (!shader) return null
   gl.shaderSource(shader, source)
@@ -222,10 +220,11 @@ export function useShader(
       if (!locations.has(name)) locations.set(name, gl.getUniformLocation(program, name))
       return locations.get(name) ?? null
     }
-    const set = (name: string, value: number | readonly number[]) => {
+    const set = (name: string, value: number | readonly number[] | Float32Array) => {
       const location = locate(name)
       if (!location) return
       if (typeof value === "number") gl.uniform1f(location, value)
+      else if (value instanceof Float32Array) gl.uniform4fv(location, value)
       else if (value.length === 2) gl.uniform2f(location, value[0], value[1])
       else if (value.length === 3) gl.uniform3f(location, value[0], value[1], value[2])
       else if (value.length === 4) gl.uniform4f(location, value[0], value[1], value[2], value[3])
@@ -265,7 +264,7 @@ export function useShader(
       gl.uniform3fv(locate("u_colors[0]"), dye)
     }
     const readTheme = () => {
-      ;[1, 2, 3, 4].forEach((n) => set(`u_iris${n}`, readColour(canvas, `--iris-${n}`, probe)))
+      set("u_sail", readColour(canvas, "--sail", probe))
       set("u_ink", readColour(canvas, "--primary", probe))
       set("u_dark", canvas.closest(".dark") ? 1 : 0)
       readPalette(true)

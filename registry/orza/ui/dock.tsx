@@ -6,6 +6,7 @@ import { createContext, useContext, useRef, type ComponentProps } from "react"
 
 import { spring, usePrefersReducedMotion } from "@/lib/orza-motion"
 import { cn } from "@/lib/orza-utils"
+import { Quicksilver } from "@/registry/orza/ui/quicksilver"
 
 /** Distance in px from the pointer at which an icon is back to full size. */
 const RANGE = 120
@@ -47,10 +48,12 @@ export function Dock({
           if (event.pointerType === "mouse") pointerX.set(event.clientX)
         }}
         onPointerLeave={() => pointerX.set(Number.POSITIVE_INFINITY)}
-        className={cn("inline-flex rounded-xl bg-surface p-2 shadow-raised", className)}
+        className={cn("relative inline-flex rounded-xl bg-surface p-2.5 shadow-raised", className)}
         {...props}
       >
-        <ul className="flex items-end gap-3">{children}</ul>
+        {/* The edge heats under the pointer, along with the icons. */}
+        <Quicksilver ring={2} heat={0.12} />
+        <ul className="relative flex items-end gap-3">{children}</ul>
       </nav>
     </DockContext.Provider>
   )
@@ -105,7 +108,8 @@ export function DockItem({
         {...(!asChild && !props.href ? { type: "button" as const } : {})}
         className={cn(
           "relative flex size-10 items-center justify-center rounded-md bg-surface-raised text-secondary shadow-hairline",
-          "transition-colors duration-150 ease-standard hover:text-primary aria-[current=page]:text-primary",
+          "transition-colors duration-150 ease-standard hover:text-primary",
+          "aria-[current=page]:bg-primary aria-[current=page]:text-sail-inverse aria-[current=page]:shadow-none aria-[current=page]:hover:text-sail-inverse",
           "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-flare",
           "disabled:cursor-not-allowed disabled:opacity-40",
           "[&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-5",
@@ -125,7 +129,6 @@ export function DockItem({
       >
         {label}
       </span>
-      {active ? <span aria-hidden className="absolute -bottom-1.5 left-1/2 size-1 -translate-x-1/2 rounded-full bg-primary" /> : null}
     </motion.li>
   )
 }

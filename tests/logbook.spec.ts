@@ -45,6 +45,12 @@ test("build-log: copy gives plain text without escape codes", async ({ page, con
   expect(text).not.toContain("\x1b")
 })
 
+test("build-log: stays ink in the light theme, and failed rows stand out", async ({ page }) => {
+  await gotoDemo(page, "build-log", "failed", "light")
+  await expect(page.locator("[data-slot=build-log]")).toHaveCSS("background-color", "rgb(10, 10, 11)")
+  await expect(page.locator("[data-slot=build-log-line][data-tone=danger]")).toHaveCount(2)
+})
+
 test("deploy-status: the building timer counts up after hydration", async ({ page }) => {
   await gotoDemo(page, "deploy-status", "default", "dark")
   const building = page.locator("[data-slot=deploy-status][data-state=building]")
@@ -76,6 +82,29 @@ test("domain-card: Check again spins, then the domain verifies", async ({ page, 
   await expect(card.getByRole("status")).toHaveText("Verified", { timeout: 5000 })
   await expect(card.getByRole("region", { name: /DNS records/ })).toHaveCount(0)
   await expect(card.getByRole("link", { name: "docs.halyard.dev" })).toBeVisible()
+})
+
+test("env-table: pasting a .env file adds every line it can read", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"])
+  await gotoDemo(page, "env-table", "default", "light")
+  const table = page.locator("[data-slot=env-table]")
+  const file = ["# cache", "export REDIS_URL='redis://cache:6379'", "", "LOG_LEVEL=debug # noisy", "DATABASE_URL=postgres://other", "not a line"].join("\n")
+  await page.evaluate((text) => navigator.clipboard.writeText(text), file)
+  await table.getByRole("textbox", { name: "Key", exact: true }).focus()
+  await page.keyboard.press("ControlOrMeta+v")
+
+  await expect(table.locator("[data-slot=env-row]")).toHaveCount(5)
+  await expect(table.getByText("Added 2. Skipped 1 that already exists.")).toBeVisible()
+  await table.getByRole("button", { name: "Show value of REDIS_URL" }).click()
+  await expect(table.getByText("redis://cache:6379", { exact: true })).toBeVisible()
+  await table.getByRole("button", { name: "Show value of LOG_LEVEL" }).click()
+  await expect(table.getByText("debug", { exact: true })).toBeVisible()
+
+  // An ordinary key still pastes as text.
+  await page.evaluate(() => navigator.clipboard.writeText("SENTRY_DSN"))
+  await table.getByRole("textbox", { name: "Key", exact: true }).focus()
+  await page.keyboard.press("ControlOrMeta+v")
+  await expect(table.getByRole("textbox", { name: "Key", exact: true })).toHaveValue("SENTRY_DSN")
 })
 
 test("env-table: masked values, reveal, copy, add with validation, delete", async ({ page, context }) => {

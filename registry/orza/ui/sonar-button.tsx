@@ -60,18 +60,21 @@ export function SonarButton({
       onKeyDown={handleKeyDown}
       {...props}
     >
-      {pings.map((p) => (
-        <motion.span
-          key={p.id}
-          aria-hidden
-          className="pointer-events-none absolute -z-10 rounded-full border border-current"
-          style={{ left: p.x - p.radius, top: p.y - p.radius, width: p.radius * 2, height: p.radius * 2 }}
-          initial={{ scale: 0, opacity: 0.6 }}
-          animate={{ scale: 1, opacity: 0 }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          onAnimationComplete={() => setPings((current) => current.filter((item) => item.id !== p.id))}
-        />
-      ))}
+      {/* Two orange rings per press, the second chasing the first. */}
+      {pings.map((p) =>
+        [0, 0.14].map((delay) => (
+          <motion.span
+            key={`${p.id}-${delay}`}
+            aria-hidden
+            className="pointer-events-none absolute -z-10 rounded-full border-2 border-sail"
+            style={{ left: p.x - p.radius, top: p.y - p.radius, width: p.radius * 2, height: p.radius * 2 }}
+            initial={{ scale: 0, opacity: 1 }}
+            animate={{ scale: 1, opacity: 0 }}
+            transition={{ duration: 0.8, delay, ease: [0.16, 1, 0.3, 1] }}
+            onAnimationComplete={delay ? () => setPings((current) => current.filter((item) => item.id !== p.id)) : undefined}
+          />
+        ))
+      )}
       {children}
     </Button>
   )

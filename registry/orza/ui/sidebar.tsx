@@ -41,7 +41,7 @@ export function SidebarContent({ className, ...props }: ComponentProps<"nav">) {
   )
 }
 
-/** A labelled list of items. The label is a mono eyebrow, such as "01 / Hull". */
+/** A labelled list of items. */
 export function SidebarGroup({
   label,
   className,
@@ -58,7 +58,7 @@ export function SidebarGroup({
       {...props}
     >
       {label ? (
-        <p id={id} className="px-2 pb-1 font-mono text-eyebrow text-tertiary uppercase">
+        <p id={id} className="px-2 pb-1 text-label-sm text-tertiary">
           {label}
         </p>
       ) : null}
@@ -85,7 +85,7 @@ export function SidebarItem({
         className={cn(
           "flex h-8 w-full min-w-0 items-center gap-2 rounded-md px-2 text-label-md text-secondary",
           "transition-colors duration-150 ease-standard hover:bg-surface-raised hover:text-primary",
-          "aria-[current=page]:bg-surface-raised aria-[current=page]:text-primary",
+          "aria-[current=page]:bg-primary aria-[current=page]:text-on-primary aria-[current=page]:[--tertiary:var(--on-primary)] aria-[current=page]:[&_svg]:text-sail-inverse",
           "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-flare",
           "aria-disabled:pointer-events-none aria-disabled:opacity-40",
           "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
@@ -102,7 +102,7 @@ export function SidebarItemBadge({ className, ...props }: ComponentProps<"span">
   return (
     <span
       data-slot="sidebar-item-badge"
-      className={cn("ml-auto font-mono text-eyebrow text-tertiary tabular-nums", className)}
+      className={cn("ml-auto font-mono text-mono-md text-tertiary tabular-nums", className)}
       {...props}
     />
   )

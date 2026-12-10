@@ -28,7 +28,7 @@ export const logbook: ComponentDoc[] = [
         description: "A sample build streams from this site's /api/build-log route. Scroll up while it runs: the log stops following and Jump down brings you back.",
         ready: "[data-slot=build-log][data-status=done]",
       },
-      { slug: "failed", title: "A failed build", description: "ANSI red and bold map to orza's danger token and weight, in both themes." },
+      { slug: "failed", title: "A failed build", description: "Rows with red in them are tinted, and the edge stays hot in red." },
     ],
     props: [
       {
@@ -56,9 +56,11 @@ export const logbook: ComponentDoc[] = [
     ],
     rules: [
       ...statusRules,
-      "ANSI colours map to tokens: red to danger, green to success, yellow to warning, blue and cyan to info, magenta to flare, black, grey and dim to tertiary. No hex and no opacity tricks, so every colour keeps AA contrast.",
+      "Always ink, as a terminal is, in both themes. ANSI colours map to tokens: red to danger, green to success, yellow to warning, blue to info, cyan and magenta to orange, black, grey and dim to tertiary. No hex and no opacity tricks, so every colour keeps AA contrast.",
       "The log region does not announce every line (aria-live off); the status Beacon announces Streaming, Done or Failed.",
-      "Following the end is instant, so it reads the same with reduced motion. Only the live Beacon pulses, and it stops with reduced motion.",
+      "A line with red in it tints its whole row, so a failure shows while you scroll.",
+      "The edge is liquid metal: molten while lines arrive, cool when the build is done, hot in red when it failed.",
+      "Following the end is instant, so it reads the same with reduced motion. The metal, the Beacon and the cursor hold still with reduced motion.",
     ],
     tags: ["logs", "terminal", "streaming"],
     signature: true,
@@ -69,7 +71,7 @@ export const logbook: ComponentDoc[] = [
     slug: "deploy-status",
     name: "Deploy Status",
     family: "logbook",
-    description: "One deployment at a glance: queued, building, ready, error or canceled, with a live Beacon and a running timer while it builds.",
+    description: "One deployment at a glance: a running timer, and a course along the bottom edge that shows how far it has got. While it builds, its edge runs with molten metal.",
     registry: "deploy-status",
     files: ["deploy-status.tsx"],
     exports: ["DeployStatus", "DeployStatusBadge", "formatDuration", "type DeployState"],
@@ -109,7 +111,8 @@ export const logbook: ComponentDoc[] = [
     ],
     rules: [
       ...statusRules,
-      "Only a building deploy pulses. Queued and canceled are idle grey; ready is success; error is danger.",
+      "Only a building deploy is molten and moving. The others have a plain hairline that turns to chrome under the pointer. Queued and canceled are idle; ready is success; error is danger.",
+      "The course has three legs: queue, build, live. Finished legs are ink, metal runs through the one being built, and the last turns green or the build turns red.",
       "Times use Geist Mono with tabular numbers so the timer does not jitter. It renders after hydration, so server and client markup match.",
     ],
     tags: ["deploy", "status", "beacon"],
@@ -120,7 +123,7 @@ export const logbook: ComponentDoc[] = [
     slug: "domain-card",
     name: "Domain Card",
     family: "logbook",
-    description: "A custom domain with the DNS records to add, its verification status and a copy button on every name and value.",
+    description: "A custom domain with the DNS records to add and its verification status. Click any name or value to copy it.",
     registry: "domain-card",
     files: ["domain-card.tsx"],
     exports: ["DomainCard", "type DnsRecord", "type DomainStatus"],
@@ -152,7 +155,7 @@ export const logbook: ComponentDoc[] = [
     rules: [
       ...statusRules,
       "Pending is warning, Checking is the live Beacon, Verified is success, Invalid configuration is danger.",
-      "Copy buttons name what they copy, such as \"Copy value of CNAME record docs\", and show a check for 1.5s.",
+      "Every name and value is its own copy button. It names what it copies, such as \"Copy value of CNAME record docs\", and turns to ink for 1.5s.",
     ],
     tags: ["domains", "dns", "copy"],
     tile: { width: 640, scale: 0.42 },
@@ -162,16 +165,16 @@ export const logbook: ComponentDoc[] = [
     slug: "env-table",
     name: "Env Table",
     family: "logbook",
-    description: "Environment variables with masked values: reveal one at a time, copy without revealing, add and delete rows.",
+    description: "Environment variables with their values sealed under liquid metal: reveal one at a time, copy without revealing, and paste a whole .env file to add every line.",
     registry: "env-table",
     files: ["env-table.tsx"],
-    exports: ["EnvTable", "type EnvVar"],
+    exports: ["EnvTable", "parseEnv", "type EnvVar"],
     usage: `<EnvTable
   label="Production variables"
   value={vars}
   onValueChange={setVars}
 />`,
-    demos: [{ slug: "default", title: "Default", description: "Every value starts hidden behind the same twelve dots, so its length gives nothing away." }],
+    demos: [{ slug: "default", title: "Default", description: "Every value is sealed under a bar of the same length, so it gives nothing away. Paste a .env file into Key to add every line." }],
     props: [
       {
         component: "EnvTable",
@@ -192,6 +195,7 @@ export const logbook: ComponentDoc[] = [
     rules: [
       "Values are hidden by default and revealed one row at a time. Copy works without revealing.",
       "Keys use letters, digits and underscores and do not start with a digit; errors say what to fix.",
+      "Pasting KEY=value lines into Key adds them all, skips keys that already exist, and says how many of each. Comments, blank lines, export and quotes are handled.",
       "After a delete, focus moves to the next row's delete button, or to the Key field when the table is empty.",
       "Delete buttons name their row (\"Delete DATABASE_URL\") and turn danger on hover.",
     ],

@@ -56,7 +56,8 @@ test("wake-trail: no trail with reduced motion", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" })
   await gotoDemo(page, "wake-trail", "default", "dark")
   await sweep(page)
-  expect(await page.evaluate(() => document.getAnimations().length)).toBe(0)
+  await expect(page.locator("[data-slot=wake-trail]")).not.toHaveAttribute("data-wet")
+  await expect(page.locator("[data-slot=wake-trail] canvas")).toBeHidden()
 })
 
 for (const slug of ["tide-text", "flip-text", "marquee", "reveal", "number-ticker", "wake-trail", "spotlight-card"]) {
@@ -71,12 +72,19 @@ for (const slug of ["tide-text", "flip-text", "marquee", "reveal", "number-ticke
   })
 }
 
-test("wake-trail: dots follow the mouse", async ({ page }) => {
+test("wake-trail: the drop follows the mouse, and goes when it leaves", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" })
-  await gotoDemo(page, "wake-trail", "default", "dark")
+  await gotoDemo(page, "wake-trail", "default", "light")
+  const area = page.locator("[data-slot=wake-trail]")
+  await page.waitForTimeout(500)
+  await page.mouse.move(0, 0)
+  const dry = await area.screenshot()
   await sweep(page)
-  const running = await page.evaluate(() => document.getAnimations().length)
-  expect(running).toBeGreaterThan(0)
+  await expect(area).toHaveAttribute("data-wet", "")
+  expect((await area.screenshot()).equals(dry)).toBe(false)
+  await page.mouse.move(0, 0)
+  await expect(area).not.toHaveAttribute("data-wet")
+  await expect.poll(async () => (await area.screenshot()).equals(dry)).toBe(true)
 })
 
 test("spotlight-card: light shows on keyboard focus inside the card", async ({ page }) => {

@@ -5,12 +5,14 @@ import { Progress as ProgressPrimitive } from "radix-ui"
 import { useId, type ComponentProps, type ReactNode } from "react"
 
 import { cn } from "@/lib/orza-utils"
+import { Quicksilver } from "@/registry/orza/ui/quicksilver"
 
 const indicatorVariants = cva("h-full rounded-full", {
   variants: {
     variant: {
-      default: "bg-primary",
-      flare: "bg-iris",
+      // Liquid metal, hotter and faster for the one that is live.
+      default: "relative",
+      flare: "relative",
       success: "bg-success",
       danger: "bg-danger",
     },
@@ -19,9 +21,11 @@ const indicatorVariants = cva("h-full rounded-full", {
 })
 
 /**
- * A 4px bar (2px at size sm). With a value it fills by moving the
+ * A 6px bar (3px at size sm). With a value it fills by moving the
  * indicator (transform only). Without one it is indeterminate: a segment
  * slides across, or, with reduced motion, the whole track shows dimmed.
+ * The bar is liquid metal; the flare variant is thicker and molten, for work
+ * that is running now.
  */
 export function Progress({
   value,
@@ -54,8 +58,8 @@ export function Progress({
       max={max}
       aria-labelledby={label ? labelId : undefined}
       className={cn(
-        "relative w-full overflow-hidden rounded-full bg-surface-raised",
-        size === "sm" ? "h-0.5" : "h-1",
+        "relative w-full overflow-hidden rounded-full bg-border",
+        size === "sm" ? "h-[3px]" : variant === "flare" ? "h-2.5" : "h-1.5",
         !wrapped && className
       )}
       {...props}
@@ -69,7 +73,13 @@ export function Progress({
             : "w-2/5 motion-safe:animate-progress motion-reduce:w-full motion-reduce:opacity-40 [[data-orza-paused]_&]:[animation-play-state:paused]"
         )}
         style={determinate ? { translate: `${percent - 100}% 0` } : undefined}
-      />
+      >
+        {variant === "success" || variant === "danger" ? null : variant === "flare" ? (
+          <Quicksilver heat={0.9} flow={2.2} size={56} />
+        ) : (
+          <Quicksilver heat={0.7} size={56} />
+        )}
+      </ProgressPrimitive.Indicator>
     </ProgressPrimitive.Root>
   )
 
@@ -82,7 +92,7 @@ export function Progress({
           {label}
         </span>
         {showValue && determinate ? (
-          <span aria-hidden className="font-mono text-mono-md text-tertiary tabular-nums">
+          <span aria-hidden className="font-mono text-mono-md text-primary tabular-nums">
             {Math.round(percent)}%
           </span>
         ) : null}

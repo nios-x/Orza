@@ -127,7 +127,7 @@ export function Toaster({
             if (!open) dismiss(item.id)
           }}
           className={cn(
-            "pointer-events-auto relative flex w-full items-start gap-3 rounded-lg bg-surface-overlay p-4 pr-11 shadow-overlay",
+            "pointer-events-auto relative flex w-full items-start gap-3 overflow-hidden rounded-lg bg-surface-overlay p-4 pr-11 shadow-overlay",
             "motion-safe:data-[state=open]:animate-enter motion-safe:data-[state=closed]:animate-exit",
             "motion-reduce:data-[state=open]:animate-fade-in motion-reduce:data-[state=closed]:animate-fade-out",
             // Swipe right to dismiss: follow the finger, spring back, or slide out.
@@ -168,12 +168,21 @@ export function Toaster({
           >
             <XIcon aria-hidden className="size-4" strokeWidth={1.5} />
           </ToastPrimitive.Close>
+          {/* The time left. It waits while the toasts are hovered or focused, as the timer does. */}
+          {Number.isFinite(item.duration ?? duration) ? (
+            <span
+              aria-hidden
+              data-slot="toast-fuse"
+              style={{ animationDuration: `${item.duration ?? duration}ms` }}
+              className="absolute inset-x-0 bottom-0 h-[3px] origin-left bg-sail motion-safe:animate-fuse motion-reduce:hidden group-focus-within/toasts:[animation-play-state:paused] group-hover/toasts:[animation-play-state:paused]"
+            />
+          ) : null}
         </ToastPrimitive.Root>
       ))}
       <ToastPrimitive.Viewport
         data-slot="toast-viewport"
         className={cn(
-          "fixed right-0 bottom-0 z-[100] flex max-h-dvh w-full flex-col gap-2 p-4 outline-none sm:max-w-sm sm:p-6",
+          "group/toasts fixed right-0 bottom-0 z-[100] flex max-h-dvh w-full flex-col gap-2 p-4 outline-none sm:max-w-sm sm:p-6",
           className
         )}
       />

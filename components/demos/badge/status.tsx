@@ -9,7 +9,7 @@ export default function BadgeStatus() {
       <Badge variant="success" dot>
         Ready
       </Badge>
-      <Badge variant="warning" dot>
+      <Badge variant="flare" dot>
         Building
       </Badge>
       <Badge variant="danger" dot>

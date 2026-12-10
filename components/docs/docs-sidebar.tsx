@@ -27,7 +27,7 @@ export function DocsSidebar() {
                 {doc.name}
                 {doc.signature ? (
                   <span className="flex items-center">
-                    <span aria-hidden className="size-1.5 rounded-full bg-flare" />
+                    <span aria-hidden className="size-1.5 rounded-full bg-sail" />
                     <span className="sr-only">, signature piece</span>
                   </span>
                 ) : null}

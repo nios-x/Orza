@@ -3,6 +3,7 @@
 import { CheckIcon } from "lucide-react"
 import { useId, useState, type ReactNode } from "react"
 
+import { cn } from "@/lib/orza-utils"
 import { Badge } from "@/registry/orza/ui/badge"
 import { Button } from "@/registry/orza/ui/button"
 import { NumberTicker } from "@/registry/orza/ui/number-ticker"
@@ -17,7 +18,7 @@ export type Plan = {
   price: { monthly: number; yearly: number }
   features: string[]
   cta: string
-  /** The one plan that gets the Flare action. */
+  /** The one plan on an ink card with a metal edge. */
   featured?: boolean
 }
 
@@ -48,8 +49,8 @@ const sample: Plan[] = [
 
 /**
  * Three plans on Spotlight Cards with a monthly or yearly switch. Prices
- * roll with Number Ticker when the switch changes. The featured plan gets
- * the page's Flare action; the others stay secondary.
+ * roll with Number Ticker when the switch changes. The featured plan is ink in
+ * an edge of liquid metal, and has the page's Flare action.
  */
 export function Pricing({
   eyebrow,
@@ -83,7 +84,11 @@ export function Pricing({
       <ul className="mt-12 grid gap-4 lg:grid-cols-3">
         {plans.map((plan) => (
           <li key={plan.name} className="flex">
-            <SpotlightCard className="flex w-full flex-col gap-6">
+            <SpotlightCard
+              data-featured={plan.featured ? "" : undefined}
+              lit={plan.featured}
+              className={cn("flex w-full flex-col gap-6", plan.featured && "dark bg-surface-overlay text-primary lg:-my-4 lg:py-10")}
+            >
               <div className="flex items-center justify-between gap-4">
                 <h3 className="text-title-md text-primary">{plan.name}</h3>
                 {plan.featured ? <Badge variant="flare">Popular</Badge> : null}
@@ -100,8 +105,8 @@ export function Pricing({
               </p>
               <ul className="flex flex-col gap-3">
                 {plan.features.map((feature) => (
-                  <li key={feature} className="flex items-center gap-2 text-body-sm text-secondary">
-                    <CheckIcon aria-hidden className="size-4 shrink-0 text-primary" strokeWidth={1.5} />
+                  <li key={feature} className="flex items-center gap-2.5 text-body-md text-primary">
+                    <CheckIcon aria-hidden className="size-4 shrink-0 text-sail-text" strokeWidth={2.5} />
                     {feature}
                   </li>
                 ))}

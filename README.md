@@ -24,10 +24,10 @@ Copy them. Paste them. Own them.
 ## Why orza
 
 - **You own the code.** Components are plain `.tsx` files in your repo, built on React, Tailwind CSS v4 and Motion. Change anything.
-- **Motion with a purpose.** Hover glows, cursor trails and morphing text, each tuned with spring physics and each with a built-in reduced-motion fallback.
+- **Motion with a purpose.** Ripples, cursor trails and morphing text, each tuned with spring physics and each with a built-in reduced-motion fallback.
 - **Ready for AI agents.** Every component has a **Copy prompt** button, and the repo ships a [`DESIGN.md`](./DESIGN.md), so Claude Code, Cursor or any other agent can build screens that match the system.
 - **Made for Rwaft.** The Logbook family (deploy status, build logs, domain cards) is the same UI that runs the Rwaft dashboard.
-- **Calm by default.** Ink on paper and hairline borders. Colour comes from one shader backdrop at a time, such as [Silk](https://orza.rwaft.live/components/silk) or [Aurora](https://orza.rwaft.live/components/aurora).
+- **Quiet body, living edge.** Ink on paper, and a thin edge of [liquid metal](https://orza.rwaft.live/components/quicksilver) that turns orange where something is on, live or under the pointer. A shader backdrop, such as [Sail](https://orza.rwaft.live/components/sail) or [Silk](https://orza.rwaft.live/components/silk), can take the stage once per view.
 
 ## Quick start
 
@@ -95,7 +95,7 @@ export default function Hero() {
 | --- | --- | --- | --- |
 | 01 | **Hull** (primitives) | Button, Input, Select, Slider, Checkbox, Switch, Badge, Kbd, Tooltip, Quicksilver Button | **Sonar Button**: a ring ripples out from the click point |
 | 02 | **Rigging** (layout & navigation) | Navbar, Dock, Sidebar, Tabs, Bento Grid | **Compass**: a `⌘K` command palette |
-| 03 | **Current** (motion & text) | Tide Text, Flip Text, Marquee, Reveal, Number Ticker, Spotlight Card, and the shaders: Silk, Aurora, Sail, Bioluminescence, Ripple Text | **Wake Trail**: a fading trail behind the cursor |
+| 03 | **Current** (motion & text) | Tide Text, Flip Text, Marquee, Reveal, Number Ticker, Spotlight Card, and the shaders: Silk, Aurora, Sail, Bioluminescence, Ripple Text | **Quicksilver**: liquid metal for any component. **Wake Trail**: a drop of mercury behind the cursor |
 | 04 | **Deck** (landing-page blocks) | Hero, Features, Pricing, Testimonials, CTA, Footer | **Horizon Hero**: grid lines with slow light rays |
 | 05 | **Signal** (feedback) | Toast, Progress, Skeleton, Empty State | **Beacon**: a pulsing live-status dot |
 | 06 | **Logbook** (Rwaft-native) | Deploy Status, Build Log, Domain Card, Env Table | **Live Build Log**: a streaming terminal with auto-scroll |
@@ -136,7 +136,7 @@ What this means in a project that already ran `shadcn init`:
 
 A namespaced `--orza-*` prefix is under consideration before v1.0.
 
-**Want a different accent?** Change `--flare` and `--on-flare` (and their `.dark` versions). Keep each pair at a contrast of at least 4.5:1. The shader backdrops take a `colors` prop, or change the `--silk-*` and `--aurora-*` tokens to recolour them everywhere.
+**Want a different accent?** Change `--sail` and `--on-sail` (what sits on it), and `--sail-text` and `--sail-muted` with their `.dark` versions. Keep `--on-sail` on `--sail`, and `--sail-text` on the page, at a contrast of at least 4.5:1. The shader backdrops take a `colors` prop, or change the `--silk-*` and `--aurora-*` tokens to recolour them everywhere.
 
 **Fonts:** Geist Sans and Geist Mono come from the `geist` npm package (`--font-geist-sans`, `--font-geist-mono`). Headings use `--font-display`, which is Geist Sans unless you point it at another face.
 

@@ -96,7 +96,8 @@ function Wind() {
         value={[wind]}
         onValueChange={([value]) => setWind(value)}
         format={(value) => `${value} kn`}
-        className="gap-3 [&>div>span]:text-[22px] [&>div>span]:leading-8 [&>div>span]:font-semibold [&>div>span]:text-primary"
+        // On the orange cloth the range has to be ink.
+        className="gap-3 [--sail:var(--pitch)] [&>div>span]:text-[22px] [&>div>span]:leading-8 [&>div>span]:font-semibold [&>div>span]:text-primary"
       />
     </>
   )
@@ -140,7 +141,7 @@ function Palette() {
               }}
             >
               {entry.registry}
-              <CompassItemHint className="font-sans text-body-sm tracking-normal normal-case">{entry.family}</CompassItemHint>
+              <CompassItemHint>{entry.family}</CompassItemHint>
             </CompassItem>
           ))}
         </CompassList>
@@ -191,7 +192,7 @@ export function Workbench() {
       </Panel>
       <Panel slug="sonar-button" className="on-cloth min-h-110 bg-(--fog) max-md:min-h-80 md:col-span-3 xl:col-span-5">
         <div className="flex justify-center">
-          <SonarButton size="lg" onClick={() => setRun((value) => value + 1)} className="h-19 rounded-[18px] px-11 text-[22px]">
+          <SonarButton variant="flare" size="lg" onClick={() => setRun((value) => value + 1)} className="h-19 rounded-[18px] px-11 text-[22px]">
             Deploy now
           </SonarButton>
         </div>
