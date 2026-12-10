@@ -4,18 +4,12 @@ import type { ReactNode } from "react"
 
 import { CodeBlock } from "@/components/docs/code-block"
 import { InstallCommand } from "@/components/docs/install-command"
-import { site } from "@/lib/docs/site"
+import { registryConfig, site } from "@/lib/docs/site"
 
 export const metadata: Metadata = {
   title: "Introduction",
   description: "Install orza components with the shadcn CLI and theme them with orza's tokens.",
 }
-
-const registryConfig = `{
-  "registries": {
-    "@orza": "${site.url}/r/{name}.json"
-  }
-}`
 
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (

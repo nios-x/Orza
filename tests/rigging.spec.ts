@@ -51,7 +51,10 @@ test("tabs: arrow keys move and open tabs, underline follows", async ({ page }) 
 test("tabs: disabled tab is skipped", async ({ page }) => {
   await gotoDemo(page, "tabs", "icons", "dark")
   await page.keyboard.press("Tab")
+  // Radix moves focus on a timer after each key, so wait for it before the next one.
+  await expect(page.getByRole("tab", { name: "Deployments" })).toBeFocused()
   await page.keyboard.press("ArrowRight")
+  await expect(page.getByRole("tab", { name: "Domains" })).toBeFocused()
   await page.keyboard.press("ArrowRight")
   await expect(page.getByRole("tab", { name: "Settings" })).toBeFocused()
 })

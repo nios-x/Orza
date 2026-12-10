@@ -307,7 +307,7 @@ Orza is the UI kit of **Rwaft** and lives at `orza.rwaft.live`. It is light-firs
 
 Every component is copy-paste React + Tailwind CSS v4 + Motion, shipped through a shadcn-compatible registry. You own the code once it lands in your repo.
 
-**The feel in one line:** white paper, tight black type, and one sheet of molten silk moving behind real, working controls.
+**The feel in one line:** white paper, one install command set large, and a sheet of molten silk that changes with it.
 
 ### What we borrowed, and from whom
 
@@ -344,7 +344,7 @@ The palette is neutral ink and paper, plus status colours, an ember for live sig
 
 **Rule of one:** one flare action and one shader backdrop per view. If there are more, demote the extra actions to primary or secondary, and drop the extra backdrop.
 
-**On a backdrop:** text and controls sit on an opaque surface (`surface-overlay` with `shadow-overlay`), never straight on the shader. Its light and dark areas move, so no text colour is safe on it.
+**On a backdrop:** text and controls sit on a sheet of the page (see Layout) or an opaque surface (`surface-overlay` with `shadow-overlay`), never straight on the shader. Its light and dark areas move, so no text colour is safe on it.
 
 ## Typography
 
@@ -372,6 +372,8 @@ The palette is neutral ink and paper, plus status colours, an ember for live sig
 - **Container** max width 1200px with 24px sides inside it (16px under 640px). Navbar, sections, blocks and the footer all use it, so their edges line up down the page.
 - **12-column grid** with 24px gutters. Alignment shows the grid; don't draw it with dashed guides or crosshairs. Horizon Hero is the exception: its faint grid is the piece.
 - **Full-bleed bands:** a shader backdrop runs to both edges of the window with square corners, and its content sits in the container.
+- **Sheets:** what goes with a backdrop comes in on a sheet of `background`: square, no shadow or hairline, flush with the page below and with one side of the window, its inner edge on a column of the page. It reads as the page cut around the shader, not a card floating on it.
+- **The command** is the homepage's headline: `npx shadcn@latest add @orza/` in Geist Mono across the whole container, sized so the longest name just fits, with the name as a wheel you can click, arrow through or type into. What is in the slot is on the stage above it, and the silk is dyed for its family.
 - **Bento grids** for feature sections: cells span 4, 6 or 8 columns and share a 1px gap that shows the border colour, so the grid reads as one cut sheet.
 - **Component gallery:** 3 columns on desktop, 2 on tablet, 1 on mobile. Each item is a `preview-tile` with the component name, author and tags underneath.
 - **Breakpoints:** sm 640px, md 768px, lg 1024px, xl 1280px.
@@ -432,7 +434,7 @@ export const spring = {
 - Previews in the gallery play on hover and pause on mouse leave, like on 21st.dev. On touch devices they play once when scrolled into view.
 - Signature effects (Wake Trail, Tide Text, Sonar, Spotlight) are opt-in components, never applied globally.
 - **Reduced motion:** when `prefers-reduced-motion: reduce` is set, remove all transforms, stop marquees and trails, and keep only opacity fades of 150ms or less. Every motion component must handle this.
-- **Shaders:** WebGL effects run one fragment shader through `lib/orza-gl.ts`. They render only while on screen and the tab is visible, cap the pixel ratio and the total pixel count, read colours from tokens, recover from a lost context, draw one still frame (or a CSS fallback) with reduced motion, and keep working text in the DOM for screen readers.
+- **Shaders:** WebGL effects run one fragment shader through `lib/orza-gl.ts`. They render only while on screen and the tab is visible, cap the pixel ratio and the total pixel count, read colours from tokens, mix in a new palette or speed over about a second, recover from a lost context, draw one still frame (or a CSS fallback) with reduced motion, and keep working text in the DOM for screen readers.
 
 ## Voice & Content Strategy
 

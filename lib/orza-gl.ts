@@ -131,7 +131,7 @@ export function releaseContext(canvas: HTMLCanvasElement, gl: WebGLRenderingCont
 type ShaderOptions = {
   /** Your own uniforms: an object, or a function called on every frame. */
   uniforms?: Uniforms | (() => Uniforms)
-  /** Up to six colours for palette(): CSS colours or token names. */
+  /** Up to six colours for palette(): CSS colours or token names. Changes ease in. */
   colors?: readonly string[]
   /** Multiplies time. Changes ease in, so the picture never jumps. */
   speed?: number
@@ -218,21 +218,44 @@ export function useShader(
       else if (value.length === 4) gl.uniform4f(location, value[0], value[1], value[2], value[3])
     }
 
-    // Colours: read once, then again when the theme or the `colors` option changes.
+    // Colours: read once, then again when the theme or the `colors` option
+    // changes. A new palette of the same length mixes in over about a second,
+    // like dye; a theme change, or reduced motion, sets it at once.
     let painted = ""
-    const readPalette = () => {
+    let colourCount = 0
+    let dyeing = false
+    let dyeTo: number[] = []
+    const dye = new Float32Array(MAX_COLORS * 3)
+    const readPalette = (atOnce: boolean) => {
       painted = latest.current.palette
       if (!painted) return
       const list = painted.split("|").slice(0, MAX_COLORS)
-      const values = Array.from({ length: MAX_COLORS }, (_, i) => readColour(canvas, list[Math.min(i, list.length - 1)], probe))
-      gl.uniform3fv(locate("u_colors[0]"), values.flat())
-      set("u_colorCount", list.length)
+      dyeTo = Array.from({ length: MAX_COLORS }, (_, i) => readColour(canvas, list[Math.min(i, list.length - 1)], probe)).flat()
+      dyeing = !atOnce && list.length === colourCount
+      colourCount = list.length
+      set("u_colorCount", colourCount)
+      if (!dyeing) {
+        dye.set(dyeTo)
+        gl.uniform3fv(locate("u_colors[0]"), dye)
+      }
+    }
+    const mixDye = (amount: number) => {
+      let furthest = 0
+      dyeTo.forEach((value, i) => {
+        dye[i] += (value - dye[i]) * amount
+        furthest = Math.max(furthest, Math.abs(value - dye[i]))
+      })
+      if (furthest < 0.002) {
+        dye.set(dyeTo)
+        dyeing = false
+      }
+      gl.uniform3fv(locate("u_colors[0]"), dye)
     }
     const readTheme = () => {
       ;[1, 2, 3, 4].forEach((n) => set(`u_iris${n}`, readColour(canvas, `--iris-${n}`, probe)))
       set("u_ink", readColour(canvas, "--primary", probe))
       set("u_dark", canvas.closest(".dark") ? 1 : 0)
-      readPalette()
+      readPalette(true)
     }
     readTheme()
     const themeObserver = new MutationObserver(() => {
@@ -308,7 +331,7 @@ export function useShader(
 
     function draw() {
       const { uniforms: own } = latest.current
-      if (latest.current.palette !== painted) readPalette()
+      if (latest.current.palette !== painted) readPalette(reduceMotion)
       set("u_time", clock)
       set("u_pointer", pointer)
       set("u_hover", hover)
@@ -328,6 +351,7 @@ export function useShader(
       hover += ((hovering ? 1 : 0) - hover) * Math.min(1, delta * 6)
       pointer[0] += (aim[0] - pointer[0]) * Math.min(1, delta * 12)
       pointer[1] += (aim[1] - pointer[1]) * Math.min(1, delta * 12)
+      if (dyeing) mixDye(Math.min(1, delta * 4))
       draw()
     }
 
