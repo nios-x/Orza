@@ -34,6 +34,8 @@ import DeployStatusDefaultDemo from "./deploy-status/default"
 import DockDefaultDemo from "./dock/default"
 import DomainCardDefaultDemo from "./domain-card/default"
 import DomainCardErrorDemo from "./domain-card/error"
+import DropdownMenuChoicesDemo from "./dropdown-menu/choices"
+import DropdownMenuDefaultDemo from "./dropdown-menu/default"
 import EmptyStateDefaultDemo from "./empty-state/default"
 import EmptyStateSearchDemo from "./empty-state/search"
 import EnvTableDefaultDemo from "./env-table/default"
@@ -167,6 +169,10 @@ export const demos: Record<string, Record<string, ComponentType>> = {
   "domain-card": {
     "default": DomainCardDefaultDemo,
     "error": DomainCardErrorDemo,
+  },
+  "dropdown-menu": {
+    "choices": DropdownMenuChoicesDemo,
+    "default": DropdownMenuDefaultDemo,
   },
   "empty-state": {
     "default": EmptyStateDefaultDemo,

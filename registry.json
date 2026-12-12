@@ -924,6 +924,30 @@
       ]
     },
     {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown Menu",
+      "description": "A list of actions on the overlay surface, with checks, radio choices, shortcuts and submenus. Built on Radix Dropdown Menu.",
+      "author": "nios-x <https://github.com/nios-x>",
+      "dependencies": [
+        "radix-ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@orza/theme",
+        "@orza/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/orza/ui/dropdown-menu.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "rigging"
+      ]
+    },
+    {
       "name": "tide-text",
       "type": "registry:ui",
       "title": "Tide Text",

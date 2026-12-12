@@ -71,6 +71,10 @@ const lazyDemos: Record<string, Record<string, ComponentType>> = {
     "default": dynamic(() => import("./domain-card/default"), { loading: () => null }),
     "error": dynamic(() => import("./domain-card/error"), { loading: () => null }),
   },
+  "dropdown-menu": {
+    "choices": dynamic(() => import("./dropdown-menu/choices"), { loading: () => null }),
+    "default": dynamic(() => import("./dropdown-menu/default"), { loading: () => null }),
+  },
   "empty-state": {
     "default": dynamic(() => import("./empty-state/default"), { loading: () => null }),
     "search": dynamic(() => import("./empty-state/search"), { loading: () => null }),

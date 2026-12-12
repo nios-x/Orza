@@ -457,4 +457,77 @@ export const rigging: ComponentDoc[] = [
     primitive: { name: "Radix Popover", href: radixHref("popover") },
     author,
   },
+  {
+    slug: "dropdown-menu",
+    name: "Dropdown Menu",
+    family: "rigging",
+    description: "A list of actions on the overlay surface. The row you are on is solid ink with an orange icon, as in Select and Compass. Checks, radio choices, shortcuts and submenus.",
+    registry: "dropdown-menu",
+    files: ["dropdown-menu.tsx"],
+    exports: [
+      "DropdownMenu",
+      "DropdownMenuTrigger",
+      "DropdownMenuContent",
+      "DropdownMenuItem",
+      "DropdownMenuCheckboxItem",
+      "DropdownMenuRadioGroup",
+      "DropdownMenuRadioItem",
+      "DropdownMenuLabel",
+      "DropdownMenuSeparator",
+      "DropdownMenuShortcut",
+      "DropdownMenuGroup",
+      "DropdownMenuSub",
+      "DropdownMenuSubTrigger",
+      "DropdownMenuSubContent",
+    ],
+    usage: `<DropdownMenu>
+  <DropdownMenuTrigger asChild>
+    <Button variant="secondary" size="icon" aria-label="Actions"><EllipsisIcon /></Button>
+  </DropdownMenuTrigger>
+  <DropdownMenuContent align="end">
+    <DropdownMenuItem>Redeploy</DropdownMenuItem>
+    <DropdownMenuSeparator />
+    <DropdownMenuItem variant="danger">Delete</DropdownMenuItem>
+  </DropdownMenuContent>
+</DropdownMenu>`,
+    demos: [
+      { slug: "default", title: "Actions", description: "Icons, shortcuts and one danger item at the end, after a separator.", interact: { action: "click", selector: "button" } },
+      { slug: "choices", title: "Checks, choices and a submenu", description: "Checkbox items take an orange check, radio items an orange dot." },
+    ],
+    props: [
+      { component: "DropdownMenu", props: [{ name: "open / defaultOpen", type: "boolean", description: "Controlled or uncontrolled." }, { name: "modal", type: "boolean", default: "true", description: "Blocks the page behind while open." }] },
+      {
+        component: "DropdownMenuContent",
+        props: [
+          { name: "align", type: '"start" | "center" | "end"', default: '"center"', description: "Alignment against the trigger." },
+          { name: "sideOffset", type: "number", default: "6", description: "Gap from the trigger in px." },
+        ],
+      },
+      {
+        component: "DropdownMenuItem",
+        props: [
+          { name: "variant", type: '"default" | "danger"', default: '"default"', description: "Danger is for an action that deletes or cannot be undone." },
+          { name: "inset", type: "boolean", default: "false", description: "Lines text up with items that have an icon or a check." },
+          { name: "onSelect", type: "(event: Event) => void", description: "Runs the action. Call event.preventDefault() to keep the menu open." },
+          { name: "disabled", type: "boolean", description: "Skips the item." },
+        ],
+      },
+    ],
+    keyboard: [
+      { keys: "Enter / Space / ↓", action: "Opens the menu from the trigger." },
+      { keys: "↑ ↓", action: "Moves between items. Typing a letter jumps to an item." },
+      { keys: "→ / ←", action: "Opens or closes a submenu." },
+      { keys: "Enter", action: "Runs the item." },
+      { keys: "Escape", action: "Closes the menu and returns focus to the trigger." },
+    ],
+    rules: [
+      "Label items with a verb, two words at most.",
+      "Put danger items last, after a separator.",
+      "An icon-only trigger needs an aria-label.",
+      "Shortcuts shown in the menu must be bound elsewhere in the app; the menu does not bind them.",
+    ],
+    tags: ["overlay", "navigation"],
+    primitive: { name: "Radix Dropdown Menu", href: radixHref("dropdown-menu") },
+    author,
+  },
 ]
