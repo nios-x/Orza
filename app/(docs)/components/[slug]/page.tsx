@@ -8,6 +8,8 @@ import { CodeBlock } from "@/components/docs/code-block"
 import { ComponentPreview } from "@/components/docs/component-preview"
 import { CopyPromptButton } from "@/components/docs/copy-prompt-button"
 import { InstallCommand } from "@/components/docs/install-command"
+import { InstallTabs } from "@/components/docs/install-tabs"
+import { DependencySummary, ManualInstall } from "@/components/docs/manual-install"
 import { PropsTable } from "@/components/docs/props-table"
 import { componentDocs, getComponentDoc } from "@/lib/docs/components"
 import { familyEyebrow } from "@/lib/docs/families"
@@ -81,15 +83,25 @@ export default async function ComponentPage({ params }: PageProps<"/components/[
       <ComponentPreview doc={doc} demo={first} />
 
       <Section id="installation" title="Installation">
-        <InstallCommand command={installCommand(doc)} />
-        <p className="text-body-sm text-tertiary">
-          Needs the <code className="font-mono text-mono-md text-secondary">@orza</code> registry in{" "}
-          <code className="font-mono text-mono-md text-secondary">components.json</code>.{" "}
-          <Link href="/docs#installation" className="text-secondary underline underline-offset-4 hover:text-primary">
-            Set it up
-          </Link>{" "}
-          or install from the URL: <code className="font-mono text-mono-md break-all text-secondary">{`npx shadcn@latest add ${site.url}/r/${doc.registry}.json`}</code>
-        </p>
+        <InstallTabs
+          name={doc.name}
+          cli={
+            <div className="flex flex-col gap-3">
+              <InstallCommand command={installCommand(doc)} />
+              <p className="text-body-sm text-tertiary">
+                Needs the <code className="font-mono text-mono-md text-secondary">@orza</code> registry in{" "}
+                <code className="font-mono text-mono-md text-secondary">components.json</code>.{" "}
+                <Link href="/docs#installation" className="text-secondary underline underline-offset-4 hover:text-primary">
+                  Set it up
+                </Link>{" "}
+                or install from the URL:{" "}
+                <code className="font-mono text-mono-md break-all text-secondary">{`npx shadcn@latest add ${site.url}/r/${doc.registry}.json`}</code>
+              </p>
+              <DependencySummary doc={doc} />
+            </div>
+          }
+          manual={<ManualInstall doc={doc} />}
+        />
       </Section>
 
       <Section id="usage" title="Usage">
