@@ -81,6 +81,8 @@ import SonarButtonVariantsDemo from "./sonar-button/variants"
 import SpotlightCardDefaultDemo from "./spotlight-card/default"
 import SwitchDefaultDemo from "./switch/default"
 import SwitchStatesDemo from "./switch/states"
+import TableDefaultDemo from "./table/default"
+import TableSelectionDemo from "./table/selection"
 import TabsDefaultDemo from "./tabs/default"
 import TabsIconsDemo from "./tabs/icons"
 import TestimonialsDefaultDemo from "./testimonials/default"
@@ -267,6 +269,10 @@ export const demos: Record<string, Record<string, ComponentType>> = {
   "switch": {
     "default": SwitchDefaultDemo,
     "states": SwitchStatesDemo,
+  },
+  "table": {
+    "default": TableDefaultDemo,
+    "selection": TableSelectionDemo,
   },
   "tabs": {
     "default": TabsDefaultDemo,

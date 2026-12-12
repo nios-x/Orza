@@ -176,6 +176,10 @@ const lazyDemos: Record<string, Record<string, ComponentType>> = {
     "default": dynamic(() => import("./switch/default"), { loading: () => null }),
     "states": dynamic(() => import("./switch/states"), { loading: () => null }),
   },
+  "table": {
+    "default": dynamic(() => import("./table/default"), { loading: () => null }),
+    "selection": dynamic(() => import("./table/selection"), { loading: () => null }),
+  },
   "tabs": {
     "default": dynamic(() => import("./tabs/default"), { loading: () => null }),
     "icons": dynamic(() => import("./tabs/icons"), { loading: () => null }),

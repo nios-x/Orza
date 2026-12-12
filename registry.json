@@ -707,6 +707,26 @@
       ]
     },
     {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "A data table in hairlines, with tabular numeric cells, row selection and a sideways scroll for wide tables.",
+      "author": "nios-x <https://github.com/nios-x>",
+      "registryDependencies": [
+        "@orza/theme",
+        "@orza/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/orza/ui/table.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "hull"
+      ]
+    },
+    {
       "name": "navbar",
       "type": "registry:ui",
       "title": "Navbar",

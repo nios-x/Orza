@@ -664,4 +664,50 @@ export const hull: ComponentDoc[] = [
     primitive: { name: "Radix Avatar", href: radixHref("avatar") },
     author,
   },
+  {
+    slug: "table",
+    name: "Table",
+    family: "hull",
+    description: "A data table in hairlines. Numeric cells line up in tabular mono, rows lift under the pointer, and selected rows take a soft ink tint.",
+    registry: "table",
+    files: ["table.tsx"],
+    exports: ["Table", "TableHeader", "TableBody", "TableFooter", "TableRow", "TableHead", "TableCell", "TableCaption"],
+    usage: `<Table label="Deployments">
+  <TableHeader>
+    <TableRow>
+      <TableHead>Branch</TableHead>
+      <TableHead numeric>Duration</TableHead>
+    </TableRow>
+  </TableHeader>
+  <TableBody>
+    <TableRow>
+      <TableCell>main</TableCell>
+      <TableCell numeric>41s</TableCell>
+    </TableRow>
+  </TableBody>
+</Table>`,
+    demos: [
+      { slug: "default", title: "Deployments", description: "Status as a Beacon with its label, branches in mono, and numeric columns right-aligned." },
+      { slug: "selection", title: "Row selection", description: "Checkboxes in the first column. A selected row gets data-state=\"selected\" and the header box goes indeterminate." },
+    ],
+    props: [
+      {
+        component: "Table",
+        description: "A <table> inside a hairline box that scrolls sideways. Accepts every <table> attribute.",
+        props: [{ name: "label", type: "string", description: "Names the scroll area and makes it focusable. Set it when the table can be wider than its container." }],
+      },
+      { component: "TableRow", props: [{ name: "data-state", type: '"selected"', description: "Tints the row in flare-muted." }] },
+      {
+        component: "TableHead / TableCell",
+        props: [{ name: "numeric", type: "boolean", default: "false", description: "Right-aligns the column, and sets cells in tabular mono." }],
+      },
+    ],
+    rules: [
+      "Draw structure with hairlines only: no zebra stripes, no column fills.",
+      "Right-align numbers with numeric so they line up; left-align text.",
+      "Show status with Beacon and a word, never colour alone.",
+    ],
+    tags: ["data", "layout"],
+    author,
+  },
 ]
