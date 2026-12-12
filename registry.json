@@ -901,6 +901,29 @@
       ]
     },
     {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "A small panel of controls next to its trigger, on the overlay surface. Built on Radix Popover.",
+      "author": "nios-x <https://github.com/nios-x>",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "@orza/theme",
+        "@orza/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/orza/ui/popover.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "rigging"
+      ]
+    },
+    {
       "name": "tide-text",
       "type": "registry:ui",
       "title": "Tide Text",

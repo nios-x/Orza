@@ -53,6 +53,7 @@ import MarqueeDefaultDemo from "./marquee/default"
 import NavbarDefaultDemo from "./navbar/default"
 import NumberTickerDefaultDemo from "./number-ticker/default"
 import NumberTickerLiveDemo from "./number-ticker/live"
+import PopoverDefaultDemo from "./popover/default"
 import PricingDefaultDemo from "./pricing/default"
 import ProgressDefaultDemo from "./progress/default"
 import ProgressVariantsDemo from "./progress/variants"
@@ -209,6 +210,9 @@ export const demos: Record<string, Record<string, ComponentType>> = {
   "number-ticker": {
     "default": NumberTickerDefaultDemo,
     "live": NumberTickerLiveDemo,
+  },
+  "popover": {
+    "default": PopoverDefaultDemo,
   },
   "pricing": {
     "default": PricingDefaultDemo,

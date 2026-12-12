@@ -114,6 +114,9 @@ const lazyDemos: Record<string, Record<string, ComponentType>> = {
     "default": dynamic(() => import("./number-ticker/default"), { loading: () => null }),
     "live": dynamic(() => import("./number-ticker/live"), { loading: () => null }),
   },
+  "popover": {
+    "default": dynamic(() => import("./popover/default"), { loading: () => null }),
+  },
   "pricing": {
     "default": dynamic(() => import("./pricing/default"), { loading: () => null }),
   },

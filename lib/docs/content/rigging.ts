@@ -413,4 +413,48 @@ export const rigging: ComponentDoc[] = [
     primitive: { name: "Radix Accordion", href: radixHref("accordion") },
     author,
   },
+  {
+    slug: "popover",
+    name: "Popover",
+    family: "rigging",
+    description: "A small panel of controls next to its trigger, on the overlay surface. It takes focus when it opens and gives it back when it closes.",
+    registry: "popover",
+    files: ["popover.tsx"],
+    exports: ["Popover", "PopoverTrigger", "PopoverContent", "PopoverTitle", "PopoverDescription", "PopoverClose", "PopoverAnchor"],
+    usage: `<Popover>
+  <PopoverTrigger asChild>
+    <Button variant="secondary">Share</Button>
+  </PopoverTrigger>
+  <PopoverContent>
+    <PopoverTitle>Share this preview</PopoverTitle>
+    <PopoverDescription>Anyone with the link can open it.</PopoverDescription>
+  </PopoverContent>
+</Popover>`,
+    demos: [
+      { slug: "default", title: "Default", description: "A share panel: a link to copy and a setting. It enters at 240ms and leaves faster.", interact: { action: "click", selector: "button" } },
+    ],
+    props: [
+      { component: "Popover", props: [{ name: "open / defaultOpen", type: "boolean", description: "Controlled or uncontrolled." }, { name: "onOpenChange", type: "(open: boolean) => void", description: "Called when it opens or closes." }] },
+      {
+        component: "PopoverContent",
+        props: [
+          { name: "side", type: '"top" | "right" | "bottom" | "left"', default: '"bottom"', description: "Preferred side; it flips when there is no room." },
+          { name: "align", type: '"start" | "center" | "end"', default: '"center"', description: "Alignment against the trigger." },
+          { name: "sideOffset", type: "number", default: "6", description: "Gap from the trigger in px." },
+        ],
+      },
+    ],
+    keyboard: [
+      { keys: "Enter / Space", action: "Opens it from the trigger and moves focus inside." },
+      { keys: "Tab", action: "Moves between the controls inside." },
+      { keys: "Escape", action: "Closes it and returns focus to the trigger." },
+    ],
+    rules: [
+      "Use it for a few controls about one thing. For a label use Tooltip; for a list of actions use Dropdown Menu; for a task that needs the page's full attention use Dialog.",
+      "Keep it under about 320px wide.",
+    ],
+    tags: ["overlay"],
+    primitive: { name: "Radix Popover", href: radixHref("popover") },
+    author,
+  },
 ]
