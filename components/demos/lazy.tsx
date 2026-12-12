@@ -130,6 +130,10 @@ const lazyDemos: Record<string, Record<string, ComponentType>> = {
   "sail": {
     "default": dynamic(() => import("./sail/default"), { loading: () => null }),
   },
+  "segmented": {
+    "default": dynamic(() => import("./segmented/default"), { loading: () => null }),
+    "icons": dynamic(() => import("./segmented/icons"), { loading: () => null }),
+  },
   "select": {
     "default": dynamic(() => import("./select/default"), { loading: () => null }),
     "groups": dynamic(() => import("./select/groups"), { loading: () => null }),

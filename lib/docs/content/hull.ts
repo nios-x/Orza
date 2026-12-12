@@ -582,4 +582,49 @@ export const hull: ComponentDoc[] = [
     primitive: { name: "Radix Radio Group", href: radixHref("radio-group") },
     author,
   },
+  {
+    slug: "segmented",
+    name: "Segmented",
+    family: "hull",
+    description: "Two to five options with exactly one on, such as a time range or a view. An ink key slides to the chosen segment.",
+    registry: "segmented",
+    files: ["segmented.tsx"],
+    exports: ["Segmented", "SegmentedItem"],
+    usage: `<Segmented defaultValue="7d" aria-label="Time range">
+  <SegmentedItem value="24h">24 hours</SegmentedItem>
+  <SegmentedItem value="7d">7 days</SegmentedItem>
+  <SegmentedItem value="30d">30 days</SegmentedItem>
+</Segmented>`,
+    demos: [
+      { slug: "default", title: "Default", description: "The key slides on the snappy spring. Pressing the chosen segment again keeps it chosen.", interact: { action: "focus", selector: "[data-slot=segmented-item]" } },
+      { slug: "icons", title: "With icons", description: "The chosen segment's icon turns orange. Icon-only segments at size sm need an aria-label." },
+    ],
+    props: [
+      {
+        component: "Segmented",
+        description: "Also accepts every <div> attribute.",
+        props: [
+          { name: "value / defaultValue", type: "string", description: "Controlled or uncontrolled choice." },
+          { name: "onValueChange", type: "(value: string) => void", description: "Called with the new choice. Never called with an empty value." },
+          { name: "size", type: '"sm" | "md"', default: '"md"', description: "32 or 36px tall." },
+          { name: "disabled", type: "boolean", default: "false", description: "Disables every segment." },
+          { name: "loop", type: "boolean", default: "true", description: "Arrow keys wrap around." },
+        ],
+      },
+      { component: "SegmentedItem", props: [{ name: "value", type: "string", description: "Required. The value it chooses." }, { name: "disabled", type: "boolean", description: "Skips this segment." }] },
+    ],
+    keyboard: [
+      { keys: "Tab", action: "Moves focus to the chosen segment." },
+      { keys: "← →", action: "Moves between segments." },
+      { keys: "Enter / Space", action: "Chooses the focused segment." },
+    ],
+    rules: [
+      "Use it for a setting that changes what is on screen right away; use Tabs to switch between panels of content.",
+      "Keep labels to one or two words, and the same length where you can.",
+      "Name the group with aria-label.",
+    ],
+    tags: ["form", "navigation"],
+    primitive: { name: "Radix Toggle Group", href: radixHref("toggle-group") },
+    author,
+  },
 ]

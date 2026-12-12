@@ -59,6 +59,8 @@ import RadioGroupDefaultDemo from "./radio-group/default"
 import RevealDefaultDemo from "./reveal/default"
 import RippleTextDefaultDemo from "./ripple-text/default"
 import SailDefaultDemo from "./sail/default"
+import SegmentedDefaultDemo from "./segmented/default"
+import SegmentedIconsDemo from "./segmented/icons"
 import SelectDefaultDemo from "./select/default"
 import SelectGroupsDemo from "./select/groups"
 import SelectStatesDemo from "./select/states"
@@ -215,6 +217,10 @@ export const demos: Record<string, Record<string, ComponentType>> = {
   },
   "sail": {
     "default": SailDefaultDemo,
+  },
+  "segmented": {
+    "default": SegmentedDefaultDemo,
+    "icons": SegmentedIconsDemo,
   },
   "select": {
     "default": SelectDefaultDemo,

@@ -659,6 +659,31 @@
       ]
     },
     {
+      "name": "segmented",
+      "type": "registry:ui",
+      "title": "Segmented",
+      "description": "Two to five options with exactly one on: an ink key slides to the chosen segment. Built on Radix Toggle Group.",
+      "author": "nios-x <https://github.com/nios-x>",
+      "dependencies": [
+        "motion",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "@orza/theme",
+        "@orza/utils",
+        "@orza/motion"
+      ],
+      "files": [
+        {
+          "path": "registry/orza/ui/segmented.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "hull"
+      ]
+    },
+    {
       "name": "navbar",
       "type": "registry:ui",
       "title": "Navbar",
