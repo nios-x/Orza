@@ -4,6 +4,10 @@ import dynamic from "next/dynamic"
 import type { ComponentType } from "react"
 
 const lazyDemos: Record<string, Record<string, ComponentType>> = {
+  "alert": {
+    "default": dynamic(() => import("./alert/default"), { loading: () => null }),
+    "variants": dynamic(() => import("./alert/variants"), { loading: () => null }),
+  },
   "aurora": {
     "default": dynamic(() => import("./aurora/default"), { loading: () => null }),
   },

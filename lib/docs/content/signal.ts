@@ -213,4 +213,42 @@ toast.danger("Build failed at step 3", {
     signature: true,
     author,
   },
+  {
+    slug: "alert",
+    name: "Alert",
+    family: "signal",
+    description: "A message that stays on the page until its cause is fixed. Status variants carry the Beacon mark and a 3px edge in the status colour.",
+    registry: "alert",
+    files: ["alert.tsx"],
+    exports: ["Alert", "AlertTitle", "AlertDescription", "AlertActions"],
+    usage: `<Alert variant="danger">
+  <AlertTitle>Build failed at step 3</AlertTitle>
+  <AlertDescription>Check the log for the first error.</AlertDescription>
+</Alert>`,
+    demos: [
+      { slug: "default", title: "With actions", description: "A warning with what happens next and two ways out." },
+      { slug: "variants", title: "Variants", description: "Default with your own icon, then info, success and danger. onDismiss adds a close button." },
+    ],
+    props: [
+      {
+        component: "Alert",
+        description: "Also accepts every <div> attribute.",
+        props: [
+          { name: "variant", type: '"default" | "info" | "success" | "warning" | "danger"', default: '"default"', description: "Adds the status mark and edge. Warning and danger get role=\"alert\"." },
+          { name: "icon", type: "ReactNode", description: "Replaces the status mark." },
+          { name: "onDismiss", type: "() => void", description: "Shows a close button that calls it." },
+          { name: "dismissLabel", type: "string", default: '"Dismiss"', description: "The close button's accessible name." },
+        ],
+      },
+      { component: "AlertActions", description: "One or two Buttons at size sm under the text.", props: [] },
+    ],
+    keyboard: [{ keys: "Tab", action: "Reaches the actions, then the close button." }],
+    rules: [
+      "Status variants are for state only: something failed, needs checking, succeeded or changed.",
+      "Say what happened and what to do: \"Build failed at step 3. Check the log.\"",
+      "Use Toast for news about something the user just did; use Alert for a condition that persists.",
+    ],
+    tags: ["feedback", "status"],
+    author,
+  },
 ]

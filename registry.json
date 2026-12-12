@@ -1434,6 +1434,30 @@
       ]
     },
     {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "A message that stays until its cause is fixed, with a status shape and a status edge so it reads without colour.",
+      "author": "nios-x <https://github.com/nios-x>",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@orza/theme",
+        "@orza/utils",
+        "@orza/beacon"
+      ],
+      "files": [
+        {
+          "path": "registry/orza/ui/alert.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "signal"
+      ]
+    },
+    {
       "name": "deploy-status",
       "type": "registry:ui",
       "title": "Deploy Status",
