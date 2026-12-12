@@ -21,6 +21,9 @@ Copy them. Paste them. Own them.
 
 **orza** is the component library of [Rwaft](https://rwaft.live). It is a set of monochrome, light-first, animated React components and landing-page blocks that you install straight into your codebase through the shadcn CLI. There is no runtime package to update and nothing to fight: once a component lands in your project, it is your code.
 
+<img width="3840" height="2160" alt="20261212_100641" src="https://github.com/user-attachments/assets/7248a67b-3dcb-44f9-bf71-be5242416314" />
+
+
 ## Why orza
 
 - **You own the code.** Components are plain `.tsx` files in your repo, built on React, Tailwind CSS v4 and Motion. Change anything.
