@@ -402,11 +402,13 @@ export const hull: ComponentDoc[] = [
     props: [
       {
         component: "QuicksilverButton",
-        description: "A <button>. Also accepts its attributes.",
+        description: "A <button>, or an <a> with href. Also accepts that element's attributes.",
         props: [
-          { name: "size", type: '"sm" | "md" | "lg"', default: '"md"', description: "32, 40 or 48px tall." },
+          { name: "size", type: '"sm" | "md" | "lg"', default: '"md"', description: "The body is 32, 40 or 48px tall; the ring adds 3px on each side." },
           { name: "tone", type: '"ink" | "paper"', default: '"ink"', description: "The body inside the chrome ring." },
           { name: "icon", type: "ReactNode", description: "An icon before the label." },
+          { name: "href", type: "string", description: "Renders a link instead of a button." },
+          { name: "disabled", type: "boolean", default: "false", description: "On a link, removes the href, sets aria-disabled and takes it out of the tab order." },
         ],
       },
     ],

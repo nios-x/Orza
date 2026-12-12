@@ -11,49 +11,45 @@ const sizes = {
   lg: { body: "h-12 px-5 text-label-md gap-2", ring: "rounded-[17px]", inner: "rounded-[14px]" },
 } as const
 
-/**
- * Hull's liquid-metal button: a ring of Quicksilver around an ink or paper
- * body. It flows slowly on its own; the pointer, or focus, heats it and it
- * runs faster and more orange. With reduced motion the metal holds still, and
- * without WebGL the ring is plain orange.
- */
-export function QuicksilverButton({
-  size = "md",
-  tone = "ink",
-  icon,
-  href,
-  className,
-  children,
-  ...props
-}: ComponentProps<"button"> & {
-  /** Renders a link instead of a button. */
-  href?: string
+type QuicksilverButtonOwnProps = {
   size?: keyof typeof sizes
   /** Ink (dark body) or paper (light body) inside the chrome ring. */
   tone?: "ink" | "paper"
   /** An icon before the label. */
   icon?: ReactNode
-}) {
-  const s = sizes[size]
-  // A link when it navigates, a button when it acts.
-  const Root = (href ? "a" : "button") as "button"
+}
 
-  return (
-    <Root
-      {...(href ? { href } : { type: "button" as const })}
-      data-slot="quicksilver-button"
-      className={cn(
-        "group/quicksilver relative isolate inline-flex shrink-0 p-[3px] select-none",
-        "shadow-[0_1px_2px_var(--shadow-ambient),0_10px_28px_-10px_var(--shadow-ambient)]",
-        "transition-[scale,box-shadow] duration-150 ease-standard motion-safe:not-disabled:active:scale-[0.98]",
-        "not-disabled:hover:shadow-glow",
-        "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-flare",
-        "disabled:cursor-not-allowed disabled:opacity-40",
-        s.ring,
-        className
-      )}
-      {...props}
-    >
+/** A button when it acts. */
+type AsButton = QuicksilverButtonOwnProps & ComponentProps<"button"> & { href?: undefined }
+
+/** A link when it navigates. `disabled` takes it out of the tab order and stops it navigating. */
+type AsLink = QuicksilverButtonOwnProps & ComponentProps<"a"> & { href: string; disabled?: boolean }
+
+export type QuicksilverButtonProps = AsButton | AsLink
+
+/**
+ * Hull's liquid-metal button: a ring of Quicksilver around an ink or paper
+ * body. It flows slowly on its own; the pointer, or focus, heats it and it
+ * runs faster and more orange. With reduced motion the metal holds still, and
+ * without WebGL the ring is plain orange. Pass `href` for a link.
+ */
+export function QuicksilverButton(props: QuicksilverButtonProps) {
+  const { size = "md", tone = "ink", icon, className, children } = props
+  const s = sizes[size]
+
+  const rootClass = cn(
+    "group/quicksilver relative isolate inline-flex shrink-0 p-[3px] select-none",
+    "shadow-[0_1px_2px_var(--shadow-ambient),0_10px_28px_-10px_var(--shadow-ambient)]",
+    "transition-[scale,box-shadow] duration-150 ease-standard",
+    "motion-safe:not-disabled:not-aria-disabled:active:scale-[0.98] not-disabled:not-aria-disabled:hover:shadow-glow",
+    "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-flare",
+    "disabled:cursor-not-allowed disabled:opacity-40 aria-disabled:cursor-not-allowed aria-disabled:opacity-40",
+    s.ring,
+    className
+  )
+
+  const body = (
+    <>
       <Quicksilver heat={0.22} className="-z-10" />
       <span
         className={cn(
@@ -69,6 +65,33 @@ export function QuicksilverButton({
         {icon}
         {children}
       </span>
-    </Root>
+    </>
+  )
+
+  if (props.href !== undefined) {
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    const { size: _size, tone: _tone, icon: _icon, className: _className, children: _children, href, disabled, onClick, ...link } = props
+    return (
+      <a
+        data-slot="quicksilver-button"
+        {...link}
+        // A disabled link has no href, so it cannot navigate, and leaves the tab order.
+        href={disabled ? undefined : href}
+        aria-disabled={disabled || undefined}
+        tabIndex={disabled ? -1 : link.tabIndex}
+        onClick={disabled ? (event) => event.preventDefault() : onClick}
+        className={rootClass}
+      >
+        {body}
+      </a>
+    )
+  }
+
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const { size: _size, tone: _tone, icon: _icon, className: _className, children: _children, href: _href, type = "button", ...button } = props
+  return (
+    <button data-slot="quicksilver-button" type={type} {...button} className={rootClass}>
+      {body}
+    </button>
   )
 }
