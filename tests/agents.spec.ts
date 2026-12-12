@@ -78,7 +78,7 @@ test("every Copy prompt matches a registry item, and every item has a prompt", a
     expect(item, `${doc.slug} has no registry item`).toBeDefined()
     expect(item?.title).toBe(doc.name)
   }
-  for (const item of installable.filter((entry) => entry.name !== "hello")) {
+  for (const item of installable) {
     expect(componentDocs.some((doc) => doc.registry === item.name), `${item.name} has no docs page or prompt`).toBe(true)
   }
 })

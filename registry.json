@@ -316,23 +316,6 @@
       ]
     },
     {
-      "name": "hello",
-      "type": "registry:ui",
-      "title": "Hello",
-      "description": "Throwaway Phase 0 component that proves the build, serve and install pipeline.",
-      "author": "nios-x <https://github.com/nios-x>",
-      "registryDependencies": [
-        "@orza/theme",
-        "@orza/utils"
-      ],
-      "files": [
-        {
-          "path": "registry/orza/ui/hello.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
       "name": "button",
       "type": "registry:ui",
       "title": "Button",

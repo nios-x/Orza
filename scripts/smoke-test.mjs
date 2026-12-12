@@ -2,11 +2,11 @@
 //
 // Scaffolds fresh Next.js and Vite apps with the shadcn CLI, points their
 // components.json at a locally served copy of public/r, installs orza items
-// with `shadcn add @orza/...`, renders <Hello />, and builds each app.
+// with `shadcn add @orza/...`, renders Button and Badge, and builds each app.
 //
 // Usage:
 //   pnpm registry:build
-//   node scripts/smoke-test.mjs [--template next|vite] [--items hello,button] [--keep]
+//   node scripts/smoke-test.mjs [--template next|vite] [--items button,badge] [--keep]
 //
 // The shadcn CLI comes from this repo's devDependencies, so CI is pinned.
 
@@ -122,18 +122,26 @@ for (const template of templates) {
       }
     }
 
-    // Render the pipeline component so the build has to compile and style it.
-    if (template === "next") {
-      fs.writeFileSync(
-        path.join(app, "app", "page.tsx"),
-        'import { Hello } from "@/components/ui/hello"\n\nexport default function Page() {\n  return <Hello name="smoke test" />\n}\n'
-      )
-    } else {
-      fs.writeFileSync(
-        path.join(src, "App.tsx"),
-        'import { Hello } from "@/components/ui/hello"\n\nexport default function App() {\n  return <Hello name="smoke test" />\n}\n'
-      )
-    }
+    // Render real components on orza tokens, so the build has to compile and
+    // style them. With a narrowed --items, only the tokens are checked.
+    const withButton = items.includes("button")
+    const withBadge = items.includes("badge")
+    const page = [
+      ...(withButton ? ['import { Button } from "@/components/ui/button"'] : []),
+      ...(withBadge ? ['import { Badge } from "@/components/ui/badge"'] : []),
+      "",
+      `export default function ${template === "next" ? "Page" : "App"}() {`,
+      "  return (",
+      '    <main className="flex items-center gap-3 bg-background p-6 text-primary">',
+      '      <p className="text-label-md text-secondary">smoke test</p>',
+      withButton ? '      <Button variant="flare">Deploy</Button>' : '      <span className="bg-primary text-on-primary">ok</span>',
+      ...(withBadge ? ['      <Badge variant="success" dot>Ready</Badge>'] : []),
+      "    </main>",
+      "  )",
+      "}",
+      "",
+    ].join("\n")
+    fs.writeFileSync(template === "next" ? path.join(app, "app", "page.tsx") : path.join(src, "App.tsx"), page)
 
     await run("pnpm run build", app)
 
@@ -143,7 +151,9 @@ for (const template of templates) {
       .filter((file) => String(file).endsWith(".css"))
       .map((file) => fs.readFileSync(path.join(outDir, String(file)), "utf8"))
       .join("\n")
-    if (!/\.bg-flare\b/.test(cssFiles)) throw new Error("Built CSS has no .bg-flare rule")
+    for (const rule of [/\.bg-primary\b/, /\.text-label-md\b/]) {
+      if (!rule.test(cssFiles)) throw new Error(`Built CSS has no ${rule.source.replace(/\\/g, "")} rule`)
+    }
 
     console.log(`\n✔ ${template}: installed ${items.join(", ")} and built`)
   } catch (error) {
