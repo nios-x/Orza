@@ -15,6 +15,7 @@ import {
 
 import { cn } from "@/lib/orza-utils"
 import { Kbd, KbdGroup } from "@/registry/orza/ui/kbd"
+import { Quicksilver } from "@/registry/orza/ui/quicksilver"
 
 type CompassContextValue = { setOpen: (open: boolean) => void }
 const CompassContext = createContext<CompassContextValue | null>(null)
@@ -144,6 +145,7 @@ export function CompassContent({
         <Command label={label} loop className="flex flex-col" {...props}>
           {children}
         </Command>
+        <Quicksilver ring={2} heat={0.15} />
       </DialogPrimitive.Content>
     </DialogPrimitive.Portal>
   )
@@ -156,10 +158,10 @@ export function CompassInput({ className, ...props }: ComponentProps<typeof Comm
       className="flex h-12 items-center gap-3 px-4 shadow-[inset_0_-1px_0_0_var(--border)]"
     >
       <SearchIcon aria-hidden className="size-4 shrink-0 text-tertiary" strokeWidth={1.5} />
-      {/* The input holds focus for the palette's whole life; its caret is Flare. */}
+      {/* The input holds focus for the palette's whole life; its caret is orange. */}
       <Command.Input
         className={cn(
-          "h-full min-w-0 flex-1 bg-transparent text-body-md text-primary caret-flare outline-none placeholder:text-tertiary",
+          "h-full min-w-0 flex-1 bg-transparent text-body-md text-primary caret-sail-text outline-none placeholder:text-tertiary",
           className
         )}
         {...props}
@@ -189,14 +191,14 @@ export function CompassEmpty({ className, ...props }: ComponentProps<typeof Comm
   )
 }
 
-/** Results under a mono eyebrow heading, such as "01 / Hull". */
+/** Results under a small heading, such as "Pages". */
 export function CompassGroup({ className, ...props }: ComponentProps<typeof Command.Group>) {
   return (
     <Command.Group
       data-slot="compass-group"
       className={cn(
         "[&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pt-3 [&_[cmdk-group-heading]]:pb-1.5",
-        "[&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-eyebrow [&_[cmdk-group-heading]]:text-tertiary [&_[cmdk-group-heading]]:uppercase",
+        "[&_[cmdk-group-heading]]:text-label-sm [&_[cmdk-group-heading]]:text-tertiary",
         className
       )}
       {...props}
@@ -224,7 +226,7 @@ export function CompassItem({
       }}
       className={cn(
         "flex h-10 cursor-pointer items-center gap-3 rounded-md px-3 text-label-md text-secondary select-none",
-        "data-[selected=true]:bg-primary/8 data-[selected=true]:text-primary",
+        "data-[selected=true]:bg-primary data-[selected=true]:text-on-primary data-[selected=true]:[--tertiary:var(--on-primary)] data-[selected=true]:[&_svg]:text-sail-inverse",
         "data-[disabled=true]:cursor-not-allowed data-[disabled=true]:opacity-40",
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
@@ -239,7 +241,7 @@ export function CompassItemHint({ className, ...props }: ComponentProps<"span">)
   return (
     <span
       data-slot="compass-item-hint"
-      className={cn("ml-auto font-mono text-eyebrow text-tertiary uppercase", className)}
+      className={cn("ml-auto text-label-sm text-tertiary", className)}
       {...props}
     />
   )

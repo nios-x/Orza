@@ -1,6 +1,7 @@
 import { ArrowUpRightIcon } from "lucide-react"
 import Link from "next/link"
 
+import { Mark } from "@/components/site/mark"
 import { NavLink } from "@/components/site/nav-link"
 import { SiteCompass, type CompassFamily } from "@/components/site/site-compass"
 import { ThemeToggle } from "@/components/site/theme-toggle"
@@ -23,8 +24,10 @@ const links = [
   { href: "/components", label: "Components" },
 ]
 
+const blocksHref = "/components#family-deck"
+
 /** Only what the palette needs, so the client bundle skips the docs content. */
-function compassFamilies(): CompassFamily[] {
+export function compassFamilies(): CompassFamily[] {
   return docsByFamily().map(({ family, docs }) => ({
     slug: family.slug,
     name: family.name,
@@ -39,7 +42,10 @@ export function SiteHeader() {
     <Navbar>
       <NavbarContent>
         <NavbarBrand asChild>
-          <Link href="/">orza</Link>
+          <Link href="/">
+            <Mark className="size-5" />
+            orza
+          </Link>
         </NavbarBrand>
         <NavbarLinks aria-label="Main">
           {links.map((link) => (
@@ -47,6 +53,9 @@ export function SiteHeader() {
               <NavLink href={link.href}>{link.label}</NavLink>
             </NavbarLink>
           ))}
+          <NavbarLink asChild>
+            <Link href={blocksHref}>Blocks</Link>
+          </NavbarLink>
         </NavbarLinks>
         <NavbarActions>
           <SiteCompass families={compassFamilies()} />
@@ -64,6 +73,9 @@ export function SiteHeader() {
             <NavLink href={link.href}>{link.label}</NavLink>
           </NavbarLink>
         ))}
+        <NavbarLink asChild>
+          <Link href={blocksHref}>Blocks</Link>
+        </NavbarLink>
         <NavbarLink href={site.github}>
           GitHub
           <ArrowUpRightIcon aria-hidden strokeWidth={1.5} />

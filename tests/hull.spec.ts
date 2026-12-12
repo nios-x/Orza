@@ -99,7 +99,8 @@ test("sonar button: a press sends a ring; Enter pings from the centre", async ({
   await gotoDemo(page, "sonar-button", "default", "dark")
   const button = page.getByRole("button", { name: "Deploy now" })
   await button.click({ position: { x: 10, y: 10 } })
-  await expect(button.locator("span.rounded-full")).toHaveCount(1)
+  // Two rings, the second chasing the first.
+  await expect(button.locator("span.rounded-full")).toHaveCount(2)
   await page.keyboard.press("Enter")
   await expect(button.locator("span.rounded-full")).not.toHaveCount(0)
 })
@@ -120,4 +121,16 @@ test("switch: thumb does not animate with reduced motion", async ({ page }) => {
     .locator("[data-slot=switch-thumb]")
     .evaluate((el) => getComputedStyle(el).transitionProperty)
   expect(property).toBe("none")
+})
+
+test("slider: keyboard moves it, and screen readers hear the formatted value", async ({ page }) => {
+  await gotoDemo(page, "slider", "default", "light")
+  const slider = page.getByRole("slider", { name: "Memory limit" })
+  await expect(slider).toHaveAttribute("aria-valuetext", "512 MB")
+  await page.keyboard.press("Tab")
+  await expect(slider).toBeFocused()
+  await page.keyboard.press("ArrowRight")
+  await expect(slider).toHaveAttribute("aria-valuetext", "640 MB")
+  await page.keyboard.press("End")
+  await expect(slider).toHaveAttribute("aria-valuetext", "2048 MB")
 })

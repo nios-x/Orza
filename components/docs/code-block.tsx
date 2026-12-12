@@ -20,7 +20,7 @@ export async function CodeBlock({
     <div data-slot="code-block" className={cn("relative rounded-lg bg-surface shadow-hairline", className)}>
       {title ? (
         <div className="flex h-11 items-center justify-between border-b border-border pr-2 pl-4">
-          <span className="font-mono text-eyebrow text-tertiary uppercase">{title}</span>
+          <span className="truncate font-mono text-mono-md text-secondary">{title}</span>
           <CopyButton value={code} label={`Copy ${title}`} />
         </div>
       ) : (

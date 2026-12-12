@@ -2,14 +2,21 @@
 
 import { useCallback, useEffect, useRef, useState, type ComponentProps } from "react"
 
-import { usePrefersReducedMotion } from "@/lib/orza-motion"
+import { claimContext, releaseContext } from "@/lib/orza-gl"
+import { isPaused, usePrefersReducedMotion } from "@/lib/orza-motion"
 import { cn } from "@/lib/orza-utils"
 
+/** Drops alive at once, and how long one lasts, in seconds. */
+const DROPS = 6
+const LIFE = 1.7
+/** Pixels the pointer travels between two drops. */
+const TRAVEL = 110
+
 /**
- * Text as water: a ripple travels out from the pointer and bends the letters
- * it passes, splitting their edges into the iris colours. It reads the text
- * from a texture drawn with the element's own font, so it matches the DOM
- * text exactly. One draw per frame, only while hovered or settling.
+ * Text as water. Every drop sends one ring out through the letters: the ring
+ * pushes them aside, and whatever part of a letter is under it turns to liquid
+ * metal with an orange core. It reads the text from a texture drawn with the element's own font,
+ * so it matches the DOM text exactly, and it draws only while a ring is moving.
  */
 const vertex = `
 attribute vec2 a_position;
@@ -24,46 +31,55 @@ const fragment = `
 precision highp float;
 varying vec2 v_uv;
 uniform sampler2D u_text;
-uniform vec2 u_pointer;
 uniform vec2 u_resolution;
-uniform float u_time;
 uniform float u_strength;
-uniform vec3 u_iris1;
-uniform vec3 u_iris3;
+uniform vec3 u_sail;
+uniform vec4 u_drops[${DROPS}]; // x, y, age, size
 
 void main() {
-  vec2 uv = v_uv;
   vec2 aspect = vec2(u_resolution.x / u_resolution.y, 1.0);
-  vec2 d = (uv - u_pointer) * aspect;
-  float dist = length(d);
+  vec2 push = vec2(0.0);
+  float hot = 0.0;
+  float across = 0.0;
 
-  // A travelling ring, damped with distance.
-  float wave = sin(dist * 34.0 - u_time * 7.0) * exp(-dist * 5.5);
-  vec2 offset = normalize(d + 1e-5) / aspect * wave * 0.018 * u_strength;
+  for (int i = 0; i < ${DROPS}; i++) {
+    vec4 drop = u_drops[i];
+    float left = 1.0 - drop.z / float(${LIFE});
+    if (drop.w <= 0.0 || left <= 0.0) continue;
+    vec2 d = (v_uv - drop.xy) * aspect;
+    float dist = length(d);
+    float radius = drop.z * 3.4;
+    float from = dist - radius;
+    // The push: one wave riding on the ring.
+    float ride = exp(-from * from * 16.0) * left * drop.w;
+    push += d / (dist + 1e-4) * sin(from * 9.0) * ride * 0.16;
+    // The ring itself, thinner as it goes, with a hard edge.
+    float width = 0.34 * left * drop.w;
+    float on = smoothstep(width, width - 0.03, abs(from)) * step(0.02, width);
+    if (on > hot) {
+      hot = on;
+      across = from / max(width, 0.001);
+    }
+  }
 
-  // Split the channels where the wave is, for an iridescent fringe.
-  float split = 0.009 * u_strength * exp(-dist * 4.0) * abs(wave);
-  float a = texture2D(u_text, uv + offset).a;
-  float a1 = texture2D(u_text, uv + offset * 1.0 + vec2(split, 0.0)).a;
-  float a3 = texture2D(u_text, uv + offset * 1.0 - vec2(split, 0.0)).a;
-  vec4 base = texture2D(u_text, uv + offset);
-
-  vec3 col = base.rgb;
-  col = mix(col, u_iris1, max(a1 - a, 0.0));
-  col = mix(col, u_iris3, max(a3 - a, 0.0));
-  float alpha = max(a, max(a1, a3) * u_strength);
-  gl_FragColor = vec4(col * alpha, alpha);
+  vec4 ink = texture2D(u_text, v_uv + push / aspect * u_strength);
+  // Across the ring: bright on the leading side, dark on the trailing one, orange between.
+  float shine = smoothstep(-1.0, 0.9, across);
+  vec3 metal = mix(vec3(0.1, 0.1, 0.12), vec3(0.82, 0.82, 0.86), shine);
+  metal = mix(metal, u_sail * (0.72 + 0.5 * shine), smoothstep(0.95, 0.5, abs(across + 0.05)));
+  gl_FragColor = vec4(mix(ink.rgb, metal, hot) * ink.a, ink.a);
 }
 `
 
 const PAD = 24
 
 /**
- * Current's water text: hover and the letters ripple out from the pointer,
- * edges splitting into the iris colours, then settle flat. Single line.
- * The real text stays in the DOM for screen readers, selection and search;
- * the canvas draws over it. Without WebGL, and with reduced motion, it is
- * plain text.
+ * Current's water text: a ring of liquid metal runs out through the letters,
+ * bending them as it passes, and leaves them flat and inked again. One drop
+ * falls when the text comes into view; after that they follow the pointer, and
+ * a press makes a bigger one. Single line. The real text stays in the DOM for
+ * screen readers, selection and search; the canvas draws over it. Without
+ * WebGL, and with reduced motion, it is plain text.
  */
 export function RippleText({
   children,
@@ -72,7 +88,7 @@ export function RippleText({
   ...props
 }: Omit<ComponentProps<"span">, "children"> & {
   children: string
-  /** How far the ripple bends the letters, 0–2. */
+  /** How far the rings push the letters, 0–2. */
   strength?: number
 }) {
   const wrapRef = useRef<HTMLSpanElement>(null)
@@ -88,8 +104,8 @@ export function RippleText({
     const baseline = baselineRef.current
     const canvas = canvasRef.current
     if (!wrap || !text || !baseline || !canvas) return () => {}
-    const gl = canvas.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: false })
-    if (!gl) return () => {}
+    const gl = claimContext(canvas)
+    if (!gl || gl.isContextLost()) return () => {}
 
     const compile = (type: number, source: string) => {
       const shader = gl.createShader(type)!
@@ -123,12 +139,10 @@ export function RippleText({
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true)
     const where = (name: string) => gl.getUniformLocation(program, name)
     const u = {
-      pointer: where("u_pointer"),
       resolution: where("u_resolution"),
-      time: where("u_time"),
       strength: where("u_strength"),
-      iris1: where("u_iris1"),
-      iris3: where("u_iris3"),
+      sail: where("u_sail"),
+      drops: where("u_drops[0]"),
     }
 
     // Draw the text into a 2D canvas with the element's own font and colour,
@@ -160,52 +174,63 @@ export function RippleText({
       ctx.fillText(children, PAD + text.offsetLeft, PAD + baseline.offsetTop)
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, paint)
       gl.uniform2f(u.resolution, width, height)
-      const [r1, g1, b1] = rgb("--iris-1")
-      const [r3, g3, b3] = rgb("--iris-3")
-      gl.uniform3f(u.iris1, r1, g1, b1)
-      gl.uniform3f(u.iris3, r3, g3, b3)
+      gl.uniform3f(u.sail, ...rgb("--sail"))
     }
 
-    let pointer = [0.5, 0.5]
-    let target = 0
-    let amount = 0
-    let clock = 0
+    // x, y, age and size of each drop; the oldest gives way to a new one.
+    const drops = new Float32Array(DROPS * 4)
+    let next = 0
     let last = performance.now()
     let frame = 0
 
     const render = () => {
-      gl.uniform2f(u.pointer, pointer[0], pointer[1])
-      gl.uniform1f(u.time, clock)
-      gl.uniform1f(u.strength, amount * strength)
+      gl.uniform4fv(u.drops, drops)
+      gl.uniform1f(u.strength, strength)
       gl.clearColor(0, 0, 0, 0)
       gl.clear(gl.COLOR_BUFFER_BIT)
       gl.drawArrays(gl.TRIANGLES, 0, 3)
     }
-    // Animate only while hovered or settling back to flat.
+    // Runs only while a ring is still going out.
     const tick = (now: number) => {
       const delta = Math.min(now - last, 100) / 1000
       last = now
-      clock += delta
-      amount += (target - amount) * Math.min(1, delta * 5)
+      let alive = false
+      for (let i = 0; i < drops.length; i += 4) {
+        if (drops[i + 3] <= 0) continue
+        if (!isPaused(wrap)) drops[i + 2] += delta
+        if (drops[i + 2] >= LIFE) drops[i + 3] = 0
+        else alive = true
+      }
       render()
-      frame = target > 0 || amount > 0.002 ? requestAnimationFrame(tick) : 0
+      frame = alive ? requestAnimationFrame(tick) : 0
     }
-    const wake = () => {
+    const drop = (x: number, y: number, size: number) => {
+      drops.set([x, y, 0, size], next * 4)
+      next = (next + 1) % DROPS
       if (!frame) {
         last = performance.now()
         frame = requestAnimationFrame(tick)
       }
     }
-    const onMove = (event: PointerEvent) => {
+
+    let travelled: { x: number; y: number } | null = null
+    const onPointer = (event: PointerEvent) => {
+      const pressed = event.type === "pointerdown"
+      if (!pressed && travelled && Math.hypot(event.clientX - travelled.x, event.clientY - travelled.y) < TRAVEL) return
+      travelled = { x: event.clientX, y: event.clientY }
       const box = canvas.getBoundingClientRect()
-      pointer = [(event.clientX - box.left) / box.width, 1 - (event.clientY - box.top) / box.height]
-      target = 1
-      wake()
+      drop((event.clientX - box.left) / box.width, 1 - (event.clientY - box.top) / box.height, pressed ? 1.5 : 1)
     }
     const onLeave = () => {
-      target = 0
-      wake()
+      travelled = null
     }
+
+    // The first drop falls near the start of the line, once it can be seen.
+    const viewObserver = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return
+      viewObserver.disconnect()
+      drop(0.12, 0.45, 1.2)
+    })
 
     // Fonts load asynchronously; skip if this run was torn down meanwhile
     // (for example, reduced motion switched on during hydration).
@@ -215,8 +240,10 @@ export function RippleText({
       draw2d()
       render()
       setRunning(true)
+      viewObserver.observe(wrap)
     })
-    wrap.addEventListener("pointermove", onMove)
+    wrap.addEventListener("pointermove", onPointer)
+    wrap.addEventListener("pointerdown", onPointer)
     wrap.addEventListener("pointerleave", onLeave)
     const sizeObserver = new ResizeObserver(() => {
       draw2d()
@@ -232,14 +259,16 @@ export function RippleText({
     return () => {
       disposed = true
       cancelAnimationFrame(frame)
-      wrap.removeEventListener("pointermove", onMove)
+      viewObserver.disconnect()
+      wrap.removeEventListener("pointermove", onPointer)
+      wrap.removeEventListener("pointerdown", onPointer)
       wrap.removeEventListener("pointerleave", onLeave)
       sizeObserver.disconnect()
       themeObserver.disconnect()
       gl.deleteTexture(texture)
       gl.deleteBuffer(buffer)
       gl.deleteProgram(program)
-      gl.getExtension("WEBGL_lose_context")?.loseContext()
+      releaseContext(canvas, gl)
       setRunning(false)
     }
   }, [children, strength])

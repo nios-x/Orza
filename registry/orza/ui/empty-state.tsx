@@ -1,11 +1,12 @@
 import type { ComponentProps } from "react"
 
 import { cn } from "@/lib/orza-utils"
+import { Quicksilver } from "@/registry/orza/ui/quicksilver"
 
 /**
  * What a list, table or page shows when there is nothing in it yet: an
  * icon, a title that says what is missing, one line on how to fix it, and
- * at most two actions. Dashed hairline by default, like the site grid.
+ * at most two actions. Dashed hairline by default.
  */
 export function EmptyState({
   variant = "dashed",
@@ -17,7 +18,7 @@ export function EmptyState({
       data-slot="empty-state"
       className={cn(
         "flex w-full flex-col items-center justify-center gap-4 rounded-lg px-6 py-12 text-center",
-        variant === "dashed" && "border border-dashed border-border",
+        variant === "dashed" && "border border-dashed border-border-strong",
         className
       )}
       {...props}
@@ -25,19 +26,22 @@ export function EmptyState({
   )
 }
 
-/** A 40px tile holding one 20px Lucide icon. */
-export function EmptyStateIcon({ className, ...props }: ComponentProps<"div">) {
+/** A 48px ink tile in an edge of liquid metal, holding one 24px Lucide icon. */
+export function EmptyStateIcon({ className, children, ...props }: ComponentProps<"div">) {
   return (
     <div
       aria-hidden
       data-slot="empty-state-icon"
       className={cn(
-        "flex size-10 items-center justify-center rounded-md bg-surface-raised text-secondary shadow-hairline",
-        "[&_svg:not([class*='size-'])]:size-5",
+        "dark relative flex size-12 items-center justify-center rounded-lg bg-background text-sail",
+        "[&_svg:not([class*='size-'])]:size-6",
         className
       )}
       {...props}
-    />
+    >
+      <Quicksilver ring={2} heat={0.35} />
+      {children}
+    </div>
   )
 }
 

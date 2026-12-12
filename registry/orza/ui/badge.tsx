@@ -3,6 +3,7 @@ import { Slot } from "radix-ui"
 import type { ComponentProps } from "react"
 
 import { cn } from "@/lib/orza-utils"
+import { Quicksilver } from "@/registry/orza/ui/quicksilver"
 
 export const badgeVariants = cva(
   [
@@ -15,8 +16,8 @@ export const badgeVariants = cva(
     variants: {
       variant: {
         default: "bg-surface-raised text-secondary [a&]:hover:text-primary",
-        // The ink pill: for the one thing on the screen that is new or featured.
-        flare: "bg-flare text-on-flare",
+        // Ink in an edge of liquid metal: for the one thing that is new, featured or live.
+        flare: "relative bg-primary px-2.5 text-on-primary",
         outline: "text-secondary shadow-hairline [a&]:hover:text-primary",
         // Status colours are for state only (deploy ready, build failed).
         info: "bg-info/12 text-info",
@@ -48,7 +49,8 @@ export function Badge({ className, variant, asChild = false, dot = false, childr
       className={cn(badgeVariants({ variant }), className)}
       {...props}
     >
-      {dot ? <span aria-hidden className="size-1.5 rounded-full bg-current" /> : null}
+      {variant === "flare" ? <Quicksilver ring={1.5} heat={0.6} size={30} /> : null}
+      {dot ? <span aria-hidden className={cn("size-1.5 rounded-full", variant === "flare" ? "bg-sail-inverse" : "bg-current")} /> : null}
       <Slot.Slottable>{children}</Slot.Slottable>
     </Comp>
   )

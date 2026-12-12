@@ -9,8 +9,8 @@ const cyan = (text: string) => `\x1b[36m${text}\x1b[39m`
 const yellow = (text: string) => `\x1b[33m${text}\x1b[39m`
 const bold = (text: string) => `\x1b[1m${text}\x1b[22m`
 
-const build = [
-  `${dim("09:41:02")} Cloning nios-x/orza ${dim("(branch: main, commit: 7f33860)")}`,
+const build = (branch: string) => [
+  `${dim("09:41:02")} Cloning nios-x/orza ${dim(`(branch: ${branch}, commit: 7f33860)`)}`,
   `${dim("09:41:03")} Restored build cache ${dim("from the last deployment")}`,
   `${dim("09:41:03")} Running ${cyan("pnpm install --frozen-lockfile")}`,
   `${dim("09:41:05")} Lockfile is up to date, resolution step is skipped`,
@@ -35,10 +35,13 @@ const build = [
 export async function GET(request: Request) {
   // Each request streams a fresh build, so this route never prerenders.
   await connection()
+  // Only characters a branch name uses: the value is echoed into the stream.
+  const asked = new URL(request.url).searchParams.get("branch") ?? ""
+  const branch = /^[\w./-]{1,40}$/.test(asked) ? asked : "main"
   const encoder = new TextEncoder()
   const stream = new ReadableStream<Uint8Array>({
     async start(controller) {
-      for (const line of build) {
+      for (const line of build(branch)) {
         if (request.signal.aborted) return controller.close()
         controller.enqueue(encoder.encode(`data: ${line}\n\n`))
         await new Promise((resolve) => setTimeout(resolve, 140))

@@ -5,10 +5,10 @@ const crews = ["Halyard", "Keelson", "Bowline", "Tiller", "Mainsail", "Leeward",
 export default function MarqueeDefault() {
   return (
     <div className="flex w-full flex-col gap-4">
-      <p className="text-center font-mono text-eyebrow text-tertiary uppercase">Shipping on orza</p>
-      <Marquee aria-label="Teams shipping on orza" gap="3rem">
+      <p className="text-center text-label-md text-secondary">Shipping on orza</p>
+      <Marquee aria-label="Teams shipping on orza" gap="2.5rem" mark>
         {crews.map((name) => (
-          <span key={name} className="text-headline-sm whitespace-nowrap text-secondary">
+          <span key={name} className="text-headline-md whitespace-nowrap text-primary">
             {name}
           </span>
         ))}

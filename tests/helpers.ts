@@ -47,6 +47,9 @@ export async function interact(page: Page, demo: DemoDoc) {
  * rule does not know focus is trapped, so it is skipped for that state only.
  */
 export async function expectNoAxeViolations(page: Page) {
+  // Hold orza's own loops, such as Tide Text changing its word, so nothing
+  // starts to fade again while axe is reading.
+  await page.evaluate(() => document.documentElement.setAttribute("data-orza-paused", ""))
   // Let entrances finish first: mid-fade text has partial opacity, which axe
   // reads as low contrast. Endless loops (Beacon, Marquee) keep running.
   // Motion drives some fades from JS with inline styles, so check those too.

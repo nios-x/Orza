@@ -44,6 +44,11 @@ for (const item of items) {
   if (!installable.includes(item)) throw new Error(`Unknown registry item: ${item}`)
 }
 
+// One colour from the theme, to check that the theme arrived. Read from the
+// registry, so changing the colour does not break this test.
+const sail = registry.items.find((item) => item.name === "theme").css[":root"]["--sail"]
+if (!sail) throw new Error("The theme item in registry.json has no --sail")
+
 // Async on purpose: the registry server runs in this process, so the event
 // loop must stay free while the CLI fetches from it.
 function run(command, cwd) {
@@ -106,7 +111,7 @@ for (const template of templates) {
     const src = template === "next" ? app : path.join(app, "src")
     const css = template === "next" ? path.join(app, "app", "globals.css") : path.join(src, "index.css")
     assertFile(path.join(src, "lib", "orza-utils.ts"), /createCn/)
-    assertFile(css, /--iris-2:\s*#9a4dff/)
+    assertFile(css, new RegExp(`--sail:\\s*${sail}`))
     assertFile(css, /\.dark\s*\{/)
     // UI files land in components/ui; block files name their target
     // (components/blocks/x.tsx), which matches the imports the CLI rewrites.

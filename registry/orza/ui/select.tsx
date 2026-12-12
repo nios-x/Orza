@@ -89,7 +89,7 @@ export function SelectLabel({ className, ...props }: ComponentProps<typeof Selec
   return (
     <SelectPrimitive.Label
       data-slot="select-label"
-      className={cn("px-2 pt-2 pb-1 font-mono text-eyebrow text-tertiary uppercase", className)}
+      className={cn("px-2 pt-2 pb-1 text-label-sm text-tertiary", className)}
       {...props}
     />
   )
@@ -103,7 +103,7 @@ export function SelectItem({ className, children, ...props }: ComponentProps<typ
         "relative flex h-8 w-full cursor-default items-center gap-2 rounded-sm pr-8 pl-2",
         "text-body-md text-secondary outline-none select-none",
         "transition-colors duration-150 ease-standard",
-        "data-highlighted:bg-primary/8 data-highlighted:text-primary data-[state=checked]:text-primary",
+        "data-highlighted:bg-primary data-highlighted:text-on-primary data-highlighted:[--sail-text:var(--sail-inverse)] data-[state=checked]:not-data-highlighted:text-primary",
         "data-disabled:pointer-events-none data-disabled:opacity-40",
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
@@ -112,7 +112,7 @@ export function SelectItem({ className, children, ...props }: ComponentProps<typ
     >
       <span className="absolute right-2 flex size-4 items-center justify-center">
         <SelectPrimitive.ItemIndicator>
-          <CheckIcon aria-hidden strokeWidth={1.5} className="text-flare" />
+          <CheckIcon aria-hidden strokeWidth={2.5} className="text-sail-text" />
         </SelectPrimitive.ItemIndicator>
       </span>
       <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>

@@ -98,8 +98,10 @@ export function NavbarLinks({ className, ...props }: ComponentProps<"nav">) {
 }
 
 const navbarLinkClass = cn(
-  "inline-flex h-8 items-center gap-1.5 rounded-md px-3 text-label-md text-secondary transition-colors duration-150 ease-standard",
+  "relative inline-flex h-8 items-center gap-1.5 rounded-md px-3 text-label-md text-secondary transition-colors duration-150 ease-standard",
   "hover:text-primary aria-[current=page]:text-primary",
+  // Where you are: an orange bar on the bottom edge of the navbar.
+  "md:aria-[current=page]:after:absolute md:aria-[current=page]:after:inset-x-3 md:aria-[current=page]:after:-bottom-3 md:aria-[current=page]:after:h-[3px] md:aria-[current=page]:after:bg-sail",
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-flare",
   "[&_svg:not([class*='size-'])]:size-4"
 )

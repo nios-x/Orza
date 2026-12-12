@@ -3,8 +3,8 @@ import type { ComponentDoc } from "../types"
 const author = "nios-x"
 
 const blockRules = [
-  "Blocks are full-width bands on the visible page grid: a 1px hairline on top, dashed lines down the 1200px container edges and a + crosshair where they cross. Full-width sections keep square edges.",
-  "Sections are 96px apart on desktop and 64px on mobile. Every section opens with a mono eyebrow such as 02 / Features.",
+  "Blocks are full-width bands: a 1px hairline on top and a 1200px container with 24px sides (16px on mobile), so their edges line up with Navbar. Full-width sections keep square edges. 96px of vertical padding, 64px on mobile.",
+  "Let the heading open the section. Add an eyebrow only when it says something the heading does not.",
   "One Flare action per page. If the hero has it, demote the other blocks' main buttons to primary or secondary.",
   "Replace the sample copy with your own. Keep it short, in sentence case, with no exclamation marks.",
 ]
@@ -13,7 +13,7 @@ const blockProps = (component: string, element: string, extra: ComponentDoc["pro
   component,
   description: `A <${element}>. Every prop is optional and has sample content.`,
   props: [
-    { name: "eyebrow", type: "ReactNode", description: "The mono line above the heading." },
+    { name: "eyebrow", type: "ReactNode", description: "An optional mono line above the heading." },
     { name: "title", type: "ReactNode", description: "The section heading." },
     ...extra,
   ],
@@ -26,14 +26,14 @@ export const deck: ComponentDoc[] = [
     family: "deck",
     kind: "block",
     description:
-      "Deck's signature hero: the page grid made visible, slow light rays falling from above and one Flare line on the horizon.",
+      "Deck's signature hero: a sun of molten metal comes up over the bottom edge and a small boat sails in across it.",
     registry: "horizon-hero",
     files: ["horizon-hero.tsx"],
     exports: ["HorizonHero", "HorizonHeroEyebrow", "HorizonHeroTitle", "HorizonHeroDescription", "HorizonHeroActions"],
     usage: `<HorizonHero>
   <HorizonHeroEyebrow>Deploy platform</HorizonHeroEyebrow>
   <HorizonHeroTitle>
-    Ship it <TideText words={["calmly", "daily"]} className="font-serif font-normal text-iris italic pr-[0.08em]" />
+    Ship it <TideText words={["calmly", "daily"]} className="text-sail" />
   </HorizonHeroTitle>
   <HorizonHeroDescription>Push a branch and get a preview URL.</HorizonHeroDescription>
   <HorizonHeroActions>
@@ -44,22 +44,22 @@ export const deck: ComponentDoc[] = [
       {
         slug: "default",
         title: "With Tide Text",
-        description: "The rays rise in once over 2.4s. The headline's one Flare word is a Tide Text.",
+        description: "The sun rises and the boat comes in once; after that only the metal moves. The headline's one orange word is a Tide Text.",
       },
     ],
     props: [
       {
         component: "HorizonHero",
         description: "A <section>. Children sit centred in the 1200px container.",
-        props: [],
+        props: [{ name: "backdrop", type: "ReactNode", description: "Replaces the sun and the boat, such as a Bioluminescence shader." }],
       },
       { component: "HorizonHeroTitle", description: "The page's one <h1>, display-xl on desktop.", props: [] },
       { component: "HorizonHeroEyebrow, HorizonHeroDescription, HorizonHeroActions", description: "A <p>, a <p> and a <div>.", props: [] },
     ],
     rules: [
       ...blockRules,
-      "The rays and the cursor spotlight are the only gradients orza allows. Rays are primary at 12% (5% in light) fading to nothing, blurred, rotated from the top centre.",
-      "The rays animate only transform and opacity, and stand still with reduced motion.",
+      "The sun is the one large piece of Quicksilver orza allows. Keep text above it, not on it.",
+      "The sun and the boat move with transform only, once. With reduced motion they and the metal hold still.",
       "display-xl appears once per page, here.",
     ],
     tags: ["hero", "grid", "motion"],
@@ -76,11 +76,10 @@ export const deck: ComponentDoc[] = [
     files: ["features.tsx"],
     exports: ["Features", "type Feature"],
     usage: `<Features
-  eyebrow="02 / Features"
   title="Everything between push and production"
   features={[
-    { icon: GitBranchIcon, eyebrow: "01 / Preview", title: "A URL for every branch", description: "…", span: 8 },
-    { icon: UndoIcon, eyebrow: "02 / Rollback", title: "Undo in one click", description: "…", span: 4 },
+    { icon: GitBranchIcon, title: "A URL for every branch", description: "…", span: 8 },
+    { icon: UndoIcon, title: "Undo in one click", description: "…", span: 4, tone: "metal" },
   ]}
 />`,
     demos: [{ slug: "default", title: "Default", description: "Cells span 8 and 4 columns and share a 1px gap, so the grid reads as one cut sheet." }],
@@ -90,7 +89,7 @@ export const deck: ComponentDoc[] = [
         {
           name: "features",
           type: "Feature[]",
-          description: "{ icon, eyebrow, title, description, span: 4 | 6 | 8 | 12, visual? }. A row's spans add up to 12.",
+          description: "{ icon, title, description, span: 4 | 6 | 8 | 12, eyebrow?, visual?, tone? }. A row's spans add up to 12. tone makes a cell ink, plain or in an edge of liquid metal.",
         },
       ]),
     ],
@@ -118,7 +117,7 @@ export const deck: ComponentDoc[] = [
     { name: "Pro", description: "…", price: { monthly: 20, yearly: 16 }, features: ["Custom domains"], cta: "Upgrade", featured: true },
   ]}
 />`,
-    demos: [{ slug: "default", title: "Default", description: "Yearly billing is on. The featured plan gets the Flare button and the Popular badge." }],
+    demos: [{ slug: "default", title: "Default", description: "Yearly billing is on. The featured plan is an ink card in an edge of liquid metal." }],
     props: [
       blockProps("Pricing", "section", [
         { name: "description", type: "ReactNode", description: "One line of lead text." },
@@ -133,7 +132,7 @@ export const deck: ComponentDoc[] = [
     keyboard: [{ keys: "Space", action: "On the switch, toggles yearly billing." }],
     rules: [
       ...blockRules,
-      "Only the featured plan uses the Flare button; the others are secondary.",
+      "Only the featured plan is ink, lit, and has the Flare button; the others stay plain with secondary buttons.",
       "Pricing cards carry the cursor spotlight; it fades in on hover and on focus inside the card.",
     ],
     tags: ["pricing", "plans", "cards"],
@@ -192,7 +191,7 @@ export const deck: ComponentDoc[] = [
     </>
   }
 />`,
-    demos: [{ slug: "default", title: "Default", description: "Copy shows a check for 1.5s. The Sonar Button is the page's one Flare action." }],
+    demos: [{ slug: "default", title: "Default", description: "An ink band in both themes. The command sits in an edge of liquid metal, and Copy shows a check for 1.5s." }],
     props: [
       blockProps("CTA", "section", [
         { name: "description", type: "ReactNode", description: "One line under the heading." },
@@ -213,7 +212,7 @@ export const deck: ComponentDoc[] = [
     name: "Footer",
     family: "deck",
     kind: "block",
-    description: "The page footer on the grid: brand, tagline and a live status Beacon, then link columns and a mono line along the bottom.",
+    description: "The page footer: brand, tagline and an optional status Beacon, then link columns and a small line along the bottom.",
     registry: "footer",
     files: ["footer.tsx"],
     exports: ["Footer", "type FooterColumn"],
@@ -229,7 +228,7 @@ export const deck: ComponentDoc[] = [
         props: [
           { name: "brand", type: "ReactNode", description: "Your name or logo." },
           { name: "tagline", type: "ReactNode", description: "One short line under the brand." },
-          { name: "status", type: "string", description: "The Beacon's text. Point it at your status page." },
+          { name: "status", type: "string | null", description: "The Beacon's text. Drive it from your status page, or pass null to leave it out." },
           { name: "columns", type: "FooterColumn[]", description: "{ title, links: { label, href }[] }." },
           { name: "note", type: "ReactNode", description: "The small line on the bottom left, such as the licence." },
         ],
@@ -248,7 +247,7 @@ export const deck: ComponentDoc[] = [
     family: "deck",
     kind: "block",
     description:
-      "The band every Deck block sits in: a hairline across the top, dashed lines down the container edges and a crosshair where they meet. Use it for your own sections.",
+      "The band every Deck block sits in: a hairline across the top and a container that lines up with Navbar. Use it for your own sections.",
     registry: "deck-section",
     files: ["deck-section.tsx"],
     exports: ["DeckSection", "DeckHeader"],
@@ -267,7 +266,7 @@ export const deck: ComponentDoc[] = [
         component: "DeckHeader",
         description: "A <div>.",
         props: [
-          { name: "eyebrow", type: "ReactNode", description: "The mono line above the heading." },
+          { name: "eyebrow", type: "ReactNode", description: "An optional mono line above the heading." },
           { name: "title", type: "ReactNode", description: "An <h2>." },
           { name: "description", type: "ReactNode", description: "One line of lead text." },
           { name: "align", type: '"start" | "center"', default: '"start"', description: "Left-aligned or centred." },

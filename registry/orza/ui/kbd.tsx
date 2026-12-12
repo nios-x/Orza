@@ -8,8 +8,9 @@ export function Kbd({ className, ...props }: ComponentProps<"kbd">) {
     <kbd
       data-slot="kbd"
       className={cn(
-        "inline-flex h-5 min-w-5 items-center justify-center rounded-xs bg-surface-raised px-1.5",
-        "font-mono text-mono-md text-secondary shadow-hairline select-none",
+        "inline-flex h-5 min-w-5 items-center justify-center rounded-xs bg-surface-overlay px-1.5",
+        // A key cap: the hairline is thicker along the bottom.
+        "font-mono text-mono-md text-primary shadow-[inset_0_0_0_1px_var(--border-strong),inset_0_-2.5px_0_var(--border-strong)] select-none",
         "[&_svg:not([class*='size-'])]:size-3",
         className
       )}

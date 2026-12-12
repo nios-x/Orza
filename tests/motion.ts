@@ -41,9 +41,21 @@ export const effects: { slug: string; demo: string; drive: Driver }[] = [
   // Deck: the hero's light rays rise in on load.
   { slug: "horizon-hero", demo: "default", drive: wait },
   // Shaders: main-thread cost of driving WebGL each frame.
-  { slug: "quicksilver-button", demo: "default", drive: sweep },
+  {
+    slug: "quicksilver-button",
+    demo: "default",
+    drive: async (page) => {
+      await sweep(page)
+      // Its hover shadow is a 150ms state change, not the effect: let it finish.
+      await page.waitForTimeout(250)
+    },
+  },
   { slug: "ripple-text", demo: "default", drive: sweep },
   { slug: "bioluminescence", demo: "default", drive: wait },
+  { slug: "silk", demo: "default", drive: sweep },
+  { slug: "aurora", demo: "default", drive: wait },
+  { slug: "sail", demo: "default", drive: sweep },
+  { slug: "quicksilver", demo: "default", drive: sweep },
 ]
 
 /** Starts recording frame times and every inline style property that changes. */

@@ -4,6 +4,9 @@ import dynamic from "next/dynamic"
 import type { ComponentType } from "react"
 
 const lazyDemos: Record<string, Record<string, ComponentType>> = {
+  "aurora": {
+    "default": dynamic(() => import("./aurora/default"), { loading: () => null }),
+  },
   "badge": {
     "status": dynamic(() => import("./badge/status"), { loading: () => null }),
     "variants": dynamic(() => import("./badge/variants"), { loading: () => null }),
@@ -11,6 +14,7 @@ const lazyDemos: Record<string, Record<string, ComponentType>> = {
   "beacon": {
     "default": dynamic(() => import("./beacon/default"), { loading: () => null }),
     "inline": dynamic(() => import("./beacon/inline"), { loading: () => null }),
+    "solid": dynamic(() => import("./beacon/solid"), { loading: () => null }),
   },
   "bento-grid": {
     "default": dynamic(() => import("./bento-grid/default"), { loading: () => null }),
@@ -101,6 +105,10 @@ const lazyDemos: Record<string, Record<string, ComponentType>> = {
     "default": dynamic(() => import("./progress/default"), { loading: () => null }),
     "variants": dynamic(() => import("./progress/variants"), { loading: () => null }),
   },
+  "quicksilver": {
+    "default": dynamic(() => import("./quicksilver/default"), { loading: () => null }),
+    "heat": dynamic(() => import("./quicksilver/heat"), { loading: () => null }),
+  },
   "quicksilver-button": {
     "default": dynamic(() => import("./quicksilver-button/default"), { loading: () => null }),
     "sizes": dynamic(() => import("./quicksilver-button/sizes"), { loading: () => null }),
@@ -111,6 +119,9 @@ const lazyDemos: Record<string, Record<string, ComponentType>> = {
   "ripple-text": {
     "default": dynamic(() => import("./ripple-text/default"), { loading: () => null }),
   },
+  "sail": {
+    "default": dynamic(() => import("./sail/default"), { loading: () => null }),
+  },
   "select": {
     "default": dynamic(() => import("./select/default"), { loading: () => null }),
     "groups": dynamic(() => import("./select/groups"), { loading: () => null }),
@@ -119,8 +130,16 @@ const lazyDemos: Record<string, Record<string, ComponentType>> = {
   "sidebar": {
     "default": dynamic(() => import("./sidebar/default"), { loading: () => null }),
   },
+  "silk": {
+    "default": dynamic(() => import("./silk/default"), { loading: () => null }),
+  },
   "skeleton": {
     "default": dynamic(() => import("./skeleton/default"), { loading: () => null }),
+  },
+  "slider": {
+    "default": dynamic(() => import("./slider/default"), { loading: () => null }),
+    "range": dynamic(() => import("./slider/range"), { loading: () => null }),
+    "states": dynamic(() => import("./slider/states"), { loading: () => null }),
   },
   "sonar-button": {
     "default": dynamic(() => import("./sonar-button/default"), { loading: () => null }),

@@ -7,7 +7,7 @@ import { ease, isPaused, reducedFade, usePrefersReducedMotion } from "@/lib/orza
 import { cn } from "@/lib/orza-utils"
 
 /**
- * Current's rotating word: the active word rises out of a soft blur while
+ * Current's rotating word, in orange: the active word rises out of a soft blur while
  * the last one drifts up and away (transform, opacity and blur only). The
  * slot is as wide as the longest word, so the line never reflows.
  *
@@ -45,7 +45,7 @@ export function TideText({
   const shown = reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0, filter: "blur(0px)" }
 
   return (
-    <span ref={ref} data-slot="tide-text" className={cn("inline-grid text-left", className)} {...props}>
+    <span ref={ref} data-slot="tide-text" className={cn("inline-grid text-left text-sail-text", className)} {...props}>
       {/* Screen readers get one stable word instead of a changing one. */}
       <span className="sr-only">{words[0]}</span>
       {words.map((word) => (
@@ -61,9 +61,7 @@ export function TideText({
           animate={shown}
           exit={gone}
           transition={reduceMotion ? reducedFade : { duration: 0.6, ease: ease.reveal }}
-          // Each word repaints the parent's background itself, so a gradient
-          // fill such as text-iris follows the word through its transform.
-          className="col-start-1 row-start-1 whitespace-nowrap [background-image:inherit] [-webkit-background-clip:inherit] [background-clip:inherit]"
+          className="col-start-1 row-start-1 whitespace-nowrap"
         >
           {words[index]}
         </motion.span>

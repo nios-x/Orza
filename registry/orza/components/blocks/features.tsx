@@ -10,17 +10,18 @@ import { DeckHeader, DeckSection } from "@/registry/orza/components/blocks/deck-
 
 export type Feature = {
   icon: LucideIcon
-  eyebrow: string
+  eyebrow?: string
   title: string
   description: string
   span: 4 | 6 | 8 | 12
+  /** Make the cell ink, plain or in an edge of liquid metal. One per grid. */
+  tone?: "plain" | "ink" | "metal"
   visual?: ReactNode
 }
 
 const sample: Feature[] = [
   {
     icon: GitBranchIcon,
-    eyebrow: "01 / Preview",
     title: "A URL for every branch",
     description: "Every push gets its own deployment, so reviews happen on the real thing.",
     span: 8,
@@ -43,20 +44,18 @@ const sample: Feature[] = [
   },
   {
     icon: UndoIcon,
-    eyebrow: "02 / Rollback",
     title: "Undo in one click",
     description: "Every deployment stays warm, so going back takes a second.",
     span: 4,
     visual: (
-      <Button variant="secondary" size="sm">
-        <UndoIcon aria-hidden strokeWidth={1.5} />
+      <Button variant="flare">
+        <UndoIcon aria-hidden strokeWidth={2} />
         Roll back
       </Button>
     ),
   },
   {
     icon: GaugeIcon,
-    eyebrow: "03 / Speed",
     title: "Builds in seconds",
     description: "Cached installs and incremental builds keep the loop short.",
     span: 4,
@@ -69,10 +68,10 @@ const sample: Feature[] = [
   },
   {
     icon: ScrollTextIcon,
-    eyebrow: "04 / Logs",
     title: "Logs that say what broke",
     description: "Build output streams live and points at the failing step.",
     span: 8,
+    tone: "metal",
     visual: (
       <pre className="w-full max-w-md overflow-hidden rounded-lg bg-surface p-4 text-left font-mono text-mono-md text-secondary shadow-hairline">
         <span className="text-tertiary">03 </span>Installing dependencies{"\n"}
@@ -85,12 +84,12 @@ const sample: Feature[] = [
 ]
 
 /**
- * Features as a bento grid: an eyebrow and heading, then cells that span
+ * Features as a bento grid: a heading, then cells that span
  * 4 or 8 columns, each with a small live visual made from orza parts.
  * Replace the sample content with your own.
  */
 export function Features({
-  eyebrow = "02 / Features",
+  eyebrow,
   title = "Everything between push and production",
   description = "Preview URLs, instant rollbacks and logs that read like sentences.",
   features = sample,
@@ -106,15 +105,15 @@ export function Features({
       <Reveal className="mt-12">
         <BentoGrid>
           {features.map((feature) => (
-            <BentoCell key={feature.title} span={feature.span}>
+            <BentoCell key={feature.title} span={feature.span} tone={feature.tone}>
               {/* Visuals are illustrations: inert and hidden from assistive tech. */}
               {feature.visual ? (
                 <BentoCellVisual aria-hidden inert>
                   {feature.visual}
                 </BentoCellVisual>
               ) : null}
-              <feature.icon aria-hidden className="size-5 text-secondary" strokeWidth={1.5} />
-              <BentoCellEyebrow>{feature.eyebrow}</BentoCellEyebrow>
+              <feature.icon aria-hidden className="size-5 text-sail-text" strokeWidth={2} />
+              {feature.eyebrow ? <BentoCellEyebrow>{feature.eyebrow}</BentoCellEyebrow> : null}
               <BentoCellTitle>{feature.title}</BentoCellTitle>
               <BentoCellDescription>{feature.description}</BentoCellDescription>
             </BentoCell>

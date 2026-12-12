@@ -1,7 +1,7 @@
 ---
 version: alpha
 name: Orza
-description: "Orza is the component library of the Rwaft platform, served at orza.rwaft.live. Light-first and monochrome: ink on paper, with iridescence reserved for effects, and motion that has a purpose. Draws on Vercel Geist, Vengeance UI, 21st.dev and Framer."
+description: "Orza is the component library of the Rwaft platform, served at orza.rwaft.live. Light-first: ink on paper, thin edges of liquid metal, and one orange that is heat: it shows where something is on, live or under the pointer. Draws on Vercel Geist, 21st.dev and Framer."
 colors:
   background: "#FFFFFF"
   surface: "#FAFAFA"
@@ -17,10 +17,18 @@ colors:
   flare-hover: "#27272A"
   flare-muted: "#09090B0F"
   on-flare: "#FAFAFA"
-  iris-1: "#3D6BFF"
-  iris-2: "#9A4DFF"
-  iris-3: "#EC4F98"
-  iris-4: "#10B0D0"
+  silk-1: "#140A00"
+  silk-2: "#FF6D00"
+  silk-3: "#FFC300"
+  silk-4: "#FFF1B8"
+  aurora-1: "#020604"
+  aurora-2: "#0B7A24"
+  aurora-3: "#00A6FF"
+  aurora-4: "#C8F6FF"
+  sail: "#FF5417"
+  on-sail: "#0E0A08"
+  sail-text: "#D03C00"
+  sail-muted: "#FF54171F"
   info: "#0063D1"
   success: "#007339"
   warning: "#A35200"
@@ -38,23 +46,20 @@ colors:
     tertiary: "#8A8A93"
     flare: "#EDEDED"
     flare-muted: "#EDEDED14"
-    iris-1: "#6F8FFF"
-    iris-2: "#B57DFF"
-    iris-3: "#FF7CBA"
-    iris-4: "#4FD6EE"
+    sail-text: "#FF7A45"
 typography:
   display-xl:
-    fontFamily: "Michroma, Geist, system-ui, sans-serif"
-    fontSize: 60px
-    fontWeight: 400
-    lineHeight: 68px
-    letterSpacing: -1.2px
+    fontFamily: "Geist, Inter, system-ui, sans-serif"
+    fontSize: 76px
+    fontWeight: 560
+    lineHeight: 76px
+    letterSpacing: -3.04px
   display-lg:
-    fontFamily: "Michroma, Geist, system-ui, sans-serif"
-    fontSize: 46px
-    fontWeight: 400
-    lineHeight: 54px
-    letterSpacing: -0.92px
+    fontFamily: "Geist, Inter, system-ui, sans-serif"
+    fontSize: 52px
+    fontWeight: 560
+    lineHeight: 56px
+    letterSpacing: -1.95px
   display-serif:
     fontFamily: "Instrument Serif, Georgia, serif"
     fontSize: 72px
@@ -62,29 +67,29 @@ typography:
     lineHeight: 72px
     letterSpacing: -1.44px
   headline-lg:
-    fontFamily: "Michroma, Geist, system-ui, sans-serif"
-    fontSize: 34px
-    fontWeight: 400
-    lineHeight: 42px
-    letterSpacing: -0.68px
+    fontFamily: "Geist, Inter, system-ui, sans-serif"
+    fontSize: 38px
+    fontWeight: 570
+    lineHeight: 44px
+    letterSpacing: -1.3px
   headline-md:
-    fontFamily: "Michroma, Geist, system-ui, sans-serif"
+    fontFamily: "Geist, Inter, system-ui, sans-serif"
     fontSize: 28px
-    fontWeight: 400
-    lineHeight: 36px
-    letterSpacing: -0.56px
+    fontWeight: 580
+    lineHeight: 34px
+    letterSpacing: -0.84px
   headline-sm:
-    fontFamily: "Michroma, Geist, system-ui, sans-serif"
+    fontFamily: "Geist, Inter, system-ui, sans-serif"
     fontSize: 22px
-    fontWeight: 400
-    lineHeight: 30px
-    letterSpacing: -0.33px
+    fontWeight: 580
+    lineHeight: 28px
+    letterSpacing: -0.5px
   title-md:
     fontFamily: "Geist, Inter, system-ui, sans-serif"
-    fontSize: 18px
-    fontWeight: 500
-    lineHeight: 28px
-    letterSpacing: -0.36px
+    fontSize: 17px
+    fontWeight: 550
+    lineHeight: 26px
+    letterSpacing: -0.26px
   body-lg:
     fontFamily: "Geist, Inter, system-ui, sans-serif"
     fontSize: 16px
@@ -295,52 +300,72 @@ components:
 
 ## Overview
 
-Orza is the UI kit of **Rwaft** and lives at `orza.rwaft.live`. It is light-first, monochrome and calm by default: ink on paper, with a full dark theme. Colour appears only as status, and as **iridescence** (blue, violet, pink, cyan) inside effects: shader components, the one highlighted word, a glow on the one signal action.
+Orza is the UI kit of **Rwaft** and lives at `orza.rwaft.live`. It is light-first: ink on paper, with a full dark theme, one material and one orange. The material is **Quicksilver**, liquid metal drawn by a small shader, worn as a thin edge. The orange is its **heat**: a sliver at rest, molten when something is live, on or under the pointer. Status colours mark state, and a **shader backdrop** (Sail, Silk or Aurora) can take the stage once per view.
 
 Every component is copy-paste React + Tailwind CSS v4 + Motion, shipped through a shadcn-compatible registry. You own the code once it lands in your repo.
 
-**The feel in one line:** white paper, crisp grid lines, wide instrument type, and light moving under water.
+**The feel in one line:** one install command printed on a sail, and real, working controls laid out under it.
 
 ### What we borrowed, and from whom
 
 | Source | What Orza takes |
 | --- | --- |
-| **Vercel / Geist** | Restraint. Monochrome palette, Geist Sans + Geist Mono, visible grid lines, borders drawn as 1px shadows instead of solid lines. |
-| **Vengeance UI** | Interactions as the show: shader effects, glows, cursor trails, morphing text. A wide techno display face, mono body copy, the "library map" with live product-shot stages and a command box. Registry install with one command. |
-| **21st.dev** | The browsing experience: `⌘K` everywhere, live previews that play on hover, a **Copy prompt** button for AI agents, credit to the author on every component. |
+| **Vercel / Geist** | Restraint in structure: Geist Sans + Geist Mono, borders drawn as 1px shadows instead of solid lines. |
+| **The sea** | Spinnaker orange, marks that have a shape as well as a colour, chart lines, and the family names. |
+| **Vengeance UI** | Interactions as the show: shader effects, cursor trails, morphing text. Registry install with one command. |
+| **21st.dev** | The browsing experience: `⌘K` everywhere, live previews that play on hover, a **Copy prompt** button for AI agents, credit to the author on every component. The Silk and Aurora shaders started as recipes from its Shader Builder. |
 | **Framer** | Motion polish. Spring physics, big confident headlines, and the product itself used as the hero image. |
 
 ### Principles
 
-1. **Ink and paper, one signal.** Grey does the work. Flare (the ink) marks the single most important action; iridescence appears once per screen, in an effect.
-2. **Lines, not boxes.** Structure comes from 1px hairlines and the grid, not heavy fills or drop shadows.
-3. **Motion explains.** Every animation answers "what changed?" or "what can I do?". If it answers neither, remove it.
-4. **Own the code.** No runtime package to fight. Components are files in your project.
-5. **Agent-ready.** This file, the registry JSON and the Copy prompt button let any coding agent build on-brand.
+1. **Orange is heat.** Text, buttons and focus are ink. Orange shows in small, exact places: where something is on, live, chosen or under the pointer. The hotter the metal, the more is happening.
+2. **Quiet body, living edge.** A component is plain ink or paper. What makes it orza is the 2px around it. No large orange fills, no CSS gradients, no glows. Structure comes from alignment, 1px hairlines and space.
+3. **Show it working.** A page about orza uses orza: real controls, wired together, not pictures of them.
+4. **Motion explains.** Every animation answers "what changed?" or "what can I do?". If it answers neither, remove it.
+5. **Own the code.** No runtime package to fight. Components are files in your project.
+6. **Agent-ready.** This file, the registry JSON and the Copy prompt button let any coding agent build on-brand.
 
 ## Colors
 
-The palette is neutral ink and paper, plus status colours and four iris colours for effects. Light is the default theme; the `dark` class on `<html>` switches to dark (shadcn's convention), and the `dark` group mirrors each role.
+The palette is ink, paper and orange, plus status colours and two shader palettes. Light is the default theme; the `dark` class on `<html>` switches to dark (shadcn's convention), and the `dark` group mirrors each role.
 
 - **Background `#FFFFFF`**: the paper. **Surface `#FAFAFA` → Raised `#F4F4F5` → Overlay `#FFFFFF`**: stages and wells sit on surface, hovered rows go to raised, and menus, dialogs and cards on a stage use overlay (white with a hairline and a soft shadow).
 - **Border `#E7E7EA` / Border-strong `#D4D4D8`**: hairlines. Border by default, border-strong for hover and active outlines.
 - **Primary `#09090B`**: headings, body text and the primary button fill. **Secondary `#52525B`** for supporting copy, **Tertiary `#6B6B74`** for metadata and eyebrows (about 5:1 on surface, so it passes AA).
-- **Flare (ink) `#09090B`**: the signal. The main action, the focus ring and the selection. It is the same ink as primary; what makes the flare button the signal is its iridescent edge and glow. Text on Flare is `on-flare`.
+- **Flare (ink) `#09090B`**: the focus ring and the text selection handle. The same ink as primary.
 - **Flare-muted**: ink at 6% for selected rows and soft tints.
-- **Iris `#3D6BFF` · `#9A4DFF` · `#EC4F98` · `#10B0D0`**: blue, violet, pink and cyan. Effects only: shader components, the `text-iris` accent word, `shadow-glow`, the live Beacon and the flare button's edge. Never body text, never a fill behind text.
+- **Sail `#FF5417`**: the orange, the same in both themes. It colours hot metal, icons on ink, and small solid marks such as a tab's underline. On a solid piece of it goes **On-sail `#0E0A08`** ink (5.9:1), never white (3.1:1).
+- **Sail-text `#D03C00`** (`#FF7A45` on ink): orange as small text and icons, dark enough for AA. At 24px and up on the page background, plain `sail` is fine.
+- **Sail-inverse** (`#C53800` in the dark theme): orange on an ink fill (`bg-primary`), which is light in the dark theme.
+- **Sail-muted**: orange at 12% (20% on ink), for a ghost button's hover.
+- **Silk `#140A00` · `#FF6D00` · `#FFC300` · `#FFF1B8`** and **Aurora `#020604` · `#0B7A24` · `#00A6FF` · `#C8F6FF`**: the shader palettes, shadow to highlight, the same in both themes. Every shader takes `colors`, as token names or CSS colours.
 - **Status**: info `#0063D1`, success `#007339`, warning `#A35200`, danger `#BF1029` on paper (lighter on ink). State only: deploy succeeded, build failed.
 
-**Dark theme:** near-black stage `#050505`, off-white ink `#EDEDED`, brighter iris colours so effects glow.
+### Quicksilver
 
-**Rule of one:** one flare action and one iridescent effect per screen. If there are more, demote the extras to primary or secondary.
+`<Quicksilver ring={2} />` inside any positioned element gives it an edge of liquid metal that follows its corners; without `ring` it fills the element. All of them share one WebGL context.
+
+| Heat | Means | Examples |
+| --- | --- | --- |
+| 0.06, on hover | Nothing is happening; it answers the pointer | Spotlight Card, a linked Bento Cell, a finished Deploy Status, gallery tiles |
+| 0.1 to 0.4 | One of the things that matter here | Dock, Compass, the flare Button, the featured plan, an Empty State's icon |
+| 0.7 to 0.9 | On, or happening now | Switch, Slider, Progress, a live Beacon, a streaming Build Log, a building Deploy Status |
+| Hot in a status colour | The result | A failed Build Log, a solid Beacon |
+
+The pointer heats the metal where it is. Keep edges at 1.5 to 3px, and fill only small things: a switch, a bar, a bead. The one large piece is Horizon Hero's sun. **Where you are** in a list or a menu (Sidebar, Compass, Select, Dock) is a solid ink row with an orange icon, and a Tab or a Navbar link has a 3px orange underline.
+
+**Dark theme:** near-black stage `#050505`, off-white ink `#EDEDED`, the same orange.
+
+**Rule of one:** one flare action, one lit card and one shader backdrop per view. If everything is hot, nothing is.
+
+**On a backdrop:** text and controls sit on an opaque surface (`surface-overlay` with `shadow-overlay`), never straight on the shader. Its light and dark areas move, so no text colour is safe on it. **Sail is the exception:** its shadows stop early on purpose, so `on-sail` ink keeps 4.5:1 on every fold.
 
 ## Typography
 
-- **Michroma** is the display face for `h1` and `h2`: wide and even, like an instrument label. It has one weight, so always pair `font-display` with `font-normal` (browsers must not fake a bold).
-- **Geist Sans** for everything a user reads in UI. **Geist Mono** for code, keys, numbers that line up, eyebrows, and the lead copy under section headings on marketing pages.
-- **Instrument Serif (italic)** is the accent face: one word inside a display headline at most, filled with `text-iris`, for example "Ship it *calmly*." Never for body text or UI.
-- Display tracking is light (-2% at `display-xl`) because Michroma is already wide. Body text uses normal tracking.
-- **Eyebrow** (Geist Mono 11px, uppercase, +0.08em) sits above every section heading: `LIBRARY MAP`, `01 / HULL`.
+- **Geist Sans** for headings and everything a user reads. Display sizes are set tight (-4% at `display-xl`, easing to -2% by `headline-sm`) at weights 560 to 580, which the size tokens carry: don't add a weight class. `font-display` is its own token, so a project can give headings another face in one place.
+- **Geist Mono** for code, commands, file names, keys and numbers that line up. Not for paragraphs: mono body copy is slower to read and says "technical" without saying anything.
+- **Instrument Serif (italic)** stays available as `font-serif` for one accent word in a project's own headline. orza's blocks and homepage don't use it.
+- Let the heading open a section. Small labels are `label-sm` in sentence case. No tracked-out uppercase mono: the `eyebrow` token stays for projects that use it, but orza's components do not.
 - Use tabular numbers for any figure that updates live: build times, counters, prices.
 - Keep body text 60–75 characters wide. Never set body text below 13px.
 
@@ -353,17 +378,27 @@ The palette is neutral ink and paper, plus status colours and four iris colours 
 | `body-lg/md/sm` | Paragraphs, descriptions, table cells |
 | `label-md/sm` | Buttons, tabs, form labels, badges |
 | `mono-md` | Code, install commands, keyboard keys |
-| `eyebrow` | Section numbers, category tags, status labels |
+| `eyebrow` | Kept for projects that use it; not used by orza's components |
 
 ## Layout
 
 - **Base unit 4px.** All spacing comes from the `spacing` scale. Common gaps inside components are 8, 12 and 16px; gaps between sections are 96px (`24`) on desktop and 64px (`16`) on mobile.
-- **Container** max width 1200px, side padding 24px (16px under 640px).
-- **12-column grid** with 24px gutters. Marketing pages show the grid on purpose: 1px dashed `border` lines run down the edges of the container, with a small `+` crosshair at each place a section line crosses them. This is the main decoration of the site.
+- **Container** max width 1200px with 24px sides inside it (16px under 640px). Navbar, sections, blocks and the footer all use it, so their edges line up down the page.
+- **12-column grid** with 24px gutters. Alignment shows the grid; don't draw it with dashed guides or crosshairs.
+- **Full-bleed bands:** a shader backdrop runs to both edges of the window with square corners, and its content sits in the container.
 - **Bento grids** for feature sections: cells span 4, 6 or 8 columns and share a 1px gap that shows the border colour, so the grid reads as one cut sheet.
 - **Component gallery:** 3 columns on desktop, 2 on tablet, 1 on mobile. Each item is a `preview-tile` with the component name, author and tags underneath.
 - **Breakpoints:** sm 640px, md 768px, lg 1024px, xl 1280px.
 - **Navbar** is 56px tall, sticky, with a backdrop blur of 12px over `background` at 70% opacity and a hairline underneath once the page scrolls.
+
+### The homepage
+
+The homepage has its own cloth. It re-sets orza's tokens on `.home` (app/globals.css), so the components on it follow, and everything else keeps ink on paper.
+
+- **The sail is the first screen.** The install command is the headline, and its last word, the component, is printed on the cloth as large as fits. Nothing sits on a card: nav, copy and buttons are ink on the sail.
+- **Panels, edge to edge.** Below it, real components at work in flat panels with square corners and no gaps, borders or shadows between them: pitch, sail, dacron, fog and ensign yellow. Each panel ends with its name and a Copy button. Wire them together: Deploy runs the log, the slider sets the wind.
+- **Type:** Archivo for lettering, wide (125%) and 800 for the print, 700 for headings. Geist stays for everything inside a component. Archivo is for this page only.
+- **Colours:** pitch `#0E0A08`, dacron `#F2F4F1`, fog `#D5DDD9`, ensign `#FFC21F`. In the dark theme dacron and pitch swap; the coloured panels stay as they are and always carry ink.
 
 ## Elevation & Depth
 
@@ -375,10 +410,11 @@ Depth comes from hairlines and light, not big shadows. Borders are drawn as 1px 
 | 1 — Hairline | Cards, inputs, tiles | `0 0 0 1px #1F1F23` |
 | 2 — Raised | Hovered cards, dropdowns | `0 0 0 1px #2E2E33, 0 8px 24px -8px rgb(0 0 0 / 0.6)` |
 | 3 — Overlay | Dialogs, command palette, toasts | `0 0 0 1px #2E2E33, 0 24px 64px -16px rgb(0 0 0 / 0.7)` |
-| Glow | The hovered flare action, live status | iridescent: a violet edge with blue and pink light, from the iris tokens |
+| Halo | What is live or under the pointer | `0 0 0 4px` of sail-muted: a flat ring, no blur |
 
 - Raised and overlay surfaces also get a top highlight: `inset 0 1px 0 rgb(255 255 255 / 0.06)`. This makes them look lit from above.
-- **Spotlight:** cards can carry a radial gradient that follows the cursor: `radial-gradient(400px circle at var(--x) var(--y), rgb(255 255 255 / 0.06), transparent 40%)`. Use it on gallery tiles and pricing cards, never on forms.
+- **Spotlight:** a card's edge turns to liquid metal under the pointer. Use it on gallery tiles and pricing cards, never on forms.
+- **Keys:** buttons and Kbd have a thicker bottom edge, drawn inside, that a press takes away.
 - Backdrop blur only on the navbar and the command palette scrim (`background` at 60%, blur 8px).
 - In the light theme, swap hairlines to `#E4E4E7` and lower shadow opacity by half.
 
@@ -420,7 +456,7 @@ export const spring = {
 - Previews in the gallery play on hover and pause on mouse leave, like on 21st.dev. On touch devices they play once when scrolled into view.
 - Signature effects (Wake Trail, Tide Text, Sonar, Spotlight) are opt-in components, never applied globally.
 - **Reduced motion:** when `prefers-reduced-motion: reduce` is set, remove all transforms, stop marquees and trails, and keep only opacity fades of 150ms or less. Every motion component must handle this.
-- **Shaders:** WebGL effects run one fragment shader through `lib/orza-gl.ts`. They render only while on screen and the tab is visible, cap the pixel ratio, read colours from the iris tokens, draw one still frame (or a CSS fallback) with reduced motion, and keep working text in the DOM for screen readers.
+- **Shaders:** WebGL effects run one fragment shader through `lib/orza-gl.ts`. They render only while on screen and the tab is visible, cap the pixel ratio and the total pixel count, read colours from tokens, mix in a new palette or speed over about a second, recover from a lost context, draw one still frame (or a CSS fallback) with reduced motion, and keep working text in the DOM for screen readers.
 
 ## Voice & Content Strategy
 
@@ -429,7 +465,8 @@ export const spring = {
 - Buttons start with a verb: Deploy, Copy, Install, Preview. Two words at most.
 - Short, direct and technical. No exclamation marks, no "Oops!", no emoji in UI.
 - **Nautical names are for families and signature effects only**: Hull, Rigging, Current, Deck, Signal, Logbook; Wake Trail, Tide Text, Sonar, Compass. Basic primitives keep plain names (Button, Input, Tabs) so nobody has to guess.
-- Every section opens with a mono eyebrow: `01 / HULL`, `02 / RIGGING`.
+- Headings say what the section shows, in plain words. No numbered kickers.
+- Claim only what the repo can show. Don't print a status, a number or a customer that nothing checks.
 - Error messages say what happened and what to do: "Build failed at step 3. Check the log." not "Something went wrong."
 - Every component page credits its author and links to the source.
 
@@ -439,11 +476,11 @@ Components are organised into six families. Each family has one **signature piec
 
 | # | Family | Contents | Signature piece |
 | --- | --- | --- | --- |
-| 01 | **Hull** (primitives) | Button, Input, Select, Checkbox, Switch, Badge, Kbd, Tooltip, Quicksilver Button (liquid-chrome shader) | **Sonar Button**: a ring ripples out from the click point |
+| 01 | **Hull** (primitives) | Button, Input, Select, Checkbox, Switch, Slider, Badge, Kbd, Tooltip, Quicksilver Button (liquid-chrome shader) | **Sonar Button**: a ring ripples out from the click point |
 | 02 | **Rigging** (layout & navigation) | Navbar, Dock, Sidebar, Tabs, Bento Grid | **Compass**: the `⌘K` command palette |
-| 03 | **Current** (motion & text) | Tide Text, Flip Text, Marquee, Reveal, Number Ticker, Ripple Text and Bioluminescence (WebGL shaders) | **Wake Trail**: a fading trail behind the cursor |
-| 04 | **Deck** (landing-page blocks) | Hero, Features, Pricing, Testimonials, CTA, Footer | **Horizon Hero**: grid lines plus slow light rays |
-| 05 | **Signal** (feedback) | Toast, Progress, Skeleton, Empty State | **Beacon**: a pulsing live-status dot |
+| 03 | **Current** (motion & text) | Tide Text, Flip Text, Marquee, Reveal, Number Ticker, Ripple Text, Silk, Aurora, Sail and Bioluminescence (WebGL shaders) | **Quicksilver**: liquid metal for any component, and **Wake Trail**: a drop of mercury behind the cursor |
+| 04 | **Deck** (landing-page blocks) | Hero, Features, Pricing, Testimonials, CTA, Footer | **Horizon Hero**: a molten sun and a small boat |
+| 05 | **Signal** (feedback) | Toast, Progress, Skeleton, Empty State | **Beacon**: a status mark with a shape for every state |
 | 06 | **Logbook** (Rwaft-native) | Deploy Status, Build Log, Domain Card, Env Table | **Live Build Log**: a streaming terminal with auto-scroll |
 
 **States every interactive component must have:** default, hover, focus-visible, active/pressed, disabled, and loading where it applies.
@@ -452,7 +489,9 @@ Components are organised into six families. Each family has one **signature piec
 - **Disabled:** 40% opacity, no hover effect, `cursor: not-allowed`.
 - **Loading:** keep the button width fixed, swap the label for a 14px spinner, set `aria-busy="true"`.
 
-**Buttons:** height 36px (sm 32px, lg 44px). Primary is the off-white fill, Secondary is the raised surface with a hairline, Ghost has no fill until hover, Flare is the one hero CTA per page. Icon buttons are square at the same heights.
+**Buttons:** height 36px (sm 32px, lg 44px). Primary is ink, and its bottom edge turns orange on hover. Secondary is a white key with a hairline, Ghost has no fill until hover, and Flare is ink in an edge of liquid metal: the one hero CTA per page. Icon buttons are square at the same heights.
+
+**Status:** every status has a shape as well as a colour: live is a molten bead, success a disc with a tick, warning a triangle, danger a diamond, info a disc with an i, idle an empty ring. Never rely on colour alone.
 
 **Inputs:** height 36px, surface fill, hairline border. On focus the fill goes to raised and the Flare ring appears. Labels sit above the field in `label-sm` secondary; help and error text sits below in `body-sm`.
 
@@ -464,7 +503,7 @@ Components are organised into six families. Each family has one **signature piec
 npx shadcn@latest add @orza/sonar-button
 ```
 
-**Command palette (Compass):** opens with `⌘K` or `Ctrl K`, 640px wide, overlay elevation. Results are grouped by family with mono eyebrows, the arrow keys move the selection, and `↵` opens the component.
+**Command palette (Compass):** opens with `⌘K` or `Ctrl K`, 640px wide, overlay elevation. Results are grouped by family, the row you are on is solid ink with an orange icon, the arrow keys move the selection, and `↵` opens the component.
 
 **Accessibility baseline:** built on Radix primitives where they exist, full keyboard support, visible focus, contrast of at least 4.5:1 for text, at least 3:1 for UI outlines, and respect for reduced motion.
 
@@ -474,7 +513,7 @@ npx shadcn@latest add @orza/sonar-button
 
 - Use tokens for every colour, size, radius and duration. No hard-coded hex values in components.
 - Keep Flare for one main action or highlight per view.
-- Draw structure with 1px hairlines and the visible grid.
+- Draw structure with alignment, space and 1px hairlines.
 - Write the reduced-motion version of an effect at the same time as the effect.
 - Give every component a live preview, an install command and a Copy prompt.
 - Test every component in both the dark and light themes.
@@ -482,9 +521,11 @@ npx shadcn@latest add @orza/sonar-button
 **Don't**
 
 - Don't use pure black `#000` or pure white `#FFF` for large areas.
-- Don't add gradients to body text or fills behind text. Iridescence is for effects: shaders, the one `text-iris` accent word, the flare button's edge, glows and light rays.
-- Don't use more than one serif-italic word per headline.
+- Don't use CSS gradients, on text, behind it or on an edge. The shaders are the only place colours blend.
+- Don't fill a card, a band or a section with orange or with metal. The edge is the point.
+- Don't heat something that is not on, live, chosen or under the pointer.
+- Don't set text or controls straight on a shader, except ink on Sail.
 - Don't make buttons into pills, and don't give full-width sections rounded corners.
 - Don't loop an animation forever unless it shows something live, such as Beacon, a marquee or a build in progress.
-- Don't put white text on a Flare fill.
+- Don't put white text on orange.
 - Don't stack heavy drop shadows. If you need more depth, go up one elevation level.

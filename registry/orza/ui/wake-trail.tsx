@@ -1,71 +1,129 @@
 "use client"
 
-import { useRef, type ComponentProps } from "react"
+import { useRef, useState, type ComponentProps } from "react"
 
+import { useShader } from "@/lib/orza-gl"
 import { usePrefersReducedMotion } from "@/lib/orza-motion"
 import { cn } from "@/lib/orza-utils"
 
-/** Minimum pointer travel, in px, between two trail dots. */
-const SPACING = 8
+/** The most points the shader can hold. */
+const MAX = 16
 
 /**
- * Current's signature piece: a short wake of Flare dots that fade and
- * shrink behind the cursor inside this area. Dots come from a small pool
- * and animate with the Web Animations API on transform and opacity only,
- * so React never re-renders while you move. Mouse and pen only; with
- * reduced motion there is no trail at all.
+ * A drop of mercury with a tail. The points are joined into one tapering body,
+ * lit as a tube around its own centre line: bright above, dark below, and a
+ * strip of orange where it turns.
+ */
+const mercury = `
+uniform vec4 u_beads[${MAX}]; // x, y, radius in canvas pixels
+
+void main() {
+  vec2 p = gl_FragCoord.xy;
+  float nearest = 1e5;
+  vec2 n = vec2(0.0);
+  for (int i = 0; i < ${MAX - 1}; i++) {
+    vec4 a = u_beads[i];
+    vec4 b = u_beads[i + 1];
+    if (a.z <= 0.5 || b.z <= 0.5) continue;
+    vec2 along = b.xy - a.xy;
+    float h = clamp(dot(p - a.xy, along) / (dot(along, along) + 1e-3), 0.0, 1.0);
+    float radius = mix(a.z, b.z, h);
+    vec2 d = p - mix(a.xy, b.xy, h);
+    float outside = length(d) - radius;
+    if (outside < nearest) {
+      nearest = outside;
+      n = d / radius;
+    }
+  }
+  float alpha = smoothstep(0.75, -0.75, nearest);
+  if (alpha <= 0.0) discard;
+
+  float shine = smoothstep(-0.85, 0.85, n.y * 0.85 - n.x * 0.3);
+  vec3 col = mix(vec3(0.08, 0.08, 0.1), vec3(0.95, 0.95, 0.98), pow(shine, 1.4));
+  float strip = smoothstep(0.2, 0.42, shine) * (1.0 - smoothstep(0.52, 0.74, shine));
+  col = mix(col, u_sail * (0.7 + 0.6 * shine), strip);
+  col += smoothstep(0.34, 0.08, length(n - vec2(-0.3, 0.5))) * 0.6;
+  gl_FragColor = vec4(clamp(col, 0.0, 1.0) * alpha, alpha);
+}
+`
+
+/**
+ * Current's signature piece: a drop of mercury that runs after the cursor inside
+ * this area, stretches into a tail as it speeds up and pools where it stops. A
+ * WebGL shader draws it over the content; it never takes the pointer. Mouse and pen
+ * only, and with reduced motion there is no trail at all.
  */
 export function WakeTrail({
-  length = 18,
-  fade = 600,
+  length = 10,
+  size = 13,
   className,
   children,
   onPointerMove,
+  onPointerLeave,
   ...props
 }: ComponentProps<"div"> & {
-  /** Dots alive at once. */
+  /** How long the tail is, 2 to 16. */
   length?: number
-  /** Milliseconds a dot takes to fade. */
-  fade?: number
+  /** Radius of the drop, in pixels. The tail tapers from it. */
+  size?: number
 }) {
   const reduceMotion = usePrefersReducedMotion()
-  const layer = useRef<HTMLDivElement>(null)
-  const next = useRef(0)
-  const last = useRef<{ x: number; y: number } | null>(null)
+  const canvasRef = useRef<HTMLCanvasElement>(null)
+  const aim = useRef<{ x: number; y: number } | null>(null)
+  const beads = useRef<{ x: number; y: number }[]>([])
+  const grown = useRef(0)
+  const [wet, setWet] = useState(false)
+  const count = Math.min(MAX, Math.max(2, Math.round(length)))
+
+  useShader(canvasRef, mercury, {
+    maxPixelRatio: 2,
+    // Runs once a frame: each point chases the one in front of it.
+    uniforms: () => {
+      const packed = new Float32Array(MAX * 4)
+      const canvas = canvasRef.current
+      if (!canvas) return { "u_beads[0]": packed }
+      const ratio = canvas.width / Math.max(1, canvas.clientWidth)
+      grown.current += ((aim.current ? 1 : 0) - grown.current) * (aim.current ? 0.2 : 0.08)
+      let ahead = aim.current ?? beads.current[0]
+      if (ahead && grown.current > 0.01) {
+        for (let i = 0; i < count; i++) {
+          const bead = (beads.current[i] ??= { ...ahead })
+          const pull = i === 0 ? 0.55 : 0.42
+          bead.x += (ahead.x - bead.x) * pull
+          bead.y += (ahead.y - bead.y) * pull
+          packed.set([bead.x * ratio, canvas.height - bead.y * ratio, size * ratio * grown.current * (1 - (i / count) * 0.72), 0], i * 4)
+          ahead = bead
+        }
+      }
+      return { "u_beads[0]": packed }
+    },
+  })
 
   return (
     <div
       data-slot="wake-trail"
+      data-wet={wet && !reduceMotion ? "" : undefined}
       onPointerMove={(event) => {
         onPointerMove?.(event)
-        if (reduceMotion || event.pointerType === "touch" || !layer.current) return
-        const rect = layer.current.getBoundingClientRect()
-        const x = event.clientX - rect.left
-        const y = event.clientY - rect.top
-        if (last.current && Math.hypot(x - last.current.x, y - last.current.y) < SPACING) return
-        last.current = { x, y }
-        const dot = layer.current.children[next.current % layer.current.children.length] as HTMLElement | undefined
-        next.current++
-        dot?.animate(
-          [
-            { opacity: 0.7, transform: `translate(${x}px, ${y}px) scale(1)` },
-            { opacity: 0, transform: `translate(${x}px, ${y}px) scale(0.25)` },
-          ],
-          { duration: fade, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" }
-        )
+        if (reduceMotion || event.pointerType === "touch") return
+        const box = event.currentTarget.getBoundingClientRect()
+        const unscale = event.currentTarget.clientWidth / (box.width || 1)
+        const at = { x: (event.clientX - box.left) * unscale, y: (event.clientY - box.top) * unscale }
+        // Coming in: start from the cursor, not from where the last trail ended.
+        if (!aim.current && grown.current < 0.05) beads.current = []
+        aim.current = at
+        setWet(true)
       }}
-      onPointerLeave={() => {
-        last.current = null
+      onPointerLeave={(event) => {
+        onPointerLeave?.(event)
+        aim.current = null
+        setWet(false)
       }}
       className={cn("relative isolate overflow-hidden", className)}
       {...props}
     >
       {children}
-      <div ref={layer} aria-hidden className="pointer-events-none absolute inset-0 z-10">
-        {Array.from({ length }, (_, index) => (
-          <span key={index} className="absolute top-0 left-0 -mt-1.5 -ml-1.5 size-3 rounded-full bg-iris opacity-0 shadow-glow" />
-        ))}
-      </div>
+      <canvas ref={canvasRef} aria-hidden className="pointer-events-none absolute inset-0 z-10 size-full motion-reduce:hidden" />
     </div>
   )
 }

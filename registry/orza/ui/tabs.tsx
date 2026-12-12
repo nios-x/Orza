@@ -77,7 +77,7 @@ export function TabsTrigger({ className, children, value, ...props }: ComponentP
           aria-hidden
           layoutId="tabs-underline"
           transition={reduceMotion ? { duration: 0 } : spring.snappy}
-          className="absolute inset-x-0 -bottom-px h-px bg-primary"
+          className="absolute inset-x-0 bottom-0 h-[3px] bg-sail"
         />
       ) : null}
     </TabsPrimitive.Trigger>
