@@ -489,4 +489,46 @@ export const hull: ComponentDoc[] = [
     tags: ["form"],
     author,
   },
+  {
+    slug: "field",
+    name: "Field",
+    family: "hull",
+    description: "One form control with its label, help text and error, wired together so screen readers hear all three. Also exports Label.",
+    registry: "field",
+    files: ["field.tsx"],
+    exports: ["Field", "Label"],
+    usage: `<Field label="Project name" description="Lowercase letters, numbers and dashes." error={error}>
+  <Input placeholder="my-app" />
+</Field>
+
+<Field orientation="horizontal" label="Preview deployments">
+  <Switch />
+</Field>`,
+    demos: [
+      { slug: "default", title: "Text fields", description: "Label above, help below. An error marks the field invalid, is announced when it appears, and carries an icon so it reads without colour." },
+      { slug: "controls", title: "Checkboxes and switches", description: "Horizontal puts the control first and the label beside it, in label-md ink." },
+    ],
+    props: [
+      {
+        component: "Field",
+        description: "Also accepts every <div> attribute. Its only child is the control, which gets the id.",
+        props: [
+          { name: "label", type: "ReactNode", description: "Required. The visible label, tied to the control." },
+          { name: "description", type: "ReactNode", description: "Help text under the control, linked with aria-describedby." },
+          { name: "error", type: "ReactNode", description: "An error message. While set, the control is aria-invalid and described by it." },
+          { name: "required", type: "boolean", default: "false", description: "Passes required to the control and shows an asterisk." },
+          { name: "orientation", type: '"vertical" | "horizontal"', default: '"vertical"', description: "Label above, or control first with the label beside it." },
+        ],
+      },
+      { component: "Label", description: "A Radix Label in label-sm secondary, for controls outside a Field.", props: [{ name: "htmlFor", type: "string", description: "The id of the control it names." }] },
+    ],
+    rules: [
+      "Wrap each form control in a Field rather than placing labels by hand, so the label, help and error are always linked.",
+      "Errors say what happened and what to do: \"Write at least 10 characters.\"",
+      "For a Select, put the Field's child on the SelectTrigger by using Label with htmlFor instead: Field needs a single element child that renders the control.",
+    ],
+    tags: ["form"],
+    primitive: { name: "Radix Label", href: radixHref("label") },
+    author,
+  },
 ]

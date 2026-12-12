@@ -69,6 +69,10 @@ const lazyDemos: Record<string, Record<string, ComponentType>> = {
   "features": {
     "default": dynamic(() => import("./features/default"), { loading: () => null }),
   },
+  "field": {
+    "controls": dynamic(() => import("./field/controls"), { loading: () => null }),
+    "default": dynamic(() => import("./field/default"), { loading: () => null }),
+  },
   "flip-text": {
     "default": dynamic(() => import("./flip-text/default"), { loading: () => null }),
     "hover": dynamic(() => import("./flip-text/hover"), { loading: () => null }),

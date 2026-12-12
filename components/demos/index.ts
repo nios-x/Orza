@@ -32,6 +32,8 @@ import EmptyStateDefaultDemo from "./empty-state/default"
 import EmptyStateSearchDemo from "./empty-state/search"
 import EnvTableDefaultDemo from "./env-table/default"
 import FeaturesDefaultDemo from "./features/default"
+import FieldControlsDemo from "./field/controls"
+import FieldDefaultDemo from "./field/default"
 import FlipTextDefaultDemo from "./flip-text/default"
 import FlipTextHoverDemo from "./flip-text/hover"
 import FooterDefaultDemo from "./footer/default"
@@ -150,6 +152,10 @@ export const demos: Record<string, Record<string, ComponentType>> = {
   },
   "features": {
     "default": FeaturesDefaultDemo,
+  },
+  "field": {
+    "controls": FieldControlsDemo,
+    "default": FieldDefaultDemo,
   },
   "flip-text": {
     "default": FlipTextDefaultDemo,
