@@ -7,14 +7,22 @@ import {
   useContext,
   useEffect,
   useId,
+  useRef,
   useState,
   type ComponentProps,
   type ReactNode,
+  type RefObject,
 } from "react"
 
 import { cn } from "@/lib/orza-utils"
 
-type NavbarContext = { menuOpen: boolean; setMenuOpen: (open: boolean) => void; menuId: string }
+type NavbarContext = {
+  menuOpen: boolean
+  setMenuOpen: (open: boolean) => void
+  menuId: string
+  /** The menu toggle, which gets focus back when Escape closes the menu. */
+  toggleRef: RefObject<HTMLButtonElement | null>
+}
 const Context = createContext<NavbarContext | null>(null)
 
 function useNavbar() {
@@ -38,16 +46,29 @@ export function Navbar({
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const menuId = useId()
+  const toggleRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
+    // Nothing to watch when the parent says whether it has scrolled.
+    if (scrolledProp !== undefined) return
     const update = () => setScrolled(window.scrollY > 0)
     update()
     window.addEventListener("scroll", update, { passive: true })
     return () => window.removeEventListener("scroll", update)
-  }, [])
+  }, [scrolledProp])
+
+  // The menu is for small screens: close it when the window grows past md.
+  useEffect(() => {
+    if (!menuOpen) return
+    const wide = window.matchMedia("(min-width: 48rem)")
+    const close = () => wide.matches && setMenuOpen(false)
+    close()
+    wide.addEventListener("change", close)
+    return () => wide.removeEventListener("change", close)
+  }, [menuOpen])
 
   return (
-    <Context.Provider value={{ menuOpen, setMenuOpen, menuId }}>
+    <Context.Provider value={{ menuOpen, setMenuOpen, menuId, toggleRef }}>
       <header
         data-slot="navbar"
         data-scrolled={(scrolledProp ?? scrolled) ? "" : undefined}
@@ -133,9 +154,10 @@ export function NavbarActions({ className, ...props }: ComponentProps<"div">) {
 
 /** Menu button for small screens. Place it in NavbarActions. */
 export function NavbarMenuToggle({ className, label = "Menu" }: { className?: string; label?: string }) {
-  const { menuOpen, setMenuOpen, menuId } = useNavbar()
+  const { menuOpen, setMenuOpen, menuId, toggleRef } = useNavbar()
   return (
     <button
+      ref={toggleRef}
       type="button"
       data-slot="navbar-menu-toggle"
       aria-expanded={menuOpen}
@@ -154,16 +176,24 @@ export function NavbarMenuToggle({ className, label = "Menu" }: { className?: st
   )
 }
 
-/** The small-screen panel under the bar. Clicking a link inside closes it. */
+/**
+ * The small-screen panel under the bar. Clicking a link inside closes it.
+ * Escape closes it and puts focus back on the toggle, so it never rests on a
+ * link that has just been hidden.
+ */
 export function NavbarMenu({ className, children }: { className?: string; children: ReactNode }) {
-  const { menuOpen, setMenuOpen, menuId } = useNavbar()
+  const { menuOpen, setMenuOpen, menuId, toggleRef } = useNavbar()
 
   useEffect(() => {
     if (!menuOpen) return
-    const onKey = (event: KeyboardEvent) => event.key === "Escape" && setMenuOpen(false)
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return
+      setMenuOpen(false)
+      toggleRef.current?.focus()
+    }
     window.addEventListener("keydown", onKey)
     return () => window.removeEventListener("keydown", onKey)
-  }, [menuOpen, setMenuOpen])
+  }, [menuOpen, setMenuOpen, toggleRef])
 
   return (
     <nav
