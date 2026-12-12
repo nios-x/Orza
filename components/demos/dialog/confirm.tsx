@@ -27,9 +27,7 @@ export default function DialogConfirm() {
           <DialogClose asChild>
             <Button variant="ghost">Keep it</Button>
           </DialogClose>
-          <Button className="bg-danger text-on-primary not-disabled:hover:shadow-[inset_0_-3px_0_color-mix(in_oklab,black_30%,transparent)]">
-            Delete
-          </Button>
+          <Button variant="danger">Delete</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

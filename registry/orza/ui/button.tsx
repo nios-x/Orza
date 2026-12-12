@@ -32,6 +32,10 @@ export const buttonVariants = cva(
         // The page's one signal: ink inside an edge of liquid metal, which the
         // pointer heats.
         flare: "bg-primary text-on-primary shadow-[0_1px_2px_var(--shadow-ambient),0_8px_20px_-10px_var(--shadow-deep)]",
+        // An action that deletes or cannot be undone. A key in the danger colour,
+        // whose edge darkens under the pointer.
+        danger:
+          "bg-danger text-on-primary shadow-[inset_0_-2px_0_rgb(0_0_0/0.22),0_1px_2px_var(--shadow-ambient)] not-disabled:hover:shadow-[inset_0_-3px_0_rgb(0_0_0/0.32),0_1px_2px_var(--shadow-ambient)] not-disabled:active:shadow-none",
       },
       size: {
         sm: "h-8 rounded-md px-3 text-label-sm",

@@ -222,6 +222,13 @@ components:
   button-flare-hover:
     backgroundColor: "{colors.flare}"
     textColor: "{colors.on-flare}"
+  button-danger:
+    backgroundColor: "{colors.danger}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.label-md}"
+    rounded: "{rounded.md}"
+    padding: "0 16px"
+    height: 36px
   button-sm:
     typography: "{typography.label-sm}"
     padding: "0 12px"
@@ -501,7 +508,7 @@ Components are organised into six families. Each family has one **signature piec
 - **Disabled:** 40% opacity, no hover effect, `cursor: not-allowed`.
 - **Loading:** keep the button width fixed, swap the label for a 14px spinner, set `aria-busy="true"`.
 
-**Buttons:** height 36px (sm 32px, lg 44px). Primary is ink, and its bottom edge turns orange on hover. Secondary is a white key with a hairline, Ghost has no fill until hover, and Flare is ink in an edge of liquid metal: the one hero CTA per page. Icon buttons are square at the same heights.
+**Buttons:** height 36px (sm 32px, lg 44px). Primary is ink, and its bottom edge turns orange on hover. Secondary is a white key with a hairline, Ghost has no fill until hover, and Flare is ink in an edge of liquid metal: the one hero CTA per page. Danger is a key in the danger colour, for the one action that deletes or cannot be undone. Icon buttons are square at the same heights.
 
 **Status:** every status has a shape as well as a colour: live is a molten bead, success a disc with a tick, warning a triangle, danger a diamond, info a disc with an i, idle an empty ring. Never rely on colour alone.
 

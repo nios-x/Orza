@@ -18,7 +18,7 @@ export const hull: ComponentDoc[] = [
 <Button variant="flare" size="lg">Start building</Button>
 <Button loading>Deploying</Button>`,
     demos: [
-      { slug: "variants", title: "Variants", description: "Keys with a bottom edge that the press takes away. Primary is ink and its edge turns orange on hover, Secondary is a white key, Ghost has no fill until hover, and Flare is ink in an edge of liquid metal, the one hero action per page." },
+      { slug: "variants", title: "Variants", description: "Keys with a bottom edge that the press takes away. Primary is ink and its edge turns orange on hover, Secondary is a white key, Ghost has no fill until hover, Flare is ink in an edge of liquid metal, the one hero action per page, and Danger is for what cannot be undone." },
       { slug: "sizes", title: "Sizes", description: "32, 36 and 44px tall. Icon buttons are square at the same heights." },
       { slug: "icons", title: "With icons", description: "Icons are 16px Lucide at stroke 1.5. Icon-only buttons need an aria-label." },
       { slug: "loading", title: "Loading", description: "The label is swapped for a 14px spinner, the width stays fixed and aria-busy is set." },
@@ -30,7 +30,7 @@ export const hull: ComponentDoc[] = [
         component: "Button",
         description: "Also accepts every <button> attribute.",
         props: [
-          { name: "variant", type: '"primary" | "secondary" | "ghost" | "flare"', default: '"primary"', description: "Visual style. Use flare once per page, for the main action." },
+          { name: "variant", type: '"primary" | "secondary" | "ghost" | "flare" | "danger"', default: '"primary"', description: "Visual style. Use flare once per page, for the main action, and danger for one that deletes or cannot be undone." },
           { name: "size", type: '"sm" | "md" | "lg" | "icon-sm" | "icon" | "icon-lg"', default: '"md"', description: "Height 32, 36 or 44px. Icon sizes are square." },
           { name: "loading", type: "boolean", default: "false", description: "Shows a spinner, keeps the width, sets aria-busy and ignores clicks." },
           { name: "asChild", type: "boolean", default: "false", description: "Merges the button styles onto its only child, such as a link." },
