@@ -1,5 +1,6 @@
 import { Archivo } from "next/font/google"
 
+import { JsonLd } from "@/components/site/json-ld"
 import { Crew } from "@/components/site/home/crew"
 import { HomeFooter } from "@/components/site/home/home-footer"
 import { HomeHeader } from "@/components/site/home/home-header"
@@ -10,7 +11,10 @@ import { Workbench } from "@/components/site/home/workbench"
 import { componentDocs } from "@/lib/docs/components"
 import { getFamily } from "@/lib/docs/families"
 import { cn } from "@/lib/orza-utils"
+import { librarySchema, pageMetadata, siteDescription, siteTitle, websiteSchema } from "@/lib/seo"
 import { Toaster } from "@/registry/orza/ui/toast"
+
+export const metadata = pageMetadata({ title: siteTitle, description: siteDescription, path: "/", absoluteTitle: true })
 
 // Sail lettering: wide and heavy, for this page only. The docs stay in Geist.
 const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo" })
@@ -26,6 +30,7 @@ const entries: HomeEntry[] = componentDocs.map((doc) => ({
 export default function Home() {
   return (
     <div className={cn("home bg-background text-primary", archivo.variable)}>
+      <JsonLd data={[websiteSchema, librarySchema]} />
       <SailState entries={entries} initial="sail">
         <main>
           <SailHero

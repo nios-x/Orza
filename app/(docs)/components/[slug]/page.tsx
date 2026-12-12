@@ -15,6 +15,8 @@ import { componentDocs, getComponentDoc } from "@/lib/docs/components"
 import { familyEyebrow } from "@/lib/docs/families"
 import { buildPrompt, importLine, installCommand, itemDirs } from "@/lib/docs/prompt"
 import { site, sourceHref } from "@/lib/docs/site"
+import { breadcrumbSchema, componentDescription, componentSchema, componentTitle, pageMetadata } from "@/lib/seo"
+import { JsonLd } from "@/components/site/json-ld"
 import { Badge } from "@/registry/orza/ui/badge"
 import { Kbd } from "@/registry/orza/ui/kbd"
 
@@ -26,7 +28,7 @@ export async function generateMetadata({ params }: PageProps<"/components/[slug]
   const { slug } = await params
   const doc = getComponentDoc(slug)
   if (!doc) return {}
-  return { title: doc.name, description: doc.description }
+  return pageMetadata({ title: componentTitle(doc), description: componentDescription(doc), path: `/components/${doc.slug}` })
 }
 
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
@@ -55,6 +57,15 @@ export default async function ComponentPage({ params }: PageProps<"/components/[
 
   return (
     <article className="flex max-w-3xl flex-col gap-14">
+      <JsonLd
+        data={[
+          breadcrumbSchema([
+            doc.kind === "block" ? ["Blocks", "/blocks"] : ["Components", "/components"],
+            [doc.name, `/components/${doc.slug}`],
+          ]),
+          componentSchema(doc, `${itemDirs(doc).source}/${doc.files[0]}`),
+        ]}
+      />
       <header className="flex flex-col gap-4">
         <div className="flex items-center gap-3">
           <p className="text-label-md text-sail-text">{familyEyebrow(doc.family)}</p>

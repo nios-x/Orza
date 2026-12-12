@@ -1,18 +1,20 @@
-import type { Metadata } from "next"
-
 import { PreviewTile } from "@/components/docs/preview-tile"
+import { JsonLd } from "@/components/site/json-ld"
 import { componentDocs, docsByFamily } from "@/lib/docs/components"
+import { breadcrumbSchema, itemListSchema, pageMetadata } from "@/lib/seo"
 
-export const metadata: Metadata = {
-  title: "Components",
-  description: "Every orza component with a live preview, a Copy prompt button and a one-line install.",
-}
+export const metadata = pageMetadata({
+  title: "Animated React components for Tailwind CSS",
+  description: `${componentDocs.length} free React components for Tailwind CSS and shadcn/ui, from buttons and dialogs to WebGL shaders, each with a live preview and a one-line install.`,
+  path: "/components",
+})
 
 export default function ComponentsPage() {
   return (
     <div className="flex flex-col gap-14">
+      <JsonLd data={[breadcrumbSchema([["Components", "/components"]]), itemListSchema("orza components", componentDocs)]} />
       <header className="flex max-w-2xl flex-col gap-4">
-        <h1 className="text-headline-lg text-primary">The library</h1>
+        <h1 className="text-headline-lg text-primary">React components</h1>
         <p className="text-body-lg text-secondary">
           {componentDocs.length} components so far, in six families. Each one installs with a single command, and Copy
           prompt hands it to your coding agent.

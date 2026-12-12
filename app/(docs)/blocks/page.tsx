@@ -1,14 +1,17 @@
-import type { Metadata } from "next"
 import Link from "next/link"
 
 import { InstallCommand } from "@/components/docs/install-command"
 import { PreviewTile } from "@/components/docs/preview-tile"
+import { JsonLd } from "@/components/site/json-ld"
 import { familyDocs } from "@/lib/docs/components"
+import { breadcrumbSchema, itemListSchema, pageMetadata } from "@/lib/seo"
 
-export const metadata: Metadata = {
-  title: "Blocks",
-  description: "Landing-page sections built from orza components: hero, features, pricing, testimonials, call to action and footer.",
-}
+export const metadata = pageMetadata({
+  title: "Landing page blocks for React and Tailwind CSS",
+  description:
+    "Free landing page sections for React and Tailwind CSS: hero, features, pricing, testimonials, call to action and footer. Install each one with the shadcn CLI.",
+  path: "/blocks",
+})
 
 const textLink = "text-primary underline underline-offset-4 hover:text-flare"
 
@@ -18,8 +21,9 @@ export default function BlocksPage() {
 
   return (
     <div className="flex flex-col gap-14">
+      <JsonLd data={[breadcrumbSchema([["Blocks", "/blocks"]]), itemListSchema("orza blocks", docs)]} />
       <header className="flex max-w-2xl flex-col gap-4">
-        <h1 className="text-headline-lg text-primary">Blocks</h1>
+        <h1 className="text-headline-lg text-primary">Landing page blocks</h1>
         <p className="text-body-lg text-secondary">
           {docs.length} landing-page sections, built only from orza{" "}
           <Link href="/components" className={textLink}>

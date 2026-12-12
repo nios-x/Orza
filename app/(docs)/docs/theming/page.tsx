@@ -1,15 +1,18 @@
-import type { Metadata } from "next"
 import type { ReactNode } from "react"
 
 import { CodeBlock } from "@/components/docs/code-block"
 import { InstallCommand } from "@/components/docs/install-command"
+import { JsonLd } from "@/components/site/json-ld"
 import { readTokens } from "@/lib/docs/tokens"
 import { cn } from "@/lib/orza-utils"
+import { breadcrumbSchema, pageMetadata } from "@/lib/seo"
 
-export const metadata: Metadata = {
-  title: "Theming",
-  description: "orza's colour roles, type scale, radius, elevation and motion tokens, in both themes, and how to change them.",
-}
+export const metadata = pageMetadata({
+  title: "Theming: design tokens for light and dark mode",
+  description:
+    "orza's Tailwind CSS v4 design tokens in light and dark mode: colour roles, type scale, radius, elevation and motion, and how to change the accent colour.",
+  path: "/docs/theming",
+})
 
 function Section({ id, title, lead, children }: { id: string; title: string; lead: ReactNode; children?: ReactNode }) {
   return (
@@ -144,6 +147,7 @@ export default function ThemingPage() {
 
   return (
     <article className="flex max-w-3xl flex-col gap-14">
+      <JsonLd data={breadcrumbSchema([["Docs", "/docs"], ["Theming", "/docs/theming"]])} />
       <header className="flex flex-col gap-4">
         <h1 className="text-headline-lg text-primary">Theming</h1>
         <p className="max-w-[65ch] text-body-lg text-secondary">
