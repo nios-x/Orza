@@ -52,11 +52,13 @@
   --color-danger: var(--danger);
 
   /* Fonts. Geist and Geist Mono from the `geist` package. --font-display is
-     its own token so a project can give headings another face in one place. */
-  --font-sans: var(--font-geist-sans), "Geist", Inter, system-ui, sans-serif;
-  --font-display: var(--font-geist-sans), "Geist", Inter, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), "Geist Mono", ui-monospace, monospace;
-  --font-serif: var(--font-instrument-serif), "Instrument Serif", Georgia, serif;
+     its own token so a project can give headings another face in one place.
+     Each var() has a fallback: a var() that is not defined, and has none,
+     voids the whole font-family, and text drops to the browser's serif. */
+  --font-sans: var(--font-geist-sans, "Geist"), Inter, system-ui, sans-serif;
+  --font-display: var(--font-geist-sans, "Geist"), Inter, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono, "Geist Mono"), ui-monospace, monospace;
+  --font-serif: var(--font-instrument-serif, "Instrument Serif"), Georgia, serif;
 
   /* Type scale: text-display-xl, text-label-md, text-eyebrow, ... */
   --text-display-xl: 76px;

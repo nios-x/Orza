@@ -46,8 +46,9 @@ export function TideText({
 
   return (
     <span ref={ref} data-slot="tide-text" className={cn("inline-grid text-left text-sail-text", className)} {...props}>
-      {/* Screen readers get one stable word instead of a changing one. */}
-      <span className="sr-only">{words[0]}</span>
+      {/* Screen readers get one stable word instead of a changing one: the word it
+          settles on, or the first when it keeps turning. */}
+      <span className="sr-only">{loop ? words[0] : words[words.length - 1]}</span>
       {words.map((word) => (
         <span key={word} aria-hidden className="invisible col-start-1 row-start-1 whitespace-nowrap">
           {word}

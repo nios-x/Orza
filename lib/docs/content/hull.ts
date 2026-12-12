@@ -280,7 +280,7 @@ export const hull: ComponentDoc[] = [
 </Select>`,
     demos: [
       { slug: "default", title: "Default", interact: { action: "click", selector: "[data-slot=select-trigger]" } },
-      { slug: "groups", title: "Groups", description: "Group labels use the mono eyebrow." },
+      { slug: "groups", title: "Groups", description: "Group labels sit above their options in label-sm tertiary, with a hairline between groups." },
       { slug: "states", title: "States", description: "Small, disabled and invalid triggers." },
     ],
     props: [

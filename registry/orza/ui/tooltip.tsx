@@ -22,7 +22,7 @@ export function TooltipTrigger(props: ComponentProps<typeof TooltipPrimitive.Tri
 }
 
 /**
- * Off-white label on the dark stage (inverted in light). Opens on hover and
+ * An ink label on paper, and off-white in the dark theme. Opens on hover and
  * on keyboard focus; Escape closes it.
  */
 export function TooltipContent({

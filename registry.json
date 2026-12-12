@@ -35,10 +35,10 @@
           "color-success": "var(--success)",
           "color-warning": "var(--warning)",
           "color-danger": "var(--danger)",
-          "font-sans": "var(--font-geist-sans), \"Geist\", Inter, system-ui, sans-serif",
-          "font-display": "var(--font-geist-sans), \"Geist\", Inter, system-ui, sans-serif",
-          "font-mono": "var(--font-geist-mono), \"Geist Mono\", ui-monospace, monospace",
-          "font-serif": "var(--font-instrument-serif), \"Instrument Serif\", Georgia, serif",
+          "font-sans": "var(--font-geist-sans, \"Geist\"), Inter, system-ui, sans-serif",
+          "font-display": "var(--font-geist-sans, \"Geist\"), Inter, system-ui, sans-serif",
+          "font-mono": "var(--font-geist-mono, \"Geist Mono\"), ui-monospace, monospace",
+          "font-serif": "var(--font-instrument-serif, \"Instrument Serif\"), Georgia, serif",
           "text-display-xl": "76px",
           "text-display-xl--line-height": "76px",
           "text-display-xl--letter-spacing": "-3.04px",
@@ -216,7 +216,7 @@
             "opacity": "0.6",
             "transform": "scale(1)"
           },
-          "80%,\n  100%": {
+          "80%,\r\n  100%": {
             "opacity": "0",
             "transform": "scale(2.75)"
           }
