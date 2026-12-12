@@ -1,5 +1,6 @@
 import Link from "next/link"
 
+import { VisitorCount } from "@/components/site/visitor-count"
 import { site } from "@/lib/docs/site"
 import { Sail } from "@/registry/orza/ui/sail"
 
@@ -27,7 +28,10 @@ export function HomeFooter() {
             </Link>
           ))}
         </nav>
-        <p className="text-secondary sm:ml-auto">Italian: to turn a boat toward the wind. MIT licensed, built by {site.author}.</p>
+        <div className="flex flex-wrap items-center gap-x-8 gap-y-1 text-secondary sm:ml-auto">
+          <VisitorCount />
+          <p>Italian: to turn a boat toward the wind. MIT licensed, built by {site.author}.</p>
+        </div>
       </div>
       <div aria-hidden className="relative isolate aspect-[18/7] w-full overflow-hidden">
         <Sail text="orza" className="font-sail font-extrabold tracking-[-0.045em] font-stretch-expanded" />

@@ -186,6 +186,7 @@ Components live in one `ui` folder because the shadcn CLI rewrites imports betwe
 git clone https://github.com/nios-x/orza.git
 cd orza
 pnpm install
+cp .env.example .env.local     # optional: REDIS_URL for the homepage visitor count
 pnpm dev                       # docs site on http://localhost:3000
 pnpm registry:build            # syncs tokens, indexes demos, writes public/r/*.json
 pnpm typecheck && pnpm lint
@@ -193,6 +194,10 @@ pnpm build && pnpm test:e2e    # Playwright: screenshots, axe, keyboard
 pnpm test:smoke                # installs every item into fresh Next.js and Vite apps
 pnpm test:screenshots:update   # regenerates Linux baselines in Docker
 ```
+
+### Visitor count
+
+The homepage footer shows how many browsers have opened the site. Each one is counted once, by a year-long cookie, in an Upstash Redis database (`lib/visitors.ts`, `app/api/visitors`). Set `REDIS_URL` (or `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`) in the deployment's environment. Without it, nothing is shown. Local runs read the count but never add to it.
 
 ### Adding a component
 
