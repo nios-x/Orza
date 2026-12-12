@@ -18,6 +18,11 @@ export function DocsSidebar() {
             All components
           </NavLink>
         </SidebarItem>
+        <SidebarItem asChild>
+          <NavLink href="/blocks" exact>
+            Blocks
+          </NavLink>
+        </SidebarItem>
       </SidebarGroup>
       {docsByFamily().map(({ family, docs }) => (
         <SidebarGroup key={family.slug} label={familyEyebrow(family.slug)}>

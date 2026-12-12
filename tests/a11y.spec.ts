@@ -15,7 +15,7 @@ for (const { doc, demo } of allDemos) {
   }
 }
 
-const pages = ["/", "/docs", "/components", ...componentDocs.map((doc) => `/components/${doc.slug}`)]
+const pages = ["/", "/docs", "/components", "/blocks", ...componentDocs.map((doc) => `/components/${doc.slug}`)]
 
 for (const path of pages) {
   for (const theme of themes) {

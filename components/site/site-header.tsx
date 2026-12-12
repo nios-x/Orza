@@ -22,9 +22,8 @@ import {
 const links = [
   { href: "/docs", label: "Docs" },
   { href: "/components", label: "Components" },
+  { href: "/blocks", label: "Blocks" },
 ]
-
-const blocksHref = "/components#family-deck"
 
 /** Only what the palette needs, so the client bundle skips the docs content. */
 export function compassFamilies(): CompassFamily[] {
@@ -53,9 +52,6 @@ export function SiteHeader() {
               <NavLink href={link.href}>{link.label}</NavLink>
             </NavbarLink>
           ))}
-          <NavbarLink asChild>
-            <Link href={blocksHref}>Blocks</Link>
-          </NavbarLink>
         </NavbarLinks>
         <NavbarActions>
           <SiteCompass families={compassFamilies()} />
@@ -73,9 +69,6 @@ export function SiteHeader() {
             <NavLink href={link.href}>{link.label}</NavLink>
           </NavbarLink>
         ))}
-        <NavbarLink asChild>
-          <Link href={blocksHref}>Blocks</Link>
-        </NavbarLink>
         <NavbarLink href={site.github}>
           GitHub
           <ArrowUpRightIcon aria-hidden strokeWidth={1.5} />
