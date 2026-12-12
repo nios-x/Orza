@@ -457,4 +457,36 @@ export const hull: ComponentDoc[] = [
     tags: ["layout"],
     author,
   },
+  {
+    slug: "textarea",
+    name: "Textarea",
+    family: "hull",
+    description: "A multi-line field that matches Input. It grows with what is written, up to 320px, with no script.",
+    registry: "textarea",
+    files: ["textarea.tsx"],
+    exports: ["Textarea"],
+    usage: `<label htmlFor="notes" className="text-label-sm text-secondary">Release notes</label>
+<Textarea id="notes" placeholder="What changed in this deploy?" />`,
+    demos: [
+      { slug: "default", title: "With label", description: "Label above, help text below and tied to the field with aria-describedby." },
+      { slug: "states", title: "States", description: "Disabled, and invalid with its error message." },
+    ],
+    props: [
+      {
+        component: "Textarea",
+        description: "Accepts every <textarea> attribute.",
+        props: [
+          { name: "autoResize", type: "boolean", default: "true", description: "Grows from 80px to 320px with CSS field-sizing. Off, the user can drag its height." },
+          { name: "aria-invalid", type: "boolean", description: "Draws the danger hairline. Pair it with an error message." },
+        ],
+      },
+    ],
+    keyboard: [{ keys: "Tab", action: "Moves focus to the field. Tab inside it moves on rather than typing a tab." }],
+    rules: [
+      "Give it a visible label; a placeholder is not a label.",
+      "Help and error text sit below in body-sm, linked with aria-describedby.",
+    ],
+    tags: ["form"],
+    author,
+  },
 ]

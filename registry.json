@@ -592,6 +592,26 @@
       ]
     },
     {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "A multi-line field that matches Input and grows with its text up to 320px.",
+      "author": "nios-x <https://github.com/nios-x>",
+      "registryDependencies": [
+        "@orza/theme",
+        "@orza/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/orza/ui/textarea.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "hull"
+      ]
+    },
+    {
       "name": "navbar",
       "type": "registry:ui",
       "title": "Navbar",

@@ -163,6 +163,10 @@ const lazyDemos: Record<string, Record<string, ComponentType>> = {
   "testimonials": {
     "default": dynamic(() => import("./testimonials/default"), { loading: () => null }),
   },
+  "textarea": {
+    "default": dynamic(() => import("./textarea/default"), { loading: () => null }),
+    "states": dynamic(() => import("./textarea/states"), { loading: () => null }),
+  },
   "tide-text": {
     "default": dynamic(() => import("./tide-text/default"), { loading: () => null }),
     "loop": dynamic(() => import("./tide-text/loop"), { loading: () => null }),

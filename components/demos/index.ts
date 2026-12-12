@@ -74,6 +74,8 @@ import SwitchStatesDemo from "./switch/states"
 import TabsDefaultDemo from "./tabs/default"
 import TabsIconsDemo from "./tabs/icons"
 import TestimonialsDefaultDemo from "./testimonials/default"
+import TextareaDefaultDemo from "./textarea/default"
+import TextareaStatesDemo from "./textarea/states"
 import TideTextDefaultDemo from "./tide-text/default"
 import TideTextLoopDemo from "./tide-text/loop"
 import ToastDefaultDemo from "./toast/default"
@@ -242,6 +244,10 @@ export const demos: Record<string, Record<string, ComponentType>> = {
   },
   "testimonials": {
     "default": TestimonialsDefaultDemo,
+  },
+  "textarea": {
+    "default": TextareaDefaultDemo,
+    "states": TextareaStatesDemo,
   },
   "tide-text": {
     "default": TideTextDefaultDemo,
