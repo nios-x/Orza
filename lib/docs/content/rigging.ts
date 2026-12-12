@@ -368,4 +368,49 @@ export const rigging: ComponentDoc[] = [
     signature: true,
     author,
   },
+  {
+    slug: "accordion",
+    name: "Accordion",
+    family: "rigging",
+    description: "Sections that open and close under their headings, divided by hairlines. The open chevron turns orange, and panels fade in rather than grow.",
+    registry: "accordion",
+    files: ["accordion.tsx"],
+    exports: ["Accordion", "AccordionItem", "AccordionTrigger", "AccordionContent"],
+    usage: `<Accordion type="single" collapsible>
+  <AccordionItem value="own">
+    <AccordionTrigger>Do I need to install a package?</AccordionTrigger>
+    <AccordionContent>No. The CLI copies the source into your project.</AccordionContent>
+  </AccordionItem>
+</Accordion>`,
+    demos: [
+      { slug: "default", title: "One at a time", description: "type=\"single\" with collapsible, so the open one can close too." },
+      { slug: "multiple", title: "Several open", description: "type=\"multiple\", with icons in the triggers and a disabled section." },
+    ],
+    props: [
+      {
+        component: "Accordion",
+        props: [
+          { name: "type", type: '"single" | "multiple"', description: "Required. One open at a time, or any number." },
+          { name: "value / defaultValue", type: "string | string[]", description: "The open item, or items for multiple." },
+          { name: "onValueChange", type: "(value) => void", description: "Called when an item opens or closes." },
+          { name: "collapsible", type: "boolean", default: "false", description: "With single, lets the open item close." },
+        ],
+      },
+      { component: "AccordionItem", props: [{ name: "value", type: "string", description: "Required. Names the item." }, { name: "disabled", type: "boolean", description: "Keeps it closed and skips it." }] },
+    ],
+    keyboard: [
+      { keys: "Tab", action: "Moves between triggers and into an open panel." },
+      { keys: "Enter / Space", action: "Opens or closes the focused section." },
+      { keys: "↑ ↓", action: "Moves between triggers." },
+      { keys: "Home / End", action: "Jumps to the first or last trigger." },
+    ],
+    rules: [
+      "Never animate the panel's height. It fades in, which costs no layout.",
+      "Triggers are headings (h3). Keep them short and plain.",
+      "Do not hide what everyone needs to read: an accordion is for detail people choose to open.",
+    ],
+    tags: ["layout", "disclosure"],
+    primitive: { name: "Radix Accordion", href: radixHref("accordion") },
+    author,
+  },
 ]
