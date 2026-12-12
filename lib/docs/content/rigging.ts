@@ -530,4 +530,56 @@ export const rigging: ComponentDoc[] = [
     primitive: { name: "Radix Dropdown Menu", href: radixHref("dropdown-menu") },
     author,
   },
+  {
+    slug: "dialog",
+    name: "Dialog",
+    family: "rigging",
+    description: "A task that needs the page's full attention, such as a confirmation or a short form. Overlay paper in a cool edge of liquid metal, over a blurred scrim.",
+    registry: "dialog",
+    files: ["dialog.tsx"],
+    exports: ["Dialog", "DialogTrigger", "DialogContent", "DialogHeader", "DialogTitle", "DialogDescription", "DialogFooter", "DialogClose", "DialogOverlay"],
+    usage: `<Dialog>
+  <DialogTrigger asChild>
+    <Button variant="secondary">Rename project</Button>
+  </DialogTrigger>
+  <DialogContent>
+    <DialogHeader>
+      <DialogTitle>Rename project</DialogTitle>
+      <DialogDescription>The new name changes the default URL.</DialogDescription>
+    </DialogHeader>
+    <DialogFooter>
+      <DialogClose asChild><Button variant="ghost">Cancel</Button></DialogClose>
+      <Button>Rename</Button>
+    </DialogFooter>
+  </DialogContent>
+</Dialog>`,
+    demos: [
+      { slug: "default", title: "A short form", description: "Focus moves to the first field. Escape, the × or a click on the scrim closes it.", interact: { action: "click", selector: "button" } },
+      { slug: "confirm", title: "Confirm", description: "No ×: the footer says the two ways out. The destructive action names what it does." },
+    ],
+    props: [
+      { component: "Dialog", props: [{ name: "open / defaultOpen", type: "boolean", description: "Controlled or uncontrolled." }, { name: "onOpenChange", type: "(open: boolean) => void", description: "Called when it opens or closes." }] },
+      {
+        component: "DialogContent",
+        props: [
+          { name: "showClose", type: "boolean", default: "true", description: "The × in the top-right corner." },
+          { name: "closeLabel", type: "string", default: '"Close"', description: "The ×'s accessible name." },
+          { name: "onEscapeKeyDown / onPointerDownOutside", type: "(event) => void", description: "Call event.preventDefault() to keep it open, such as while saving." },
+        ],
+      },
+      { component: "DialogTitle", description: "Required for screen readers. Hide it with sr-only if the design has no visible title.", props: [] },
+    ],
+    keyboard: [
+      { keys: "Tab / Shift Tab", action: "Moves between controls inside; focus cannot leave the dialog." },
+      { keys: "Escape", action: "Closes it and returns focus to the trigger." },
+    ],
+    rules: [
+      "Always give it a DialogTitle, and a DialogDescription when there is more to say.",
+      "One task per dialog. Name the main action with a verb that says what happens: Rename, Delete, Invite.",
+      "Use it sparingly: Popover for a few quick controls, Sheet for a longer panel beside the page.",
+    ],
+    tags: ["overlay", "form"],
+    primitive: { name: "Radix Dialog", href: radixHref("dialog") },
+    author,
+  },
 ]

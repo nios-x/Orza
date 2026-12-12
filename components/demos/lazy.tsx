@@ -64,6 +64,10 @@ const lazyDemos: Record<string, Record<string, ComponentType>> = {
     "badge": dynamic(() => import("./deploy-status/badge"), { loading: () => null }),
     "default": dynamic(() => import("./deploy-status/default"), { loading: () => null }),
   },
+  "dialog": {
+    "confirm": dynamic(() => import("./dialog/confirm"), { loading: () => null }),
+    "default": dynamic(() => import("./dialog/default"), { loading: () => null }),
+  },
   "dock": {
     "default": dynamic(() => import("./dock/default"), { loading: () => null }),
   },

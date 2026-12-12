@@ -31,6 +31,8 @@ import CtaDefaultDemo from "./cta/default"
 import DeckSectionDefaultDemo from "./deck-section/default"
 import DeployStatusBadgeDemo from "./deploy-status/badge"
 import DeployStatusDefaultDemo from "./deploy-status/default"
+import DialogConfirmDemo from "./dialog/confirm"
+import DialogDefaultDemo from "./dialog/default"
 import DockDefaultDemo from "./dock/default"
 import DomainCardDefaultDemo from "./domain-card/default"
 import DomainCardErrorDemo from "./domain-card/error"
@@ -162,6 +164,10 @@ export const demos: Record<string, Record<string, ComponentType>> = {
   "deploy-status": {
     "badge": DeployStatusBadgeDemo,
     "default": DeployStatusDefaultDemo,
+  },
+  "dialog": {
+    "confirm": DialogConfirmDemo,
+    "default": DialogDefaultDemo,
   },
   "dock": {
     "default": DockDefaultDemo,

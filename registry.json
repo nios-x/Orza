@@ -948,6 +948,31 @@
       ]
     },
     {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "A task that needs the page's full attention: overlay paper in a cool metal edge over a blurred scrim. Built on Radix Dialog.",
+      "author": "nios-x <https://github.com/nios-x>",
+      "dependencies": [
+        "radix-ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@orza/theme",
+        "@orza/utils",
+        "@orza/quicksilver"
+      ],
+      "files": [
+        {
+          "path": "registry/orza/ui/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "rigging"
+      ]
+    },
+    {
       "name": "tide-text",
       "type": "registry:ui",
       "title": "Tide Text",
