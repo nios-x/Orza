@@ -1,9 +1,9 @@
-"use client";
+"use client"
 
-import { Check, Copy } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { Check, Copy } from "lucide-react"
+import { useEffect, useRef, useState } from "react"
 
-import { cn } from "@/lib/orza-utils";
+import { cn } from "@/lib/orza-utils"
 
 /** Copies `value`; the icon turns into a check for 1.5s (DESIGN.md, Code block). */
 export function CopyButton({
@@ -11,24 +11,24 @@ export function CopyButton({
   label = "Copy",
   className,
 }: {
-  value: string;
-  label?: string;
-  className?: string;
+  value: string
+  label?: string
+  className?: string
 }) {
-  const [copied, setCopied] = useState(false);
-  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const [copied, setCopied] = useState(false)
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
 
-  useEffect(() => () => clearTimeout(timer.current), []);
+  useEffect(() => () => clearTimeout(timer.current), [])
 
   async function copy() {
     try {
-      await navigator.clipboard.writeText(value);
+      await navigator.clipboard.writeText(value)
     } catch {
-      return;
+      return
     }
-    setCopied(true);
-    clearTimeout(timer.current);
-    timer.current = setTimeout(() => setCopied(false), 1500);
+    setCopied(true)
+    clearTimeout(timer.current)
+    timer.current = setTimeout(() => setCopied(false), 1500)
   }
 
   return (
@@ -51,5 +51,5 @@ export function CopyButton({
         {copied ? "Copied to clipboard" : ""}
       </span>
     </button>
-  );
+  )
 }
