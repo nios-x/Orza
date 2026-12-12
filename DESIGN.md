@@ -10,6 +10,7 @@ colors:
   border: "#E7E7EA"
   border-strong: "#D4D4D8"
   primary: "#09090B"
+  primary-hover: "#27272A"
   on-primary: "#FAFAFA"
   secondary: "#52525B"
   tertiary: "#6B6B74"
@@ -29,6 +30,7 @@ colors:
   on-sail: "#0E0A08"
   sail-text: "#D03C00"
   sail-muted: "#FF54171F"
+  sail-inverse: "#FF5417"
   info: "#0063D1"
   success: "#007339"
   warning: "#A35200"
@@ -41,12 +43,21 @@ colors:
     border: "#1F1F23"
     border-strong: "#2E2E33"
     primary: "#EDEDED"
+    primary-hover: "#FFFFFF"
     on-primary: "#050505"
     secondary: "#A1A1AA"
     tertiary: "#8A8A93"
     flare: "#EDEDED"
+    flare-hover: "#FFFFFF"
     flare-muted: "#EDEDED14"
+    on-flare: "#050505"
     sail-text: "#FF7A45"
+    sail-muted: "#FF541733"
+    sail-inverse: "#C53800"
+    info: "#3B9EFF"
+    success: "#2BD67B"
+    warning: "#FFB224"
+    danger: "#FF4D5E"
 typography:
   display-xl:
     fontFamily: "Geist, Inter, system-ui, sans-serif"
@@ -179,10 +190,10 @@ components:
     padding: "0 16px"
     height: 36px
   button-primary-hover:
-    backgroundColor: "#FFFFFF"
+    backgroundColor: "{colors.primary}"
     textColor: "{colors.on-primary}"
   button-secondary:
-    backgroundColor: "{colors.surface-raised}"
+    backgroundColor: "{colors.surface-overlay}"
     textColor: "{colors.primary}"
     typography: "{typography.label-md}"
     rounded: "{rounded.md}"
@@ -199,7 +210,7 @@ components:
     padding: "0 12px"
     height: 36px
   button-ghost-hover:
-    backgroundColor: "{colors.surface-raised}"
+    backgroundColor: "{colors.sail-muted}"
     textColor: "{colors.primary}"
   button-flare:
     backgroundColor: "{colors.flare}"
@@ -209,7 +220,7 @@ components:
     padding: "0 16px"
     height: 36px
   button-flare-hover:
-    backgroundColor: "{colors.flare-hover}"
+    backgroundColor: "{colors.flare}"
     textColor: "{colors.on-flare}"
   button-sm:
     typography: "{typography.label-sm}"
@@ -404,19 +415,20 @@ The homepage has its own cloth. It re-sets orza's tokens on `.home` (app/globals
 
 Depth comes from hairlines and light, not big shadows. Borders are drawn as 1px shadows so they never shift layout.
 
-| Level | Used for | `box-shadow` |
-| --- | --- | --- |
-| 0 — Flat | Page sections, table rows | none |
-| 1 — Hairline | Cards, inputs, tiles | `0 0 0 1px #1F1F23` |
-| 2 — Raised | Hovered cards, dropdowns | `0 0 0 1px #2E2E33, 0 8px 24px -8px rgb(0 0 0 / 0.6)` |
-| 3 — Overlay | Dialogs, command palette, toasts | `0 0 0 1px #2E2E33, 0 24px 64px -16px rgb(0 0 0 / 0.7)` |
-| Halo | What is live or under the pointer | `0 0 0 4px` of sail-muted: a flat ring, no blur |
+| Level | Used for | Utility | `box-shadow` |
+| --- | --- | --- | --- |
+| 0 — Flat | Page sections, table rows | none | none |
+| 1 — Hairline | Cards, inputs, tiles | `shadow-hairline` | `0 0 0 1px var(--border)` |
+| 2 — Raised | Hovered cards, dropdowns | `shadow-raised` | `inset 0 1px 0 var(--highlight), 0 0 0 1px var(--border-strong), 0 8px 24px -8px var(--shadow-ambient)` |
+| 3 — Overlay | Dialogs, command palette, toasts | `shadow-overlay` | `inset 0 1px 0 var(--highlight), 0 0 0 1px var(--border-strong), 0 24px 64px -16px var(--shadow-deep)` |
+| Halo | What is live or under the pointer | `shadow-glow` | `0 0 0 4px var(--sail-muted)`: a flat ring, no blur |
 
-- Raised and overlay surfaces also get a top highlight: `inset 0 1px 0 rgb(255 255 255 / 0.06)`. This makes them look lit from above.
+The same tokens read right in both themes. `--shadow-ambient` and `--shadow-deep` are ink at 8% and 14% on paper, and black at 60% and 70% on the dark stage.
+
+- Raised and overlay surfaces get a top highlight, `--highlight`: white at 90% on paper, 6% in the dark theme. It makes them look lit from above.
 - **Spotlight:** a card's edge turns to liquid metal under the pointer. Use it on gallery tiles and pricing cards, never on forms.
 - **Keys:** buttons and Kbd have a thicker bottom edge, drawn inside, that a press takes away.
-- Backdrop blur only on the navbar and the command palette scrim (`background` at 60%, blur 8px).
-- In the light theme, swap hairlines to `#E4E4E7` and lower shadow opacity by half.
+- Backdrop blur only on the navbar and the scrims behind Compass, Dialog and Sheet (`background` at 60%, blur 8px).
 
 ## Shapes
 
