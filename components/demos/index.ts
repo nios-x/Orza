@@ -58,6 +58,8 @@ import SailDefaultDemo from "./sail/default"
 import SelectDefaultDemo from "./select/default"
 import SelectGroupsDemo from "./select/groups"
 import SelectStatesDemo from "./select/states"
+import SeparatorDefaultDemo from "./separator/default"
+import SeparatorLabelDemo from "./separator/label"
 import SidebarDefaultDemo from "./sidebar/default"
 import SilkDefaultDemo from "./silk/default"
 import SkeletonDefaultDemo from "./skeleton/default"
@@ -204,6 +206,10 @@ export const demos: Record<string, Record<string, ComponentType>> = {
     "default": SelectDefaultDemo,
     "groups": SelectGroupsDemo,
     "states": SelectStatesDemo,
+  },
+  "separator": {
+    "default": SeparatorDefaultDemo,
+    "label": SeparatorLabelDemo,
   },
   "sidebar": {
     "default": SidebarDefaultDemo,

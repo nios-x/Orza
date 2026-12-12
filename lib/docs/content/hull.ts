@@ -424,4 +424,37 @@ export const hull: ComponentDoc[] = [
     tags: ["button", "webgl", "shader"],
     author,
   },
+  {
+    slug: "separator",
+    name: "Separator",
+    family: "hull",
+    description: "A 1px hairline between groups of content, across or down, with an optional label in the middle.",
+    registry: "separator",
+    files: ["separator.tsx"],
+    exports: ["Separator"],
+    usage: `<Separator />
+<Separator orientation="vertical" />
+<Separator>or</Separator>`,
+    demos: [
+      { slug: "default", title: "Across and down", description: "A vertical separator stretches to the height of its row." },
+      { slug: "label", title: "With a label", description: "Children sit in the middle of the rule in label-sm tertiary." },
+    ],
+    props: [
+      {
+        component: "Separator",
+        description: "Also accepts every <div> attribute.",
+        props: [
+          { name: "orientation", type: '"horizontal" | "vertical"', default: '"horizontal"', description: "Across or down. Vertical stretches to its flex row." },
+          { name: "decorative", type: "boolean", default: "true", description: "Skipped by screen readers. Set false to announce it as a separator." },
+          { name: "children", type: "ReactNode", description: "A short label in the middle of a horizontal rule, such as \"or\"." },
+        ],
+      },
+    ],
+    rules: [
+      "Use space and alignment first; reach for a separator only where groups would otherwise run together.",
+      "Keep a label to one or two words.",
+    ],
+    tags: ["layout"],
+    author,
+  },
 ]
