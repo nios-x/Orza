@@ -54,6 +54,8 @@ import QuicksilverDefaultDemo from "./quicksilver/default"
 import QuicksilverHeatDemo from "./quicksilver/heat"
 import QuicksilverButtonDefaultDemo from "./quicksilver-button/default"
 import QuicksilverButtonSizesDemo from "./quicksilver-button/sizes"
+import RadioGroupCardsDemo from "./radio-group/cards"
+import RadioGroupDefaultDemo from "./radio-group/default"
 import RevealDefaultDemo from "./reveal/default"
 import RippleTextDefaultDemo from "./ripple-text/default"
 import SailDefaultDemo from "./sail/default"
@@ -200,6 +202,10 @@ export const demos: Record<string, Record<string, ComponentType>> = {
   "quicksilver-button": {
     "default": QuicksilverButtonDefaultDemo,
     "sizes": QuicksilverButtonSizesDemo,
+  },
+  "radio-group": {
+    "cards": RadioGroupCardsDemo,
+    "default": RadioGroupDefaultDemo,
   },
   "reveal": {
     "default": RevealDefaultDemo,

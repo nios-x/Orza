@@ -117,6 +117,10 @@ const lazyDemos: Record<string, Record<string, ComponentType>> = {
     "default": dynamic(() => import("./quicksilver-button/default"), { loading: () => null }),
     "sizes": dynamic(() => import("./quicksilver-button/sizes"), { loading: () => null }),
   },
+  "radio-group": {
+    "cards": dynamic(() => import("./radio-group/cards"), { loading: () => null }),
+    "default": dynamic(() => import("./radio-group/default"), { loading: () => null }),
+  },
   "reveal": {
     "default": dynamic(() => import("./reveal/default"), { loading: () => null }),
   },

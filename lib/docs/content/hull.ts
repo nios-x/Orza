@@ -525,10 +525,61 @@ export const hull: ComponentDoc[] = [
     rules: [
       "Wrap each form control in a Field rather than placing labels by hand, so the label, help and error are always linked.",
       "Errors say what happened and what to do: \"Write at least 10 characters.\"",
-      "For a Select, put the Field's child on the SelectTrigger by using Label with htmlFor instead: Field needs a single element child that renders the control.",
+      "Field gives its id to its only child, so a Select, whose trigger is a grandchild, does not fit in one. Label it with Label and htmlFor on the SelectTrigger.",
     ],
     tags: ["form"],
     primitive: { name: "Radix Label", href: radixHref("label") },
+    author,
+  },
+  {
+    slug: "radio-group",
+    name: "Radio Group",
+    family: "hull",
+    description: "One choice from a short list. Dots for plain options, or cards with a line of description for plans and regions.",
+    registry: "radio-group",
+    files: ["radio-group.tsx"],
+    exports: ["RadioGroup", "RadioGroupItem", "RadioGroupCard"],
+    usage: `<RadioGroup defaultValue="push" aria-label="Build">
+  <div className="flex items-center gap-3">
+    <RadioGroupItem id="push" value="push" />
+    <label htmlFor="push" className="text-label-md">On every push</label>
+  </div>
+</RadioGroup>`,
+    demos: [
+      { slug: "default", title: "With labels", description: "The chosen dot is orange with an ink centre, like a checked Checkbox." },
+      { slug: "cards", title: "Cards", description: "The chosen card is outlined in ink. A disabled option dims to 40%." },
+    ],
+    props: [
+      {
+        component: "RadioGroup",
+        props: [
+          { name: "value / defaultValue", type: "string", description: "Controlled or uncontrolled choice." },
+          { name: "onValueChange", type: "(value: string) => void", description: "Called when the choice changes." },
+          { name: "orientation", type: '"vertical" | "horizontal"', description: "Which arrow keys move the choice. Lay it out with className." },
+          { name: "disabled", type: "boolean", default: "false", description: "Disables every option." },
+        ],
+      },
+      { component: "RadioGroupItem", props: [{ name: "value", type: "string", description: "Required. The value it chooses." }, { name: "disabled", type: "boolean", description: "Skips this option." }] },
+      {
+        component: "RadioGroupCard",
+        description: "A RadioGroupItem laid out as a card. Takes the same props.",
+        props: [
+          { name: "title", type: "ReactNode", description: "Required. Names the option." },
+          { name: "description", type: "ReactNode", description: "One line under the title, read as its description." },
+        ],
+      },
+    ],
+    keyboard: [
+      { keys: "Tab", action: "Moves focus into the group, to the chosen option, and out again." },
+      { keys: "↑ ↓ ← →", action: "Moves to the next or previous option and chooses it." },
+      { keys: "Space", action: "Chooses the focused option." },
+    ],
+    rules: [
+      "Use it for two to five options that are all worth seeing; use Select for more.",
+      "Name the group with aria-label or aria-labelledby, and give every dot a <label htmlFor>.",
+    ],
+    tags: ["form"],
+    primitive: { name: "Radix Radio Group", href: radixHref("radio-group") },
     author,
   },
 ]
