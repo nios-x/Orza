@@ -49,7 +49,13 @@ export function installTarget(file: RegistryFile) {
   return `components/ui/${path.basename(file.path)}`
 }
 
-/** A registry file's source, with imports as an installed project sees them. */
+/**
+ * A registry file's source, with imports as an installed project sees them.
+ * Registry files live under registry/ or lib/; naming the folder keeps the
+ * bundler from tracing the whole project into the server output.
+ */
 export function readRegistryFile(file: RegistryFile) {
-  return toInstalledImports(fs.readFileSync(path.join(process.cwd(), file.path), "utf8")).trimEnd()
+  const [folder, ...rest] = file.path.split("/")
+  const full = folder === "lib" ? path.join(process.cwd(), "lib", ...rest) : path.join(process.cwd(), "registry", ...rest)
+  return toInstalledImports(fs.readFileSync(full, "utf8")).trimEnd()
 }

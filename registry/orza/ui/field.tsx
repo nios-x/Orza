@@ -57,12 +57,14 @@ export function Field({
   const errorId = error ? `${id}-error` : undefined
   const horizontal = orientation === "horizontal"
 
+  // Slot's types know only HTML attributes, but the control takes required too.
+  const requiredProp = (required ? { required: true } : {}) as Record<string, boolean>
   const control = (
     <Slot.Root
       id={controlId}
       aria-describedby={[descriptionId, errorId].filter(Boolean).join(" ") || undefined}
       aria-invalid={error ? true : undefined}
-      required={required || undefined}
+      {...requiredProp}
     >
       {children}
     </Slot.Root>
