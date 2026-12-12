@@ -12,6 +12,9 @@ export const metadata: Metadata = {
   },
   description:
     "Monochrome, motion-first React components for Rwaft. Install them with the shadcn CLI, then own the code.",
+  // The image itself is app/opengraph-image.tsx, which every page inherits.
+  openGraph: { siteName: "orza", type: "website", locale: "en" },
+  twitter: { card: "summary_large_image" },
 }
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
