@@ -582,4 +582,54 @@ export const rigging: ComponentDoc[] = [
     primitive: { name: "Radix Dialog", href: radixHref("dialog") },
     author,
   },
+  {
+    slug: "sheet",
+    name: "Sheet",
+    family: "rigging",
+    description: "A panel that slides over the page from one edge, for work that needs room but not a new page: settings, filters, a detail view.",
+    registry: "sheet",
+    files: ["sheet.tsx"],
+    exports: ["Sheet", "SheetTrigger", "SheetContent", "SheetHeader", "SheetTitle", "SheetDescription", "SheetBody", "SheetFooter", "SheetClose"],
+    usage: `<Sheet>
+  <SheetTrigger asChild>
+    <Button variant="secondary">Project settings</Button>
+  </SheetTrigger>
+  <SheetContent side="right">
+    <SheetHeader>
+      <SheetTitle>Project settings</SheetTitle>
+    </SheetHeader>
+    <SheetBody>…</SheetBody>
+    <SheetFooter>
+      <Button>Save</Button>
+    </SheetFooter>
+  </SheetContent>
+</Sheet>`,
+    demos: [
+      { slug: "default", title: "Settings panel", description: "Header, a body that scrolls, and a footer above a hairline.", interact: { action: "click", selector: "button" } },
+      { slug: "sides", title: "Sides", description: "From any edge. Left and right are up to 448px wide; top and bottom up to 85% of the screen tall." },
+    ],
+    props: [
+      { component: "Sheet", props: [{ name: "open / defaultOpen", type: "boolean", description: "Controlled or uncontrolled." }, { name: "onOpenChange", type: "(open: boolean) => void", description: "Called when it opens or closes." }] },
+      {
+        component: "SheetContent",
+        props: [
+          { name: "side", type: '"right" | "left" | "top" | "bottom"', default: '"right"', description: "The edge it slides in from." },
+          { name: "showClose", type: "boolean", default: "true", description: "The × in the top-right corner." },
+          { name: "closeLabel", type: "string", default: '"Close"', description: "The ×'s accessible name." },
+        ],
+      },
+    ],
+    keyboard: [
+      { keys: "Tab / Shift Tab", action: "Moves between controls inside; focus cannot leave the sheet." },
+      { keys: "Escape", action: "Closes it and returns focus to the trigger." },
+    ],
+    rules: [
+      "Square edges: a sheet is part of the page's frame, not a card.",
+      "Always give it a SheetTitle.",
+      "It slides with transform only (240ms in, 160ms out) and fades with reduced motion.",
+    ],
+    tags: ["overlay", "layout"],
+    primitive: { name: "Radix Dialog", href: radixHref("dialog") },
+    author,
+  },
 ]

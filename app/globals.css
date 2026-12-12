@@ -161,6 +161,11 @@
   /* A toast leaving after a swipe, from where the finger let go. */
   --animate-swipe-out: orza-swipe-out 160ms cubic-bezier(0.4, 0, 1, 1) forwards;
 
+  /* Sheet: in from its edge and back out, transform only. The component sets
+     --sheet-x or --sheet-y to the side it comes from. */
+  --animate-sheet-in: orza-sheet-in 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-sheet-out: orza-sheet-out 160ms cubic-bezier(0.4, 0, 1, 1) forwards;
+
   /* Layout */
   --container-page: 1200px;
 }
@@ -341,6 +346,18 @@
   to {
     opacity: 0;
     transform: translateX(calc(100% + 24px));
+  }
+}
+
+@keyframes orza-sheet-in {
+  from {
+    transform: translate(var(--sheet-x, 0), var(--sheet-y, 0));
+  }
+}
+
+@keyframes orza-sheet-out {
+  to {
+    transform: translate(var(--sheet-x, 0), var(--sheet-y, 0));
   }
 }
 

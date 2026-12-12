@@ -77,6 +77,8 @@ import SelectGroupsDemo from "./select/groups"
 import SelectStatesDemo from "./select/states"
 import SeparatorDefaultDemo from "./separator/default"
 import SeparatorLabelDemo from "./separator/label"
+import SheetDefaultDemo from "./sheet/default"
+import SheetSidesDemo from "./sheet/sides"
 import SidebarDefaultDemo from "./sidebar/default"
 import SilkDefaultDemo from "./silk/default"
 import SkeletonDefaultDemo from "./skeleton/default"
@@ -266,6 +268,10 @@ export const demos: Record<string, Record<string, ComponentType>> = {
   "separator": {
     "default": SeparatorDefaultDemo,
     "label": SeparatorLabelDemo,
+  },
+  "sheet": {
+    "default": SheetDefaultDemo,
+    "sides": SheetSidesDemo,
   },
   "sidebar": {
     "default": SidebarDefaultDemo,

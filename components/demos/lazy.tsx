@@ -166,6 +166,10 @@ const lazyDemos: Record<string, Record<string, ComponentType>> = {
     "default": dynamic(() => import("./separator/default"), { loading: () => null }),
     "label": dynamic(() => import("./separator/label"), { loading: () => null }),
   },
+  "sheet": {
+    "default": dynamic(() => import("./sheet/default"), { loading: () => null }),
+    "sides": dynamic(() => import("./sheet/sides"), { loading: () => null }),
+  },
   "sidebar": {
     "default": dynamic(() => import("./sidebar/default"), { loading: () => null }),
   },
