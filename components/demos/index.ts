@@ -2,6 +2,8 @@
 import type { ComponentType } from "react"
 
 import AuroraDefaultDemo from "./aurora/default"
+import AvatarDefaultDemo from "./avatar/default"
+import AvatarGroupDemo from "./avatar/group"
 import BadgeStatusDemo from "./badge/status"
 import BadgeVariantsDemo from "./badge/variants"
 import BeaconDefaultDemo from "./beacon/default"
@@ -94,6 +96,10 @@ import WakeTrailDefaultDemo from "./wake-trail/default"
 export const demos: Record<string, Record<string, ComponentType>> = {
   "aurora": {
     "default": AuroraDefaultDemo,
+  },
+  "avatar": {
+    "default": AvatarDefaultDemo,
+    "group": AvatarGroupDemo,
   },
   "badge": {
     "status": BadgeStatusDemo,

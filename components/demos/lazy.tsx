@@ -7,6 +7,10 @@ const lazyDemos: Record<string, Record<string, ComponentType>> = {
   "aurora": {
     "default": dynamic(() => import("./aurora/default"), { loading: () => null }),
   },
+  "avatar": {
+    "default": dynamic(() => import("./avatar/default"), { loading: () => null }),
+    "group": dynamic(() => import("./avatar/group"), { loading: () => null }),
+  },
   "badge": {
     "status": dynamic(() => import("./badge/status"), { loading: () => null }),
     "variants": dynamic(() => import("./badge/variants"), { loading: () => null }),

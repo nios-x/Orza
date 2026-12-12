@@ -596,7 +596,7 @@ export const hull: ComponentDoc[] = [
   <SegmentedItem value="30d">30 days</SegmentedItem>
 </Segmented>`,
     demos: [
-      { slug: "default", title: "Default", description: "The key slides on the snappy spring. Pressing the chosen segment again keeps it chosen.", interact: { action: "focus", selector: "[data-slot=segmented-item]" } },
+      { slug: "default", title: "Default", description: "The key slides on the snappy spring. Pressing the chosen segment again keeps it chosen." },
       { slug: "icons", title: "With icons", description: "The chosen segment's icon turns orange. Icon-only segments at size sm need an aria-label." },
     ],
     props: [
@@ -625,6 +625,43 @@ export const hull: ComponentDoc[] = [
     ],
     tags: ["form", "navigation"],
     primitive: { name: "Radix Toggle Group", href: radixHref("toggle-group") },
+    author,
+  },
+  {
+    slug: "avatar",
+    name: "Avatar",
+    family: "hull",
+    description: "A person or a team: their picture, or their initials while it loads. AvatarGroup overlaps several and counts the rest.",
+    registry: "avatar",
+    files: ["avatar.tsx"],
+    exports: ["Avatar", "AvatarImage", "AvatarFallback", "AvatarGroup"],
+    usage: `<Avatar>
+  <AvatarImage src="/soumya.png" alt="Soumya" />
+  <AvatarFallback>SJ</AvatarFallback>
+</Avatar>`,
+    demos: [
+      { slug: "default", title: "Picture and initials", description: "24, 32 and 40px. Initials show while the picture loads, or if there is none." },
+      { slug: "group", title: "Group", description: "max={4} shows four and counts the rest. Each avatar is cut out of the page with a 2px ring." },
+    ],
+    props: [
+      { component: "Avatar", props: [{ name: "size", type: '"sm" | "md" | "lg"', default: '"md"', description: "24, 32 or 40px." }] },
+      { component: "AvatarImage", description: "An <img>. Shown once it has loaded.", props: [{ name: "alt", type: "string", description: "Required. Who it is." }] },
+      { component: "AvatarFallback", props: [{ name: "delayMs", type: "number", description: "Wait before showing, so a fast image never flashes initials." }] },
+      {
+        component: "AvatarGroup",
+        props: [
+          { name: "max", type: "number", description: "How many to show before the rest become a count." },
+          { name: "size", type: '"sm" | "md" | "lg"', default: '"md"', description: "The size of the count chip." },
+        ],
+      },
+    ],
+    rules: [
+      "Avatars are the one round thing besides badges and dots: rounded-full.",
+      "Give every image an alt, and name a group with aria-label.",
+      "Two initials at most.",
+    ],
+    tags: ["media", "people"],
+    primitive: { name: "Radix Avatar", href: radixHref("avatar") },
     author,
   },
 ]

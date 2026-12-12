@@ -684,6 +684,29 @@
       ]
     },
     {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "A picture or initials in a round chip, and a group that overlaps them with a +N count. Built on Radix Avatar.",
+      "author": "nios-x <https://github.com/nios-x>",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "@orza/theme",
+        "@orza/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/orza/ui/avatar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "hull"
+      ]
+    },
+    {
       "name": "navbar",
       "type": "registry:ui",
       "title": "Navbar",
