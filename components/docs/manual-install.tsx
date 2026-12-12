@@ -98,7 +98,7 @@ export async function ManualInstall({ doc }: { doc: ComponentDoc }) {
         into your global CSS: <code className={inlineCode}>@theme inline</code>, <code className={inlineCode}>:root</code>,{" "}
         <code className={inlineCode}>.dark</code> and the <code className={inlineCode}>orza-*</code> keyframes, everything above the
         first &quot;Site-only&quot; comment.{" "}
-        <Link href="/docs#theming" className={textLink}>
+        <Link href="/docs/theming" className={textLink}>
           Theming
         </Link>{" "}
         explains what each one does.

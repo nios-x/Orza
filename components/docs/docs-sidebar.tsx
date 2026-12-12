@@ -14,6 +14,11 @@ export function DocsSidebar() {
           </NavLink>
         </SidebarItem>
         <SidebarItem asChild>
+          <NavLink href="/docs/theming" exact>
+            Theming
+          </NavLink>
+        </SidebarItem>
+        <SidebarItem asChild>
           <NavLink href="/components" exact>
             All components
           </NavLink>

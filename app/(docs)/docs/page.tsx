@@ -70,11 +70,11 @@ export default function DocsPage() {
         <p className={prose}>
           Some token names, such as <code className={inlineCode}>primary</code> and{" "}
           <code className={inlineCode}>secondary</code>, match shadcn&apos;s default theme but mean different things.
-          The{" "}
-          <a href={`${site.github}#token-names`} className={textLink}>
-            token names table
-          </a>{" "}
-          explains what changes in a project that already ran <code className={inlineCode}>shadcn init</code>.
+          <Link href="/docs/theming" className={textLink}>
+            Theming
+          </Link>{" "}
+          lists every token in both themes and explains what changes in a project that already ran{" "}
+          <code className={inlineCode}>shadcn init</code>.
         </p>
       </Section>
 

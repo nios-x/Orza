@@ -39,7 +39,7 @@ export function GET() {
     "## Docs",
     "",
     `- [Installation](${site.url}/docs#installation): set up the @orza registry.`,
-    `- [Theming](${site.url}/docs#theming): orza's tokens and the dark theme.`,
+    `- [Theming](${site.url}/docs/theming): every token in both themes, and how to change the accent.`,
     `- [For agents](${site.url}/docs#agents): Copy prompt, llms.txt and the MCP server.`,
     `- [Registry index](${site.url}/r/registry.json): every item as shadcn registry JSON.`,
     `- [Source](${site.github}): MIT licensed.`,
