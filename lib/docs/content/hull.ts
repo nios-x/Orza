@@ -332,6 +332,7 @@ export const hull: ComponentDoc[] = [
           { name: "label", type: "ReactNode", description: "Visible label above the track. Without one, pass aria-label." },
           { name: "format", type: "(value: number) => string", default: "String", description: "The text people see and screen readers hear. A function, so the file that passes it needs \"use client\"." },
           { name: "value / defaultValue", type: "number[]", default: "[0]", description: "One number per thumb." },
+          { name: "thumbLabels", type: "string[]", default: '["minimum", "maximum"]', description: "For a range: what each thumb is, added to its accessible name, so a screen reader hears \"Price, minimum\" and \"Price, maximum\"." },
           { name: "min / max / step", type: "number", default: "0 / 100 / 1", description: "The range and the size of one step." },
         ],
       },

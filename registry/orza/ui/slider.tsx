@@ -19,16 +19,25 @@ export function Slider({
   onValueChange,
   className,
   "aria-label": ariaLabel,
+  thumbLabels,
   ...props
 }: Omit<ComponentProps<typeof SliderPrimitive.Root>, "asChild" | "children"> & {
   /** Visible label above the track. Without one, pass aria-label. */
   label?: ReactNode
   /** Turns the number into the text people see and screen readers hear, such as 0.5 into "50%". */
   format?: (value: number) => string
+  /**
+   * What each thumb of a range is, added to its label so a screen reader can
+   * tell them apart. Defaults to "minimum" and "maximum" for two thumbs.
+   */
+  thumbLabels?: string[]
 }) {
   const id = useId()
   const [uncontrolled, setUncontrolled] = useState(defaultValue)
   const value = valueProp ?? uncontrolled
+  const range = value.length > 1
+  const thumbLabel = (index: number) =>
+    thumbLabels?.[index] ?? (value.length === 2 ? ["minimum", "maximum"][index] : `value ${index + 1}`)
 
   const track = (
     <SliderPrimitive.Root
@@ -54,8 +63,10 @@ export function Slider({
         <SliderPrimitive.Thumb
           key={index}
           data-slot="slider-thumb"
-          aria-label={label ? undefined : ariaLabel}
-          aria-labelledby={label ? id : undefined}
+          // One thumb takes the slider's name. Each thumb of a range adds what it is,
+          // such as "Price, minimum", so the two are not announced alike.
+          aria-label={label ? undefined : range && ariaLabel ? `${ariaLabel}, ${thumbLabel(index)}` : ariaLabel}
+          aria-labelledby={label ? (range ? `${id} ${id}-thumb-${index}` : id) : undefined}
           aria-valuetext={format(current)}
           className={cn(
             "block size-4.5 rounded-full bg-surface-overlay shadow-[inset_0_0_0_2px_var(--primary),0_1px_3px_var(--shadow-deep)]",
@@ -82,6 +93,14 @@ export function Slider({
           {value.map(format).join(" – ")}
         </span>
       </div>
+      {/* Read only through each range thumb's aria-labelledby. */}
+      {range
+        ? value.map((_, index) => (
+            <span key={index} id={`${id}-thumb-${index}`} hidden>
+              {thumbLabel(index)}
+            </span>
+          ))
+        : null}
       {track}
     </div>
   )
