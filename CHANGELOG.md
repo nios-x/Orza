@@ -6,6 +6,13 @@ All notable changes to orza. Versions follow [semantic versioning](https://semve
 
 ### New components
 
+- **Dialog** and **Sheet**: a centred task in a cool edge of metal, and a panel that slides in from any edge. Both trap focus, sit over a blurred scrim and fade with reduced motion.
+- **Popover** and **Dropdown Menu**: overlay panels. A menu's current row is solid ink with an orange icon; checks, radio choices, shortcuts, submenus and a danger item.
+- **Field** (and **Label**): ties a label, help text and an error to one control, with aria-describedby, aria-invalid and required set for you.
+- **Textarea**, which grows with its text through CSS field-sizing; **Radio Group**, as dots or cards; **Segmented**, an ink key that slides to the chosen option.
+- **Accordion**, whose panels fade in and never animate height; **Alert**, with a status shape and edge; **Avatar** and **AvatarGroup**; **Separator**; **Table**, with tabular numeric columns and row selection.
+- **Button** has a `danger` variant.
+
 - **Silk** and **Aurora**: full-bleed WebGL backdrops, from recipes made in the 21st.dev Shader Builder. Colours, scale, intensity, speed and grain are props, and changes to speed ease in, so a backdrop can follow state.
 - **Sail**: a WebGL backdrop of spinnaker cloth with your text printed on it. The print bends with the folds, a new one wipes on with a gust, the pointer pushes the cloth, and `wind` is in knots. Its ink stays readable on every fold, so text can sit straight on it.
 - **Slider**: one value or a range, with a label row and a `format` function for units.
@@ -37,8 +44,21 @@ All notable changes to orza. Versions follow [semantic versioning](https://semve
 
 - The `iris` tokens and the `text-iris` and `bg-iris` utilities. Use `bg-sail` with `text-on-sail`, or `text-sail-text`. Custom shaders get `u_sail` in place of `u_iris1` to `u_iris4`.
 
+### Docs
+
+- Component pages have CLI and Manual install tabs. Manual lists the npm packages, the tokens, the helpers, what the component builds on and its source, all read from registry.json.
+- New pages: **Theming** (every token in both themes), **Blocks**, and a branded 404. The site has a sitemap, robots rules and an Open Graph image, and the docs have a skip link.
+- README and the docs now require React 19, which the components need for `ref` as a prop. The repo has its MIT LICENSE.
+
 ### Fixes
 
+- Font tokens fall back to the family names. Before, a project without `--font-geist-sans` (any Vite app) lost the whole font-family and showed the browser's serif.
+- A range Slider names each thumb ("Price, minimum" and "Price, maximum"), with `thumbLabels` to override.
+- Navbar's mobile menu returns focus to its toggle on Escape, and closes past md.
+- Quicksilver Button with `href` is a real link: button props no longer spread onto it, and a disabled link cannot navigate.
+- Tide Text tells screen readers the word it settles on, not the first.
+- DESIGN.md's primary hover no longer has a white fill under white text, and lists the tokens that ship.
+- The `hello` placeholder is gone from the public registry.
 - Shader components drew nothing under React Strict Mode, so every one of them fell back to CSS in `next dev`. A context is now released a tick after unmount and reclaimed if React mounts the canvas again.
 - Shaders start again after the browser takes their WebGL context away and gives it back.
 - Shaders lower their resolution when frames run long, so a slow GPU gets a softer picture and not a stutter.

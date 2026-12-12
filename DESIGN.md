@@ -495,11 +495,11 @@ Components are organised into six families. Each family has one **signature piec
 
 | # | Family | Contents | Signature piece |
 | --- | --- | --- | --- |
-| 01 | **Hull** (primitives) | Button, Input, Select, Checkbox, Switch, Slider, Badge, Kbd, Tooltip, Quicksilver Button (liquid-chrome shader) | **Sonar Button**: a ring ripples out from the click point |
-| 02 | **Rigging** (layout & navigation) | Navbar, Dock, Sidebar, Tabs, Bento Grid | **Compass**: the `⌘K` command palette |
+| 01 | **Hull** (primitives) | Button, Input, Textarea, Field, Select, Checkbox, Radio Group, Switch, Segmented, Slider, Badge, Kbd, Tooltip, Avatar, Separator, Table, Quicksilver Button (liquid-chrome shader) | **Sonar Button**: a ring ripples out from the click point |
+| 02 | **Rigging** (layout & navigation) | Navbar, Dock, Sidebar, Tabs, Accordion, Popover, Dropdown Menu, Dialog, Sheet, Bento Grid | **Compass**: the `⌘K` command palette |
 | 03 | **Current** (motion & text) | Tide Text, Flip Text, Marquee, Reveal, Number Ticker, Ripple Text, Silk, Aurora, Sail and Bioluminescence (WebGL shaders) | **Quicksilver**: liquid metal for any component, and **Wake Trail**: a drop of mercury behind the cursor |
 | 04 | **Deck** (landing-page blocks) | Hero, Features, Pricing, Testimonials, CTA, Footer | **Horizon Hero**: a molten sun and a small boat |
-| 05 | **Signal** (feedback) | Toast, Progress, Skeleton, Empty State | **Beacon**: a status mark with a shape for every state |
+| 05 | **Signal** (feedback) | Toast, Alert, Progress, Skeleton, Empty State | **Beacon**: a status mark with a shape for every state |
 | 06 | **Logbook** (Rwaft-native) | Deploy Status, Build Log, Domain Card, Env Table | **Live Build Log**: a streaming terminal with auto-scroll |
 
 **States every interactive component must have:** default, hover, focus-visible, active/pressed, disabled, and loading where it applies.
@@ -512,7 +512,15 @@ Components are organised into six families. Each family has one **signature piec
 
 **Status:** every status has a shape as well as a colour: live is a molten bead, success a disc with a tick, warning a triangle, danger a diamond, info a disc with an i, idle an empty ring. Never rely on colour alone.
 
-**Inputs:** height 36px, surface fill, hairline border. On focus the fill goes to raised and the Flare ring appears. Labels sit above the field in `label-sm` secondary; help and error text sits below in `body-sm`.
+**Inputs:** height 36px, surface fill, hairline border. On focus the fill goes to raised and the Flare ring appears. Labels sit above the field in `label-sm` secondary; help and error text sits below in `body-sm`. Wrap each control in a **Field**, which ties the label, help and error to it; an error carries an icon as well as the danger colour. Checked checkboxes and radios are orange with an ink mark.
+
+**Choices:** a **Segmented** control is an ink key that slides to the chosen segment, with its icon in orange, the same "where you are" mark as Sidebar, Select and Compass.
+
+**Overlays:** Popover and Dropdown Menu are overlay paper with the overlay shadow; the row you are on in a menu is solid ink with an orange icon, and a danger item turns red. Dialog and Compass take the page's full attention, so they sit over a blurred scrim in a cool edge of metal (heat 0.1 to 0.15). A Sheet slides in from an edge with square corners, because it is part of the page's frame. All of them enter in 240ms and leave in 160ms, with transform and opacity only, and fade with reduced motion.
+
+**Disclosure:** Accordion panels fade in; they never animate their height. The open chevron turns orange.
+
+**Data:** Table rows are divided by hairlines, with no zebra stripes; numeric columns are right-aligned in tabular mono, and a selected row takes `flare-muted`. Alert is overlay paper with the Beacon mark and a 3px edge in its status colour.
 
 **Preview tile:** a 280px stage on `background` with the live component centred. Underneath: name in `title-md`, author in `body-sm` tertiary, and two actions, **Copy prompt** and **Install**. On hover, the tile goes to level 2 elevation and its demo starts playing.
 

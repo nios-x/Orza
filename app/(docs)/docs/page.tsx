@@ -40,7 +40,7 @@ export default function DocsPage() {
 
       <Section id="installation" title="Installation">
         <p className={prose}>
-          You need React 18 or 19, Tailwind CSS v4 and a project set up with shadcn. Next.js and Vite are tested on
+          You need React 19, Tailwind CSS v4 and a project set up with shadcn. Next.js and Vite are tested on
           every change. If your project has no <code className={inlineCode}>components.json</code> yet, run:
         </p>
         <InstallCommand command="npx shadcn@latest init" />

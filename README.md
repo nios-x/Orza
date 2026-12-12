@@ -34,7 +34,7 @@ Copy them. Paste them. Own them.
 
 ## Quick start
 
-**Requirements:** React 18 or 19, Tailwind CSS v4, and a project set up with shadcn (Next.js, Vite, Remix and Astro all work).
+**Requirements:** React 19, Tailwind CSS v4, and a project set up with shadcn (Next.js, Vite, React Router and Astro all work). orza components take `ref` as a plain prop, as React 19 allows, so in React 18 a ref would never reach the element.
 
 **1. Set up shadcn** (skip this if your project already has a `components.json`):
 
@@ -64,7 +64,7 @@ You can also skip step 2 and install from the full URL:
 npx shadcn@latest add https://orza.rwaft.live/r/sonar-button.json
 ```
 
-The CLI copies the component into `components/ui/` and installs its dependencies (usually `motion`, `clsx` and `tailwind-merge`).
+The CLI copies the component into `components/ui/` and installs its dependencies (such as `motion`, `radix-ui` and `cn`). Every component page also has a **Manual** tab with the packages, the files and their source, for projects that copy by hand.
 
 ## Usage
 
@@ -96,14 +96,14 @@ export default function Hero() {
 
 | # | Family | What's inside | Signature piece |
 | --- | --- | --- | --- |
-| 01 | **Hull** (primitives) | Button, Input, Select, Slider, Checkbox, Switch, Badge, Kbd, Tooltip, Quicksilver Button | **Sonar Button**: a ring ripples out from the click point |
-| 02 | **Rigging** (layout & navigation) | Navbar, Dock, Sidebar, Tabs, Bento Grid | **Compass**: a `⌘K` command palette |
+| 01 | **Hull** (primitives) | Button, Input, Textarea, Field, Select, Slider, Checkbox, Radio Group, Switch, Segmented, Badge, Kbd, Tooltip, Avatar, Separator, Table, Quicksilver Button | **Sonar Button**: a ring ripples out from the click point |
+| 02 | **Rigging** (layout & navigation) | Navbar, Dock, Sidebar, Tabs, Accordion, Popover, Dropdown Menu, Dialog, Sheet, Bento Grid | **Compass**: a `⌘K` command palette |
 | 03 | **Current** (motion & text) | Tide Text, Flip Text, Marquee, Reveal, Number Ticker, Spotlight Card, and the shaders: Silk, Aurora, Sail, Bioluminescence, Ripple Text | **Quicksilver**: liquid metal for any component. **Wake Trail**: a drop of mercury behind the cursor |
 | 04 | **Deck** (landing-page blocks) | Hero, Features, Pricing, Testimonials, CTA, Footer | **Horizon Hero**: grid lines with slow light rays |
-| 05 | **Signal** (feedback) | Toast, Progress, Skeleton, Empty State | **Beacon**: a pulsing live-status dot |
+| 05 | **Signal** (feedback) | Toast, Alert, Progress, Skeleton, Empty State | **Beacon**: a status mark with a shape for every state |
 | 06 | **Logbook** (Rwaft-native) | Deploy Status, Build Log, Domain Card, Env Table | **Live Build Log**: a streaming terminal with auto-scroll |
 
-Browse all of them, with live previews that play on hover, at **[orza.rwaft.live](https://orza.rwaft.live)**.
+Browse all of them, with live previews that play on hover, at **[orza.rwaft.live](https://orza.rwaft.live)**, and the landing-page sections on their own at **[/blocks](https://orza.rwaft.live/blocks)**.
 
 ## Theming
 
@@ -141,11 +141,11 @@ A namespaced `--orza-*` prefix is under consideration before v1.0.
 
 **Want a different accent?** Change `--sail` and `--on-sail` (what sits on it), and `--sail-text` and `--sail-muted` with their `.dark` versions. Keep `--on-sail` on `--sail`, and `--sail-text` on the page, at a contrast of at least 4.5:1. The shader backdrops take a `colors` prop, or change the `--silk-*` and `--aurora-*` tokens to recolour them everywhere.
 
-**Fonts:** Geist Sans and Geist Mono come from the `geist` npm package (`--font-geist-sans`, `--font-geist-mono`). Headings use `--font-display`, which is Geist Sans unless you point it at another face.
+**Fonts:** Geist Sans and Geist Mono come from the `geist` npm package (`--font-geist-sans`, `--font-geist-mono`). Without those variables the tokens fall back to the family names, so install the fonts or point `--font-sans` and `--font-mono` at your own. Headings use `--font-display`, which is Geist Sans unless you point it at another face.
 
 **Class merging:** orza components import `cn` from `lib/orza-utils.ts`, which the CLI adds for you. It registers orza's token names, because a stock `cn` or `tailwind-merge` reads `text-label-md` as a colour and drops it next to `text-secondary`.
 
-The full system (colour roles, type scale, spacing, elevation, motion timings and component rules) is in **[DESIGN.md](./DESIGN.md)**.
+Every token, in both themes, is on the **[Theming](https://orza.rwaft.live/docs/theming)** page. The full system (colour roles, type scale, spacing, elevation, motion timings and component rules) is in **[DESIGN.md](./DESIGN.md)**.
 
 ## Using orza with AI agents
 
@@ -160,7 +160,7 @@ orza is built to be read by coding agents as well as by people.
 ```
 orza/
 ├── app/                      # docs site (Next.js) → orza.rwaft.live
-│   ├── (docs)/               # /docs, /components gallery, /components/[slug]
+│   ├── (docs)/               # /docs, /docs/theming, /components, /components/[slug], /blocks
 │   ├── preview/              # bare demo pages for screenshot and axe tests
 │   └── globals.css           # design tokens: the source of truth
 ├── registry/orza/ui/         # every component, as installed into projects
@@ -204,13 +204,17 @@ pnpm test:screenshots:update   # regenerates Linux baselines in Docker
 
 ## Roadmap
 
-- [ ] Hull primitives
-- [ ] Compass `⌘K` command palette
-- [ ] Docs site with live previews that play on hover
-- [ ] Copy prompt on every component
-- [ ] orza MCP server for coding agents
+- [x] Hull primitives, now with forms (Field, Textarea, Radio Group, Segmented) and data (Table, Avatar)
+- [x] Overlays: Dialog, Sheet, Popover, Dropdown Menu
+- [x] Compass `⌘K` command palette
+- [x] Docs site with live previews that play on hover, manual install and a Theming page
+- [x] Copy prompt on every component
+- [x] orza MCP server for coding agents
+- [x] Light theme polish
 - [ ] Logbook components running inside the Rwaft dashboard
-- [ ] Light theme polish
+- [ ] orza.rwaft.live deployed and listed in the shadcn registry directory
+
+The full plan, with what is blocked and why, is in [ROADMAP.md](./ROADMAP.md).
 
 ## Contributing
 
