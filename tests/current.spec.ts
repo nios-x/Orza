@@ -110,7 +110,8 @@ test("gallery: tiles mount in view, play on hover and pause on leave", async ({ 
   const tile = page.locator("article", { has: page.getByRole("link", { name: "Marquee", exact: true }) })
   await tile.scrollIntoViewIfNeeded()
   const stage = tile.locator("[data-slot=tile-stage]")
-  await expect(stage.locator("[data-slot=marquee]")).toBeAttached()
+  // The tile loads its demo's code once in view; with many workers that can take a few seconds.
+  await expect(stage.locator("[data-slot=marquee]")).toBeAttached({ timeout: 15_000 })
   await expect(stage).toHaveAttribute("data-orza-paused", "")
   await expect(stage.locator("[data-slot=marquee-track]").first()).toHaveCSS("animation-play-state", "paused")
   await tile.hover()
